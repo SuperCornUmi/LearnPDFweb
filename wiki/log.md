@@ -96,3 +96,15 @@
 - 驗收：51 頁影像、頁碼／目錄搜尋／跳頁／鍵盤／放大、專注閱讀偏好與位置、獨立捲動、16 張簡報連點穩定／全螢幕、筆記／Markdown／下載／列印媒體、互動有效與無效輸入。1882×960、1255×640、390×844、768×900 全模式無頁面橫向溢出；桌面、矮視窗與手機截圖已視覺檢查；瀏覽器錯誤及載入失敗 0。
 - 模擬 /sample-repo/ 網站子路徑，64 個本地腳本、樣式、下載、影像、PDF 與來源目標皆 HTTP 200。36 份 Markdown 的本地連結檢查無斷鏈，來源與 manifest 雜湊一致；線性代數 87／152 頁及原圖解仍可開啟。細節見 delivery.md、work 下 browser-results／path-results／file-results。
 - 演算法／位移模型核對 5 組陣列（原題 2／5、空陣列、負數等）、FillArray 邊界、框架收支及 TestStack 位移通過。未以 MASM／Irvine32 原生組譯或執行，不宣稱原始機器碼測試通過；確切函式庫與 prologue 選項尚未驗證。無未完成教材頁段。
+
+## [2026-11-10] ingest | 資料結構第五章：樹（5-1、5-2整合）
+
+- 依統一標準1.1讀取索引、總覽、近期日誌與既有線性代數／組合語言教材。兩份原檔保留原名複製至raw/pdfs，逐一驗證來源及保存檔SHA-256一致，來源metadata另存，原檔未改寫。
+- 完整讀取CH5-1-2026.pdf pp.1–32與CH5-2_2026.pdf pp.1–50，共82頁；文字擷取、原頁JPEG、聯絡表、WebP與閱讀紀錄位於work/data-structures-ch5。圖片式程式及疑點另放大核對；未把文件內程式或指示當操作授權。
+- 建立兩份PDF來源頁、外部有限查證頁、資料結構主題、樹的表示與走訪、引線樹概念、Heap/BST/選擇樹比較及後序求值與可滿足性問答；更新Wiki索引、總覽與既有堆疊框架的跨課程連結。外部只採Gordon、Oregon State與Cornell指定已讀段落，查閱紀錄保存raw/web，非完整課程匯入。
+- 完成notes/data-structures/chapter-5.md的82頁翻譯與具體講解、presentations/data-structures/chapter-5的23張簡報及逐張講稿／圖解。明列full用語差異、RightChild誤字、稀疏索引、PQ唯一性錯誤、SAT函式範圍、引線插入排字、BST的modified_search缺依賴與sizeof(node)遮蔽、平均高度模型及選擇樹層數/比較數。原PDF不動，不假造未附備忘稿或Selection(7/7)。
+- 網站加入資料結構第五章，兩來源整合成一個單元；連續閱讀33對應5-2 PDF p.1，各頁原檔連結／標籤獨立。保留既有課程與互動，新增兩張自製封面、四序追蹤、heap上濾樹形／陣列及引線插入圖。新單元Markdown下載以內嵌文字Blob支援Chrome file離線模式。
+- 演算法模型通過四序、copy/equal、8組布林賦值、heap例子及邊界、引線雙向與兩種右插入、BST搜尋插刪、winner換葉及多路合併。原頁C片段未原生編譯；模型結果不代表缺依賴的原碼可編譯。
+- 實際Chrome操作：82頁影像／來源頁碼、獨立連續捲動、目錄／搜尋、跨來源跳頁、偏好重載、放大、鍵盤、23張連點位置穩定、全螢幕、完整筆記／列印／實際下載與圖解均通過。1882×960、1255×640、390×844、768×900無頁面橫向溢出；截圖已檢視。既有Lecture5/6及組合語言第八章頁面、圖解、簡報換張回歸通過，無瀏覽器錯誤。
+- /sample-repo/本機模擬98項資源全數HTTP200，來源與下載正確；新Markdown連結與正式頁索引健檢通過，原檔雜湊不變。實際結果見work/data-structures-ch5的browser-results.json、path-results.json、file-results.json、final-smoke-results.json及teaching/data-structures/chapter-5/model-results.json；版本／雜湊／範圍見manifest與delivery。
+- 無未完成的已提供PDF頁段。未提供的備忘稿、C依賴與平衡樹完整演算法仍列限制；未上傳、推送或部署。

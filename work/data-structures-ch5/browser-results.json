@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-10",
+  "checks": [
+    "82 image assets, source labels/links, both generated covers, code and optional supplement rendering",
+    "header collapse preference/reload, independent scroll, TOC search, cross-source jump, keyboard, zoom",
+    "23 slides sequential clicks keep button/scroll positions, precise source refs, keyboard and fullscreen",
+    "notes all 82 sections, Markdown toggle, actual download and print layout",
+    "interactive four traversals and heap trace final array/reset",
+    "1882×960, 1255×640, 390×844, 768×900 all modes no horizontal overflow; source images fit desktop height",
+    "all three previous units retain pages/assets/diagrams"
+  ],
+  "errors": []
+}

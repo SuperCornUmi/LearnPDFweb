@@ -69,3 +69,17 @@
 - [組合語言第八章逐頁教材](../notes/assembly-language/chapter-8.md)：51 頁完整翻譯與講解。
 - [第八章精簡簡報](../presentations/assembly-language/chapter-8/slides.md) · [16 張講稿](../presentations/assembly-language/chapter-8/speaker-notes.md) · [堆疊與比對圖解](../presentations/assembly-language/chapter-8/diagrams.md)。
 - [第八章網站入口](../index.html#/assembly-language/chapter-8/pages/1) · [交付與驗收](../teaching/assembly-language/chapter-8/delivery.md)。
+
+
+## 資料結構第五章（5-1、5-2整合）
+
+- [5-1來源](sources/src-20261110-ds-ch5-1.md)：32頁，樹、二元樹及走訪，完整閱讀。
+- [5-2來源](sources/src-20261110-ds-ch5-2.md)：50頁，引線、heap、BST與選擇樹，完整閱讀。
+- [外部有限查證](sources/web-20261110-trees-verification.md)：三個大學官方頁面指定段落，記錄術語與原文勘誤。
+- [資料結構主題](topics/資料結構.md)：全章路線、來源與缺口。
+- [樹的表示與走訪](concepts/樹的表示與走訪.md)：定義、計數、儲存與走訪順序。
+- [引線樹與中序後繼](concepts/引線樹與中序後繼.md)：旗標、header與右插入的修補。
+- [Heap、BST與選擇樹比較](comparisons/Heap與BST及選擇樹.md)：依所需操作比較不變量與成本。
+- [後序求值與可滿足性](questions/後序求值與可滿足性有何不同.md)：固定賦值與存在性問題的區別。
+- [82頁逐頁教材](../notes/data-structures/chapter-5.md) · [23張簡報](../presentations/data-structures/chapter-5/slides.md) · [逐張講稿](../presentations/data-structures/chapter-5/speaker-notes.md) · [圖解](../presentations/data-structures/chapter-5/diagrams.md)。
+- [網站第五章](../index.html#/data-structures/chapter-5/pages/1) · [交付與驗收](../teaching/data-structures/chapter-5/delivery.md)。

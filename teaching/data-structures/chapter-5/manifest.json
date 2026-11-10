@@ -1,0 +1,148 @@
+{
+  "standard_version": "1.1",
+  "updated": "2026-11-10",
+  "source_ids": [
+    "src-20261110-ds-ch5-1",
+    "src-20261110-ds-ch5-2",
+    "web-20261110-trees-verification"
+  ],
+  "pdf_pages": 82,
+  "source_pages": {
+    "5-1": 32,
+    "5-2": 50
+  },
+  "coverage": "5-1 pp.1–32; 5-2 pp.1–50",
+  "unread_pages": [],
+  "slides": 23,
+  "original_c_compiled": false,
+  "inputs": {
+    "teaching/data-structures/chapter-5/config.json": "aa6cd4dd9a68fd68b41fec2c866fd0058726d4f20ff4572b38f2f45f76b0cc4f",
+    "teaching/data-structures/chapter-5/author_content.py": "12a393320a2bcfa0cf69c2c7103552a467ca9775ae7768131c1cffc6771ff4f0",
+    "teaching/data-structures/chapter-5/content.json": "840b94e2198233a07cc9a351d04b264938d529f280f0226e864d7ce25033c1e4",
+    "teaching/data-structures/chapter-5/slides.json": "ac8f9a06c96a1f6757a906193227b63cb60a6abd05c4b7371ca19d218f4f9573",
+    "teaching/data-structures/chapter-5/build.py": "91bb7a2560004a6665814a078c53d91bb5e43c72723089bc33dacaae2382b812",
+    "index.html": "c07e22f5e09e077abdf6ed2c8ec0678ccbf035d6ea165d43a10f294726f3dfb6",
+    "website/app.js": "e0e58cf3f038c085ebdc0232a74885d8d49d941c09a8b07290f1d0eb3bb36c48",
+    "website/tree-diagrams.js": "7539afbbc5e6c490c910e167530321af1e6e784b18bb9c03069c0eed7c6f7c4f",
+    "wiki/standards/PDF課程教材製作標準.md": "8815f79b10ddd0798e114fd5f4e35c9ce6fcdce7e72256b2bbe778f40338215d",
+    "raw/pdfs/CH5-1-2026.pdf": "8a1d34ba5ded53708fde643373fc783ca2030a668ca7dc81b059890b0f31aae4",
+    "raw/pdfs/CH5-2_2026.pdf": "441895e644e79bf427191a86721bb8356754b8efb04b827b25da325dd46fdd2e",
+    "wiki/sources/src-20261110-ds-ch5-1.md": "4f446aed7d16c70f56cd7d66ce284e433a02ef262402c21579b22db83c13128e",
+    "wiki/sources/src-20261110-ds-ch5-2.md": "211861a43de16389d35002ec26c13eeb7754e5db0c14e95e25aa261424fefff2",
+    "wiki/sources/web-20261110-trees-verification.md": "9b8443957f79a25b5fe72126a4940111c58241d5689a199b43a7da6437eb1890",
+    "raw/web/trees-verification-20261110.md": "b35ef4aaa4981fd4e4d3a506244b6470fd86c7c5d5f44542a6136f9e52a59d29",
+    "teaching/data-structures/chapter-5/check_models.py": "1cc7bab4f97df9f441e4a1d960bb4c14b29ecd18a2417a04a57217b2fb8ae187",
+    "website/assets/data-structures-ch5/cover-1.svg": "130fcfd2382191037cac8d59f6b9a0341b1006fd401215c3e86c29c99198dfa0",
+    "website/assets/data-structures-ch5/cover-33.svg": "344acdd5a07bcae39a7c87c0668d10814d870ff4147f62271e6fccab977ee253",
+    "wiki/topics/資料結構.md": "7f920af53e5982743a61e9f8754afecea679cfae3afa4f1bd6cb65c3365c9e72",
+    "wiki/concepts/樹的表示與走訪.md": "6f99bcda2ee3e82a637bd6c8b38c797adbd3b30abdadb1b1f037e314f43ff754",
+    "wiki/concepts/引線樹與中序後繼.md": "d20d25538937164c7b17d2e9ec4a06f8ee23b14337764b4777b3dbcb9a10aef4",
+    "wiki/comparisons/Heap與BST及選擇樹.md": "c3970d7f86f1223c226ce1629c936f5820c1e71782ccafca5ebdde921a805e3e",
+    "wiki/questions/後序求值與可滿足性有何不同.md": "87c6313a8220619e610bf5706676ef2e18a08c8c4daef2ba7e813b3271ce99f5"
+  },
+  "validation_records": {
+    "teaching/data-structures/chapter-5/model-results.json": {
+      "date": "2026-11-10",
+      "scope": "Python algorithm models, not native C compilation",
+      "checks": [
+        "four traversal sequences match the source expression tree",
+        "heap insertion/deletion source traces, duplicate/negative/singleton cases and parent invariants",
+        "copy independence, null and topology-sensitive equality",
+        "all eight assignments of the source Boolean expression; fixed evaluation and existential satisfiability separated",
+        "threaded successor/predecessor, header sentinel, right insertion with/without old subtree",
+        "BST source search paths, insert26, delete60 with predecessor55 and child52, leaf/one-child deletion",
+        "winner initial6, run4 replacement15, exactly three ancestor matches and next8; merge preserves duplicates"
+      ],
+      "truth_table": [
+        {
+          "x1": false,
+          "x2": false,
+          "x3": false,
+          "value": true
+        },
+        {
+          "x1": false,
+          "x2": false,
+          "x3": true,
+          "value": true
+        },
+        {
+          "x1": false,
+          "x2": true,
+          "x3": false,
+          "value": true
+        },
+        {
+          "x1": false,
+          "x2": true,
+          "x3": true,
+          "value": true
+        },
+        {
+          "x1": true,
+          "x2": false,
+          "x3": false,
+          "value": true
+        },
+        {
+          "x1": true,
+          "x2": false,
+          "x3": true,
+          "value": true
+        },
+        {
+          "x1": true,
+          "x2": true,
+          "x3": false,
+          "value": true
+        },
+        {
+          "x1": true,
+          "x2": true,
+          "x3": true,
+          "value": false
+        }
+      ],
+      "passed": true
+    },
+    "work/data-structures-ch5/browser-results.json": {
+      "date": "2026-11-10",
+      "checks": [
+        "82 image assets, source labels/links, both generated covers, code and optional supplement rendering",
+        "header collapse preference/reload, independent scroll, TOC search, cross-source jump, keyboard, zoom",
+        "23 slides sequential clicks keep button/scroll positions, precise source refs, keyboard and fullscreen",
+        "notes all 82 sections, Markdown toggle, actual download and print layout",
+        "interactive four traversals and heap trace final array/reset",
+        "1882×960, 1255×640, 390×844, 768×900 all modes no horizontal overflow; source images fit desktop height",
+        "all three previous units retain pages/assets/diagrams"
+      ],
+      "errors": []
+    },
+    "work/data-structures-ch5/path-results.json": {
+      "mount": "/sample-repo/",
+      "local_resources": 98,
+      "all_status_200": true,
+      "downloads": [
+        "data-structures-ch5-slides.md",
+        "data-structures-ch5-speaker-notes.md"
+      ],
+      "errors": []
+    },
+    "work/data-structures-ch5/file-results.json": {
+      "date": "2026-11-10",
+      "checks": [
+        "two original and saved PDFs match metadata SHA-256",
+        "82 ordered source mappings/images/notes and 23 matched slide/speaker blocks, downloads identical",
+        "new Markdown local links resolve and formal Wiki pages are indexed"
+      ],
+      "errors": []
+    },
+    "work/data-structures-ch5/final-smoke-results.json": {
+      "date": "2026-11-10",
+      "zoom_source_label": true,
+      "mobile_slide_not_clipped": true,
+      "previous_units_slide_switch": true,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,419 @@
+=== PDF p. 1 ===
+   CS235102
+Data Structures
+
+    Chapter 5 Trees
+
+=== PDF p. 2 ===
+                       Tree (1/10)
+
+▪  A tree   is a finite set of    one or more       nodes such
+   that
+    ▪ a root.
+    ▪ n>=0 subtrees     of the root, i.e.,  disjoint trees
+
+=== PDF p. 3 ===
+Tree (2/10)
+
+
+                   Root
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       CHAPTER 5                      3
+
+=== PDF p. 4 ===
+                            Tree (3/10)
+ A is the root node
+ B is the parent of D and E
+ C is the sibling of B
+ D and E are the children of B
+ D, E, F, G, I are external nodes, or leaves
+ A, B, C, H  are internal nodes
+ The  level of E is 3
+ The  height (depth) of the tree is 4                                           Level
+ The  degree of node B     is2                                     A
+ The  degree of the tree is 3                                                          1
+ The  ancestors of node I    isA, C, H               B                   C
+ The  descendants of node      C  isF, G, H, I                                         2
+
+
+                                                                                 H     3
+
+                                                 D      E      F      G          I
+Property:     (# edges) = (#nodes) -          1                                        4
+
+=== PDF p. 5 ===
+                        Tree (4/10)
+▪  Some Terminology
+    ▪ node: the item of information plus the branches to each
+      node.
+    ▪ degree: the number of subtrees of a node
+    ▪ degree    of a tree: the maximum of the degree of the
+      nodes in the tree.
+    ▪ terminal   nodes    (or leaf): nodes that have degree zero
+    ▪ nonterminal     nodes: nodes that don’t belong to terminal
+      nodes.
+    ▪ children: the roots of the subtrees of a node X are the
+      children  of X
+    ▪ parent: X is the parent     of its children.
+
+=== PDF p. 6 ===
+                       Tree (5/10)
+
+▪  Some Terminology (cont’d)
+    ▪ siblings:   children of the same parent are said to be
+      siblings.
+    ▪ Ancestors     of a node: all the nodes along the path
+      from the root to that node.
+    ▪ The level    of a node: defined by letting the root be at
+      level one. If a node is at level i, then it children are at
+      level i+1.
+    ▪ Height (or depth): the maximum level of any node in
+      the tree
+
+=== PDF p. 7 ===
+                           Tree (6/10)
+▪  Representation Of Trees
+    ▪ List Representation
+        ( A ( B  ( E ( K, L ), F ), C  ( G ), D  ( H ( M ), I, J ) ) )
+        ▪ The root comes first, followed by a list of sub-trees
+
+=== PDF p. 8 ===
+                           Tree (7/10)
+▪  Representation Of Trees
+    ▪ List Representation
+        ( A ( B  ( E ( K, L ), F ), C  ( G ), D  ( H ( M ), I, J ) ) )
+        ▪ The root comes first, followed by a list of sub-trees
+
+=== PDF p. 9 ===
+                   Tree (8/10)
+▪ Representation Of Trees
+   ▪Using Link
+
+=== PDF p. 10 ===
+                          Tree (9/10)
+
+▪ Representation Of Trees
+   ▪  Left Child-Right Sibling Representation
+       ▪ Any tree can be transformed into degree-two tree
+
+=== PDF p. 11 ===
+                   Tree (10/10)
+▪ Representation Of Trees
+   ▪ A Degree Two Tree
+
+=== PDF p. 12 ===
+              Binary Trees (1/11)
+▪ Definition (recursive):
+   A  binary tree   is
+   ▪  empty   or
+   ▪  consists of a root and two disjoint binary trees
+       ▪  called the left subtree and theright subtree
+
+=== PDF p. 13 ===
+           Binary Trees (2/11)
+▪ the left subtree and the right subtree are
+  distinguished
+                           A       A
+
+
+
+
+
+                    B                     B
+
+=== PDF p. 14 ===
+             Binary Trees (3/11)
+Lemma 5.1 [Maximum number of nodes]:
+1.  The maximum number of nodes        on level i of a
+    binary tree is 2i-1, i1.
+2.  The maximum number of nodes in a binary tree of
+    depth k  is 2k-1, where k1.
+
+                                                              Level
+Prove by induction.                              A               1
+
+                                       B              C          2
+
+
+
+                                                                 3
+                                    D    E         G      H
+
+=== PDF p. 15 ===
+         Binary Trees (4/11)
+Let n0 is the number of leaf nodes
+Let n2 is the number of nodes of degree 2,
+Let  n1 is the number of nodes of degree 1,
+For any nonempty binary,  n0     = n2 + 1.
+
+
+                              A   2
+
+                      B   2           C  1
+
+                  D        E     F
+                 0           0   0
+
+=== PDF p. 16 ===
+proof:
+  Let n  denote the total number of nodes
+  Let B   denote edges in T.
+  B=n-1,  B=n1+2n2     ==>   n = n1+2n2+1,
+  n= n0+n1+n2,
+  n1+2n2+1= n0+n1+n2     ==> n0=n2+1
+
+
+                       A  2
+
+                B  2         C  1
+
+            D       E    F
+           0         0   0
+                                                      17
+
+=== PDF p. 17 ===
+               Binary Trees (5/11)
+
+▪ A full binary tree     of depth    k
+  is a binary tree of depth      k having   2k -1 nodes    , k  0
+
+
+                               1
+
+
+                       2              3
+
+
+
+               4         5    6          7
+
+=== PDF p. 18 ===
+              Binary Trees (6/11)
+▪ A complete binary tree with n      nodes and depth k
+  has  its nodes corresponding to the nodes
+  numbered from 1 to n in the full binary tree        of
+  depth k (如下圖右).
+
+                   1                         A  1
+
+
+            2            3            B  2          C  3
+
+                                   D       E    F
+     4        5   6        7      4        5    6
+
+=== PDF p. 19 ===
+              Binary Trees (7/11)
+
+▪ The  height/depth    of a complete binary tree with n
+  nodes is  log2(n+1)
+
+
+                 1                         A  1
+
+
+          2             3            B 2          C  3
+
+                                 D       E    F
+   4        5   6        7      4        5   6
+
+=== PDF p. 20 ===
+                   Binary Trees (8/11)
+▪    Binary tree representations (using array)
+     For any node with index i, 1           i  n, we have
+    1.    parent(i)   is at i/2  if i 1.
+          If i= 1, iis at the root and has no parent.
+    2.    LeftChild(i)   is at 2i  if 2i n.
+          If 2i n, then i  has no left child.
+    3.    RightChild(i)    is at 2i+1   if 2i+1   n.
+          If 2i +1  n, then i  has no left child
+                                                                A   1
+          [1] [2]  [3] [4]  [5] [6]  [7]
+          A     B     C    —D    —   E                 B   2             C   3
+       Level 1
+               Level 2       Level 3                         D                 E
+                                                 4            5    6           7
+
+=== PDF p. 21 ===
+                Binary Trees (9/11)
+▪ Binary tree representations (using array)
+   ▪  Waste spaces: in the worst case, a skewed tree of
+      depth k  requires 2k-1 spaces. Of these, only k     spaces
+      will be occupied
+   ▪  Insertion or deletion
+      of nodes from the                            A
+      middle of a tree
+      requires the                             B
+      movement of                                 2
+      potentially many nodes
+      to reflect the change in            C  4
+      the level  of these nodes
+                                     D   8
+
+=== PDF p. 22 ===
+         Binary Trees (10/11)
+
+▪ Binary tree representations (using link)
+
+=== PDF p. 23 ===
+          Binary Trees (11/11)
+▪ Binary tree representations (using link)
+
+=== PDF p. 24 ===
+    Binary Tree Traversals (1/9)
+▪ Six possible combinations of traversal
+             LVR, LRV, VLR, VRL, RVL, RLV
+▪ traverse left before right, only 3 traversals remain
+   LVR (inorder), LRV       (postorder), VLR (preorder)
+
+
+
+                 left_child dataright_child
+        L: moving left       V          R: moving right
+                             :
+                          visiting
+                           node
+
+=== PDF p. 25 ===
+       Binary Tree Traversals (2/9)
+▪ Arithmetic Expression using binary tree
+   ▪ inorder   traversal (infix expression)
+     A / B * C * D + E
+   ▪ preorder   traversal (prefix expression)
+     + * * / A B C D E
+   ▪ postorder    traversal
+     (postfix expression)
+     A B / C * D * E +
+   ▪ level order traversal
+     + * E * D / C A B
+
+=== PDF p. 26 ===
+   Binary Tree Traversals (3/9)
+▪ Inorder  traversal (LVR) (recursive version)
+
+                           output:A  /B *C *D + E
+
+
+                                  ptr
+                              L
+                              V
+                              R
+
+=== PDF p. 27 ===
+       Binary Tree Traversals (6/9)
+   ▪ Iterative inorder    traversal
+      ▪ we use a stack  to simulate recursion
+                                                     5  48113142171
+                                                     A  /B*C *D +E
+
+                                         L
+                                         V
+
+                                         R
+
+
+
+
+
+output:A /B*C * D +E                                        node
+
+=== PDF p. 28 ===
+     Binary Tree Traversals (7/9)
+
+▪  Analysis of Iterative Inorder               traversal
+    ▪  Let n   be the number of nodes in the tree
+         ▪ Time complexity: O(n)
+             ▪  Every node of the tree is placed on and removed
+                from the stack exactly once
+         ▪ Space complexity: O(n)
+             ▪  equal to the depth of the tree which
+                (skewed tree is the worst case)
+
+=== PDF p. 29 ===
+    Binary Tree Traversals (4/9)
+▪ Preorder traversal (VLR) (recursive version)
+                            output:+** /A B C D E
+
+
+
+
+                               V
+                               L
+                               R
+
+=== PDF p. 30 ===
+     Binary Tree Traversals (5/9)
+▪ Postorder traversal (LRV) (recursive version)
+                               output:A B /C * D *E +
+
+
+
+
+                                L
+                                R
+                                V
+
+=== PDF p. 31 ===
+ ▪ LevelBinary Tree Traversals (9/9)-order traversal (using queue)
+
+
+                                      output:+*E *D /C  AB
+
+                                      1217 3 14 4 11 5 8
+                                      +*E  * D  / C  A B
+
+
+
+
+
+FIFO
+
+
+
+
+
+                                                        ptr
+
+=== PDF p. 32 ===
+     Binary Tree Traversals (8/9)
+
+▪  Level-order traversal
+    ▪  visit the root first, then the root’s left child, followed by the
+       root’s right child.
+        ▪ continue in this manner, visiting the nodes at each new level
+          from the leftmost node to the rightmost nodes
+    ▪  requires a queue

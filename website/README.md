@@ -21,3 +21,8 @@ GitHub Pages 的發布來源使用 repository 根目錄；根目錄 `.nojekyll` 
 外部參考文獻需連網開啟，其內容不是離線資產。若作業系統不允許直接預覽 HTML，可在專案根目錄用本機靜態 HTTP 服務開啟 index.html。
 
 組合語言第八章支援保留縮排的程式碼、混編內文頁碼標示，另有 8 階段堆疊追蹤、值／位址關係圖、多模組流程與 CountMatches 可輸入陣列比較。互動僅為教學模型，未原生執行 MASM；見 [維護說明](../teaching/assembly-language/chapter-8/README.md)。
+
+
+## 資料結構第五章
+
+新增5-1、5-2整合單元：82頁、23張簡報；來源頁碼按原檔獨立保留。教材與重建說明見 [重建說明](../teaching/data-structures/chapter-5/README.md)。

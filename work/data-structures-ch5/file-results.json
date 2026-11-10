@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-10",
+  "checks": [
+    "two original and saved PDFs match metadata SHA-256",
+    "82 ordered source mappings/images/notes and 23 matched slide/speaker blocks, downloads identical",
+    "new Markdown local links resolve and formal Wiki pages are indexed"
+  ],
+  "errors": []
+}

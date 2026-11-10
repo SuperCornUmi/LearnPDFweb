@@ -1,0 +1,102 @@
+{
+  "key": "data-structures/chapter-5",
+  "course": "data-structures",
+  "courseName": "資料結構",
+  "courseTag": "COMPUTER SCIENCE · TREES",
+  "courseDescription": "從樹的表示與走訪，理解搜尋、優先權與多路合併。",
+  "unit": "chapter-5",
+  "label": "第五章（5-1＋5-2）",
+  "number": 5,
+  "title": "樹、堆積與搜尋",
+  "english": "Trees, Heaps, Search and Selection",
+  "pdf": "raw/pdfs/CH5-1-2026.pdf",
+  "assetBase": "website/assets/data-structures-ch5/",
+  "sourceWiki": "wiki/topics/資料結構.md",
+  "sourceId": "src-20261110-ds-ch5-1",
+  "downloads": "website/downloads/data-structures-ch5",
+  "script": "website/lessons/data-structures-ch5.js",
+  "diagrams": "trees",
+  "expectedPages": 82,
+  "sources": [
+    {
+      "id": "src-20261110-ds-ch5-1",
+      "pdf": "raw/pdfs/CH5-1-2026.pdf",
+      "pages": 32
+    },
+    {
+      "id": "src-20261110-ds-ch5-2",
+      "pdf": "raw/pdfs/CH5-2_2026.pdf",
+      "pages": 50
+    }
+  ],
+  "groups": [
+    [
+      "5-1 樹與表示",
+      1,
+      11
+    ],
+    [
+      "二元樹性質",
+      12,
+      23
+    ],
+    [
+      "走訪",
+      24,
+      32
+    ],
+    [
+      "5-2 複製與邏輯求值",
+      33,
+      41
+    ],
+    [
+      "引線樹",
+      42,
+      55
+    ],
+    [
+      "Heap",
+      56,
+      64
+    ],
+    [
+      "BST",
+      65,
+      76
+    ],
+    [
+      "選擇樹",
+      77,
+      82
+    ]
+  ],
+  "references": [
+    {
+      "title": "5-1 原始 PDF",
+      "url": "raw/pdfs/CH5-1-2026.pdf",
+      "detail": "主要來源：32頁全部閱讀；作者與發布日未知，PDF屬性Author=Gary不逕認為作者"
+    },
+    {
+      "title": "5-2 原始 PDF",
+      "url": "raw/pdfs/CH5-2_2026.pdf",
+      "detail": "主要來源：50頁全部閱讀；講義備忘稿未包含於PDF"
+    },
+    {
+      "title": "Gordon College｜Threaded Binary Trees",
+      "url": "https://www.cs.gordon.edu/courses/cs321/lectures/threaded.html",
+      "detail": "2026-11-10有限閱讀 I.A–F；引線、header、後繼與攤銷分析"
+    },
+    {
+      "title": "Oregon State｜Priority Queue and Binary Heap",
+      "url": "https://web.engr.oregonstate.edu/~huanlian/algorithms_course/1-datastructures/pq_heap.html",
+      "detail": "有限閱讀 Operations、Non-Heap Implementations、Binary Heap as Trees、Array indexing；修正唯一實作誤述"
+    },
+    {
+      "title": "Cornell CS312 Lecture 25",
+      "url": "https://www.cs.cornell.edu/courses/cs312/2007sp/lectures/lec25.html",
+      "detail": "有限閱讀 Priority queues、Binary heaps 與 Prefix Codes 的full用語；未匯入Huffman其餘內容"
+    }
+  ],
+  "referenceNote": "82頁整合；閱讀序號33即5-2 PDF p.1，各頁原檔頁碼獨立保留。兩張封面均自製。原文勘誤與程式限制見Wiki及notes；外部文獻需連網。"
+}

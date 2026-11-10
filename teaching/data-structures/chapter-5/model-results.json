@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-10",
+  "scope": "Python algorithm models, not native C compilation",
+  "checks": [
+    "four traversal sequences match the source expression tree",
+    "heap insertion/deletion source traces, duplicate/negative/singleton cases and parent invariants",
+    "copy independence, null and topology-sensitive equality",
+    "all eight assignments of the source Boolean expression; fixed evaluation and existential satisfiability separated",
+    "threaded successor/predecessor, header sentinel, right insertion with/without old subtree",
+    "BST source search paths, insert26, delete60 with predecessor55 and child52, leaf/one-child deletion",
+    "winner initial6, run4 replacement15, exactly three ancestor matches and next8; merge preserves duplicates"
+  ],
+  "truth_table": [
+    {
+      "x1": false,
+      "x2": false,
+      "x3": false,
+      "value": true
+    },
+    {
+      "x1": false,
+      "x2": false,
+      "x3": true,
+      "value": true
+    },
+    {
+      "x1": false,
+      "x2": true,
+      "x3": false,
+      "value": true
+    },
+    {
+      "x1": false,
+      "x2": true,
+      "x3": true,
+      "value": true
+    },
+    {
+      "x1": true,
+      "x2": false,
+      "x3": false,
+      "value": true
+    },
+    {
+      "x1": true,
+      "x2": false,
+      "x3": true,
+      "value": true
+    },
+    {
+      "x1": true,
+      "x2": true,
+      "x3": false,
+      "value": true
+    },
+    {
+      "x1": true,
+      "x2": true,
+      "x3": true,
+      "value": false
+    }
+  ],
+  "passed": true
+}

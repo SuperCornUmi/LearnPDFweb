@@ -1,0 +1,663 @@
+=== PDF p. 1 ===
+Data Structures
+
+    Chapter 5 Trees
+
+=== PDF p. 2 ===
+   Additional Binary Tree Operations (1/8)
+▪ Copying Binary Trees
+   ▪ modify the postorder   traversal algorithm slightly to copy
+     the binary tree
+
+=== PDF p. 3 ===
+Additional Binary Tree Operations (2/8)
+
+▪ Testing Equality
+   ▪  Binary trees are equivalent if they have the same
+      topology and the information in corresponding nodes
+      is identical           V                       L           R
+
+=== PDF p. 4 ===
+Additional Binary Tree Operations (3/8)
+▪ Variables: x1, x2, …, xn
+▪ Variable value: true    or false
+▪ Operators: (and), (or), ¬      (not)
+
+▪ Propositional Calculus Expression
+   ▪ ¬ x, xy, xy are expressions
+   ▪ x1  (x2  ¬x3)
+
+=== PDF p. 5 ===
+Additional Binary Tree Operations (4/8)
+
+▪ this assignment makes the expression true?
+   ▪  Example x1      (x2  ¬ x3) :
+       ▪ If x1and x3 are falseand x2 is true
+       ▪ false  (true ¬false) = falsetrue = true
+
+
+
+
+                                      ¬
+
+         X1         X2                      X3
+
+=== PDF p. 6 ===
+  Additional Binary Tree Operations (5/8)
+           (x1 ¬x2)   (¬x1  x3)  (¬x3)
+
+
+postordertraversal         
+
+  data                            
+
+
+ value                                  X3
+
+
+        X1                   X3
+
+
+                   X2      X1
+
+=== PDF p. 7 ===
+Additional Binary Tree Operations (6/8)
+▪ node structure
+
+
+
+
+
+   ▪ node structure in C
+
+=== PDF p. 8 ===
+Additional Binary Tree Operations (7/8)
+evaluate the tree
+▪ recursive postorder       traversal
+
+
+
+
+
+
+                                                     TRUE
+
+
+
+                                              TRUE   FALSE
+
+                          T                        FALSE      T
+                                                         TRUE
+                                         TRUE
+
+
+ T                 F                T        TRUE FALSEFFALSE
+                                     TRUE
+           F     T                       FALSE F    T TRUE
+
+=== PDF p. 9 ===
+   Additional Binary Tree Operations (7/8)
+▪ Satisfiability function
+
+
+
+
+                                                 L
+                                                 R
+                                                 V
+
+=== PDF p. 10 ===
+     Threaded Binary Trees (1/14)
+▪ Too many null pointers in current
+  representation of binary trees
+         n: number of nodes
+         number of non-null links: n-1
+         total links: 2n                                A   1
+         null links: 2n-(n-1) =n+1
+▪ Solution: replace these null                   B  2           C  3
+      pointers with some useful
+      “threads”                             D         E     F
+
+                                            4         5    6
+
+=== PDF p. 11 ===
+  Threaded Binary Trees (2/14)
+▪ A Binary Tree
+             root           A
+
+
+
+              B                           C
+
+
+        D             E            F            G
+
+                                 inorder traversal:
+  H           I               H  D  I  B  E  A  FC  G
+
+=== PDF p. 12 ===
+ Threaded              Binary Trees (3/14)
+
+▪ Rules for constructing the threads
+   ▪  If ptr->left_child     is null,
+      replace it with a pointer to the node that would be
+      visited before  ptr  in an inorder   traversal
+   ▪  If ptr->right_child      is null,
+      replace it with a pointer to the node that would be
+      visited after ptr  in an inorder   traversal
+
+=== PDF p. 13 ===
+     Threaded Binary Trees (4/14)
+  ▪  A Threaded Binary Tree
+
+  t: true threadroot             A
+
+  f: falsechild
+                                                        dangling
+                f B   f                           C
+
+
+dangling    D            t E   t          F              G
+
+                                        inorder traversal:
+     H            I                 H  D  I  B  E  A  F   C  G
+
+=== PDF p. 14 ===
+Threaded Binary Trees (5/14)
+  ▪  Two additional fields of the node structure,
+     left-thread    and right-thread
+      ▪  If ptr->left-thread=TRUE,
+         then ptr->left-child contains a thread;
+      ▪  Otherwise    it contains a pointer to the left child.
+      ▪  Similarly for the right-thread
+
+=== PDF p. 15 ===
+  Threaded Binary Trees (6/14)
+▪ If we don’t want the left pointer of H   and the right
+  pointer of G  to be dangling pointers, we may
+  create root node and assign them pointing to the
+  root node
+
+=== PDF p. 16 ===
+  Threaded Binary Trees (7/14)
+
+▪   Inorder   traversal of a threaded       binary tree
+   ▪   By using of threads we can perform an inorder
+       traversal without making use of a stack
+       (simplifying the task)
+
+=== PDF p. 17 ===
+ Threaded Binary Trees (8/14)
+▪    Inorder   traversal of a threaded binary tree
+   1.   If ptr->right_thread   = TRUE,
+        the inorder  successor of ptr    is ptr->right_child by
+        definition of the threads
+   2.   Otherwise
+        we obtain the inorder    successor of ptr   by following a
+        path of left-child links from the right-child of ptr  until
+        we reach a node with left_thread       = TRUE
+                                                     tree
+     tree       temp
+
+                                                             temp
+
+=== PDF p. 18 ===
+      Threaded Binary Trees (9/14)
+
+▪ Finding the inorder       successor of a node
+   threaded_pointer   insucc(threaded_pointer     tree){
+      threaded_pointer   temp;
+      temp = tree->right_child;                            tree
+      if (! tree->right_thread)
+       while (!temp->left_thread)
+              temp = temp->left_child;                              temp
+      return temp;
+   }                  tree       temp
+
+=== PDF p. 19 ===
+  Threaded Binary Trees (10/14)                                    tree
+▪ Inorder    traversal of a threaded binary tree
+   void tinorder(threaded_pointer     tree){
+   /* traverse the threaded binary tree inorder     */
+      threaded_pointer    temp = tree;     output: H D  IB  E A F C  G
+      for (;;) {
+       temp = insucc(temp);
+       if (temp==tree)                                             tree
+               break;
+       printf(“%3c”,temp->data);
+      }
+   }
+   Time Complexity: O(n)
+
+=== PDF p. 20 ===
+    Threaded Binary Trees (11/14)
+
+▪ Insertion of Threaded Binary Tree
+   ▪ Insert child x as the right child of node parent
+
+
+                  root
+
+                    A    parent
+                        B
+
+                    C      X    child
+
+=== PDF p. 21 ===
+    Threaded Binary Trees (12/14)
+
+▪ Insertion of Threaded Binary Tree
+   ▪ Insert child x as the right child of node parent
+
+
+
+
+                  A      parent
+                      B       child
+                  C       X
+
+                             D
+                         E       F
+
+=== PDF p. 22 ===
+         Threaded Binary Trees (13/14)
+▪  Right insertion in a threaded binary tree
+    void insert_right(thread_pointer     parent, threaded_pointer      child){
+    /* insert child as the right child of parent in a threaded binary tree */
+       threaded_pointer     temp;                               root
+       child->right_child   = parent->right_child;
+       child->right_thread    = parent->right_thread;             A      parent
+       child->left_child  = parent;                                     B
+       child->left_thread   = TRUE;
+       parent->right_child    = child;                            C         X      child
+       parent->right_thread     = FALSE;
+       If(!child->right_thread){
+         temp = insucc(child);
+         temp->left_child   = child;
+       }
+    }
+             First Case
+
+=== PDF p. 23 ===
+         Threaded Binary Trees (14/14)
+▪  Right insertion in a threaded binary tree
+    void insert_right(thread_pointer     parent, threaded_pointer     child){
+    /* insert child as the right child of parent in a threaded binary tree */
+       threaded_pointer    temp;
+       child->right_child  = parent->right_child;
+       child->right_thread   = parent->right_thread;
+       child->left_child  = parent;
+       child->left_thread   = TRUE;
+       parent->right_child   = child;
+       parent->right_thread    = FALSE;
+       If(!child->right_thread){               A         parent               temp
+         temp = insucc(child);                      B           child
+         temp->left_child   = child;                         X
+       }                                      C
+    }                                                          D
+             Second Case                                 E           F
+                                                    successor
+
+=== PDF p. 24 ===
+                  Heaps           (1/9)
+
+▪ Definition: A max     (min  ) tree is a tree  in which the
+  key value in each node is no smaller (no         larger) than
+  the key values in its children.
+
+▪ Definition: A    max  (min) heap    is a complete binary
+  tree that is also a  max   (min) tree
+
+=== PDF p. 25 ===
+                     Heaps          (2/9)
+
+▪ Basic Operations:
+   ▪  creation of an empty heap
+   ▪  insertion of a new element into a heap
+   ▪  deletion of the largest (smallest) element from the
+      max (min) heap
+
+=== PDF p. 26 ===
+                  Heaps (3/9)
+▪ max heaps
+   ▪ The root ofmax heap contains   thelargest element
+
+=== PDF p. 27 ===
+                  Heaps (4/9)
+min heaps
+▪ The root ofmin heap   containsthe smallest element
+
+=== PDF p. 28 ===
+                     Heaps (5/9)
+▪ Priority queues
+   ▪ delete  the element with highest (lowest)   priority
+   ▪ insert the element with arbitrary  priority
+
+
+
+
+
+
+▪ Heaps is the only way to implement priority
+  queue
+
+=== PDF p. 29 ===
+                       Heaps (6/9)
+▪  Insertion     Into A Max Heap
+    ▪ Analysis of insert_max_heap
+        ▪ The complexity of the insertion function is O(log2n)
+
+
+
+                                 [1]
+         insert 215                 2120
+
+
+                            [2]        [3]
+                              15          202
+                                          5
+
+
+                          [4]   [5]  [6]   [7]
+                            14   10     2    5
+
+=== PDF p. 30 ===
+                       Heaps (7/9)
+  ▪  Insertion Into A Max Heap
+
+
+
+    insert 215
+    *n= 65
+      i=63731
+
+
+       [1]
+         2120
+
+
+  [2]       [3]
+    15        2052                                         parent sink
+                                                           item upheap
+[4]  [5]  [6]   [7]
+ 14   10     2    5
+
+=== PDF p. 31 ===
+                   Heaps (8/9)
+▪ Deletion from a max heap
+   ▪  After deletion, the heap is still a complete binary tree
+   ▪  The complexity of the deletion function is O(log2        n)
+
+
+                                    *n= 54
+
+                           [1]
+                         10   1520
+
+
+                       [2]       [3]
+                         1514        2
+
+
+                    [4]  [5]
+                       1410 10
+
+=== PDF p. 32 ===
+▪ Deletion from a max heap               Heaps (9/9)
+
+
+
+
+
+
+
+ parent =  124     *n= 54
+ child = 248[1]
+             1520
+
+
+       [2]       [3]           <
+        1514       2
+
+
+    [4]  [5]
+      1410 10
+                                                      item.key =  20
+                                                      temp.key =   10
+
+=== PDF p. 33 ===
+      Binary Search Trees (1/12)
+
+▪ Why do binary search trees need?
+   ▪  Heap is not suited for arbitrary elements deletion
+       ▪ a min (max) element is deleted        O(log2n)
+       ▪ deletion of an arbitrary element      O(n)
+       ▪ search for an arbitrary element       O(n)
+
+=== PDF p. 34 ===
+      Binary Search Trees (2/12)
+
+▪ Definition
+   ▪  Every element has a unique key
+   ▪  The keys in a nonempty     left subtree (right subtree)
+      are smaller (larger) than the key in the root of subtree
+   ▪  The left and right subtrees are also binary search trees
+
+=== PDF p. 35 ===
+       Binary Search Trees (3/12)
+▪ Example: (b) and (c) are binary search trees
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                           medium
+
+
+
+                                    smaller        larger
+
+=== PDF p. 36 ===
+       Binary Search Trees (4/12)
+▪ Search:    Search(25)Search(76)
+
+                   44
+
+          17                           88
+
+               32            65               97
+
+
+         28             54         82
+
+
+               29              76
+
+                                     80
+
+=== PDF p. 37 ===
+       Binary Search Trees (5/12)
+▪ Searching a binary search  tree
+
+=== PDF p. 38 ===
+        Binary Search Trees (6/12)
+▪  Searching a binary search tree
+
+
+
+
+
+
+O(h)
+
+=== PDF p. 39 ===
+         Binary Search Trees (7/12)
+▪ Insert:      insert(26)Search(74)
+
+                     44
+
+            17                            88
+
+                  32            65               97
+
+
+            28            54          82
+
+
+                  29              76
+
+                                        80
+
+=== PDF p. 40 ===
+    Binary Search Trees (8/12)
+▪ Inserting into a binary search tree
+
+
+
+
+
+
+                    An empty tree
+                                         參下方備忘稿
+
+=== PDF p. 41 ===
+          Binary Search Trees (9/12)
+▪ Deletion from a binary search tree
+
+=== PDF p. 42 ===
+            Binary Search Trees (10/12)
+▪ Deletion from a binary search tree
+   ▪  Three cases should be considered
+   ▪  case 1. leaf →   delete
+   ▪  case 2. one child →     delete and change the pointer to this child
+      case 3. two child →    either the smallest element in the right
+                             subtree   or the largest element in the
+                              left subtree
+
+=== PDF p. 43 ===
+    Binary Search Trees (11/12)
+
+▪ Height of a binary search tree
+   ▪  The height of a binary search tree with n      elements
+      can become as large as n.
+   ▪  It can be shown that when insertions and deletions
+      are made at random, the height of the binary search
+      tree is O(log2n) on the average.
+   ▪  Search trees with a worst-case height of O(log2n) are
+      called balance search trees
+
+=== PDF p. 44 ===
+    Binary Search Trees (12/12)
+
+▪ Time Complexity
+   ▪  Searching, insertion, deletion
+       ▪ O(h), where h is the height of the tree
+   ▪  Worst case -   skewed binary tree
+       ▪ O(n), where n is the # of internal nodes
+▪ Prevent worst case
+   ▪  rebalancing scheme
+   ▪  AVL, 2-3, and Red-black tree
+
+=== PDF p. 45 ===
+           Selection Trees (1/7)
+▪ Problem:
+   ▪ Input:    korder sequences, called runs
+   ▪ Output put:     a single ordered sequence
+
+      10     9      20     6      8      9     90     17
+
+      15     20     20    15     15     11     95     18
+
+      16     38     30    25     50     16     99     20
+
+      …      …      …     28     …      …      …      …
+
+      …      …      …     …      …      …      …      …
+▪ Solution: (for determine maximum/minimum)
+   ▪ straightforward : k-1  comparison
+   ▪ selection tree : log2k+1
+
+=== PDF p. 46 ===
+                 Selection Trees (2/7)
+
+▪ Winner Tree                  6
+
+
+                   6                        8
+
+
+             9           6            8          17
+
+
+          10    9     20     6     8     9    90    17
+
+          15    20    20    15    15    11    95    18
+
+          16    38    30    25    50    16    99    20
+
+          …     …     …     28    …     …     …      …
+
+          …     …     …     …     …     …     …      …
+
+=== PDF p. 47 ===
+            Selection Trees (3/7)
+
+▪ Definition: (Winner tree)
+   ▪  a selection tree is the binary tree where each node
+      represents the smaller of its two children
+   ▪  root node is the smallest node in the tree
+   ▪  a winner is the record with smaller key
+▪ Rules:
+   ▪  tournament : between sibling nodes
+   ▪  put X  in the parent node      X win
+
+=== PDF p. 48 ===
+                Selection Trees (4/7)
+▪ After one record has been output
+
+                                 68
+
+                    69                          8
+
+
+             9            156            8             17
+
+
+         10     9      20     156    8       9     90     17
+
+         15     20     20     25     15     11     95     18
+
+         16     38     30     28     50     16     99     20
+
+         …      …      …      …      …      …      …      …
+
+         …      …      …      …      …      …      …      …
+
+=== PDF p. 49 ===
+                  Selection Trees (5/7)
+▪ Loser Tree can be conducted by Winner tree
+
+        Winner tree                  0              Loser tree
+                                      6         8
+
+
+                                      9                  17
+
+
+                                 10       20         9        90
+
+=== PDF p. 50 ===
+           Selection Trees (6/7)
+
+▪ Analysis of merging runs using winner trees
+   ▪ # of levels: log2K +1
+   ▪ restructure time: O(log2K)
+   ▪ merge time: O(nlog2K)

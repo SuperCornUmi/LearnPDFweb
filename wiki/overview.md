@@ -2,10 +2,10 @@
 title: "知識總覽"
 type: overview
 created: 2026-11-03
-updated: 2026-11-05
+updated: 2026-11-10
 status: reviewed
-tags: [線性代數, 組合語言]
-source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures]
+tags: [線性代數, 組合語言, 資料結構]
+source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures, src-20261110-ds-ch5-1, src-20261110-ds-ch5-2, web-20261110-trees-verification]
 ---
 
 # 知識總覽
@@ -22,7 +22,7 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 
 ## 範圍
 
-目前已匯入 3 份 PDF，共 290 頁：
+目前已匯入 5 份 PDF，共 372 頁：
 
 - [Lecture 5：線性獨立與基底](sources/src-20261103-ce2005-lecture-5.md)：87 頁逐頁教材、15 張簡報。
 - [Lecture 6：座標、秩與線性轉換](sources/src-20261103-ce2005-lecture-6.md)：152 頁逐頁教材、20 張簡報與幾何互動。
@@ -50,3 +50,12 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 - 可從[方法選擇問答](questions/如何選擇獨立性判定方法.md)開始練習。
 
 - 組合語言尚未匯入先備章節；特定 MASM／Irvine32 工具版本與原生執行尚未驗證。官方查證只採指定段落，未完整匯入手冊。
+
+
+## 資料結構第五章新增範圍
+
+[資料結構](topics/資料結構.md)第五章整合5-1的32頁與5-2的50頁，完成82頁逐頁翻譯講解、23張簡報與講稿，以及走訪、heap上濾與引線插入圖解。兩份原檔獨立保存、來源頁碼獨立引用；閱讀頁33對應5-2 p.1。
+
+主要結論：走訪順序由V的位置與堆疊／佇列決定（[5-1](sources/src-20261110-ds-ch5-1.md)，PDF pp.24–32）；heap與BST及選擇樹各維持不同不變量，須依操作需求選擇（[5-2](sources/src-20261110-ds-ch5-2.md)，PDF pp.24–50）。PQ非heap唯一實作、原碼配置疑點及用語差異已列來源勘誤。
+
+缺口：原始備忘稿、堆疊／佇列依賴與平衡樹完整演算法未提供；原頁C片段未原生編譯，模型測試不能替代該驗證。外部三個大學頁面只採已讀段落。

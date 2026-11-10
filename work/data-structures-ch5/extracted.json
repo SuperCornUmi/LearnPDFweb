@@ -1,0 +1,494 @@
+[
+  {
+    "page": 1,
+    "part": 1,
+    "sourcePage": 1,
+    "text": "   CS235102\nData Structures\n\n    Chapter 5 Trees"
+  },
+  {
+    "page": 2,
+    "part": 1,
+    "sourcePage": 2,
+    "text": "                       Tree (1/10)\n\n▪  A tree   is a finite set of    one or more       nodes such\n   that\n    ▪ a root.\n    ▪ n>=0 subtrees     of the root, i.e.,  disjoint trees"
+  },
+  {
+    "page": 3,
+    "part": 1,
+    "sourcePage": 3,
+    "text": "Tree (2/10)\n\n\n                   Root\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n       CHAPTER 5                      3"
+  },
+  {
+    "page": 4,
+    "part": 1,
+    "sourcePage": 4,
+    "text": "                            Tree (3/10)\n A is the root node\n B is the parent of D and E\n C is the sibling of B\n D and E are the children of B\n D, E, F, G, I are external nodes, or leaves\n A, B, C, H  are internal nodes\n The  level of E is 3\n The  height (depth) of the tree is 4                                           Level\n The  degree of node B     is2                                     A\n The  degree of the tree is 3                                                          1\n The  ancestors of node I    isA, C, H               B                   C\n The  descendants of node      C  isF, G, H, I                                         2\n\n\n                                                                                 H     3\n\n                                                 D      E      F      G          I\nProperty:     (# edges) = (#nodes) -          1                                        4"
+  },
+  {
+    "page": 5,
+    "part": 1,
+    "sourcePage": 5,
+    "text": "                        Tree (4/10)\n▪  Some Terminology\n    ▪ node: the item of information plus the branches to each\n      node.\n    ▪ degree: the number of subtrees of a node\n    ▪ degree    of a tree: the maximum of the degree of the\n      nodes in the tree.\n    ▪ terminal   nodes    (or leaf): nodes that have degree zero\n    ▪ nonterminal     nodes: nodes that don’t belong to terminal\n      nodes.\n    ▪ children: the roots of the subtrees of a node X are the\n      children  of X\n    ▪ parent: X is the parent     of its children."
+  },
+  {
+    "page": 6,
+    "part": 1,
+    "sourcePage": 6,
+    "text": "                       Tree (5/10)\n\n▪  Some Terminology (cont’d)\n    ▪ siblings:   children of the same parent are said to be\n      siblings.\n    ▪ Ancestors     of a node: all the nodes along the path\n      from the root to that node.\n    ▪ The level    of a node: defined by letting the root be at\n      level one. If a node is at level i, then it children are at\n      level i+1.\n    ▪ Height (or depth): the maximum level of any node in\n      the tree"
+  },
+  {
+    "page": 7,
+    "part": 1,
+    "sourcePage": 7,
+    "text": "                           Tree (6/10)\n▪  Representation Of Trees\n    ▪ List Representation\n        ( A ( B  ( E ( K, L ), F ), C  ( G ), D  ( H ( M ), I, J ) ) )\n        ▪ The root comes first, followed by a list of sub-trees"
+  },
+  {
+    "page": 8,
+    "part": 1,
+    "sourcePage": 8,
+    "text": "                           Tree (7/10)\n▪  Representation Of Trees\n    ▪ List Representation\n        ( A ( B  ( E ( K, L ), F ), C  ( G ), D  ( H ( M ), I, J ) ) )\n        ▪ The root comes first, followed by a list of sub-trees"
+  },
+  {
+    "page": 9,
+    "part": 1,
+    "sourcePage": 9,
+    "text": "                   Tree (8/10)\n▪ Representation Of Trees\n   ▪Using Link"
+  },
+  {
+    "page": 10,
+    "part": 1,
+    "sourcePage": 10,
+    "text": "                          Tree (9/10)\n\n▪ Representation Of Trees\n   ▪  Left Child-Right Sibling Representation\n       ▪ Any tree can be transformed into degree-two tree"
+  },
+  {
+    "page": 11,
+    "part": 1,
+    "sourcePage": 11,
+    "text": "                   Tree (10/10)\n▪ Representation Of Trees\n   ▪ A Degree Two Tree"
+  },
+  {
+    "page": 12,
+    "part": 1,
+    "sourcePage": 12,
+    "text": "              Binary Trees (1/11)\n▪ Definition (recursive):\n   A  binary tree   is\n   ▪  empty   or\n   ▪  consists of a root and two disjoint binary trees\n       ▪  called the left subtree and theright subtree"
+  },
+  {
+    "page": 13,
+    "part": 1,
+    "sourcePage": 13,
+    "text": "           Binary Trees (2/11)\n▪ the left subtree and the right subtree are\n  distinguished\n                           A       A\n\n\n\n\n\n                    B                     B"
+  },
+  {
+    "page": 14,
+    "part": 1,
+    "sourcePage": 14,
+    "text": "             Binary Trees (3/11)\nLemma 5.1 [Maximum number of nodes]:\n1.  The maximum number of nodes        on level i of a\n    binary tree is 2i-1, i1.\n2.  The maximum number of nodes in a binary tree of\n    depth k  is 2k-1, where k1.\n\n                                                              Level\nProve by induction.                              A               1\n\n                                       B              C          2\n\n\n\n                                                                 3\n                                    D    E         G      H"
+  },
+  {
+    "page": 15,
+    "part": 1,
+    "sourcePage": 15,
+    "text": "         Binary Trees (4/11)\nLet n0 is the number of leaf nodes\nLet n2 is the number of nodes of degree 2,\nLet  n1 is the number of nodes of degree 1,\nFor any nonempty binary,  n0     = n2 + 1.\n\n\n                              A   2\n\n                      B   2           C  1\n\n                  D        E     F\n                 0           0   0"
+  },
+  {
+    "page": 16,
+    "part": 1,
+    "sourcePage": 16,
+    "text": "proof:\n  Let n  denote the total number of nodes\n  Let B   denote edges in T.\n  B=n-1,  B=n1+2n2     ==>   n = n1+2n2+1,\n  n= n0+n1+n2,\n  n1+2n2+1= n0+n1+n2     ==> n0=n2+1\n\n\n                       A  2\n\n                B  2         C  1\n\n            D       E    F\n           0         0   0\n                                                      17"
+  },
+  {
+    "page": 17,
+    "part": 1,
+    "sourcePage": 17,
+    "text": "               Binary Trees (5/11)\n\n▪ A full binary tree     of depth    k\n  is a binary tree of depth      k having   2k -1 nodes    , k  0\n\n\n                               1\n\n\n                       2              3\n\n\n\n               4         5    6          7"
+  },
+  {
+    "page": 18,
+    "part": 1,
+    "sourcePage": 18,
+    "text": "              Binary Trees (6/11)\n▪ A complete binary tree with n      nodes and depth k\n  has  its nodes corresponding to the nodes\n  numbered from 1 to n in the full binary tree        of\n  depth k (如下圖右).\n\n                   1                         A  1\n\n\n            2            3            B  2          C  3\n\n                                   D       E    F\n     4        5   6        7      4        5    6"
+  },
+  {
+    "page": 19,
+    "part": 1,
+    "sourcePage": 19,
+    "text": "              Binary Trees (7/11)\n\n▪ The  height/depth    of a complete binary tree with n\n  nodes is  log2(n+1)\n\n\n                 1                         A  1\n\n\n          2             3            B 2          C  3\n\n                                 D       E    F\n   4        5   6        7      4        5   6"
+  },
+  {
+    "page": 20,
+    "part": 1,
+    "sourcePage": 20,
+    "text": "                   Binary Trees (8/11)\n▪    Binary tree representations (using array)\n     For any node with index i, 1           i  n, we have\n    1.    parent(i)   is at i/2  if i 1.\n          If i= 1, iis at the root and has no parent.\n    2.    LeftChild(i)   is at 2i  if 2i n.\n          If 2i n, then i  has no left child.\n    3.    RightChild(i)    is at 2i+1   if 2i+1   n.\n          If 2i +1  n, then i  has no left child\n                                                                A   1\n          [1] [2]  [3] [4]  [5] [6]  [7]\n          A     B     C    —D    —   E                 B   2             C   3\n       Level 1\n               Level 2       Level 3                         D                 E\n                                                 4            5    6           7"
+  },
+  {
+    "page": 21,
+    "part": 1,
+    "sourcePage": 21,
+    "text": "                Binary Trees (9/11)\n▪ Binary tree representations (using array)\n   ▪  Waste spaces: in the worst case, a skewed tree of\n      depth k  requires 2k-1 spaces. Of these, only k     spaces\n      will be occupied\n   ▪  Insertion or deletion\n      of nodes from the                            A\n      middle of a tree\n      requires the                             B\n      movement of                                 2\n      potentially many nodes\n      to reflect the change in            C  4\n      the level  of these nodes\n                                     D   8"
+  },
+  {
+    "page": 22,
+    "part": 1,
+    "sourcePage": 22,
+    "text": "         Binary Trees (10/11)\n\n▪ Binary tree representations (using link)"
+  },
+  {
+    "page": 23,
+    "part": 1,
+    "sourcePage": 23,
+    "text": "          Binary Trees (11/11)\n▪ Binary tree representations (using link)"
+  },
+  {
+    "page": 24,
+    "part": 1,
+    "sourcePage": 24,
+    "text": "    Binary Tree Traversals (1/9)\n▪ Six possible combinations of traversal\n             LVR, LRV, VLR, VRL, RVL, RLV\n▪ traverse left before right, only 3 traversals remain\n   LVR (inorder), LRV       (postorder), VLR (preorder)\n\n\n\n                 left_child dataright_child\n        L: moving left       V          R: moving right\n                             :\n                          visiting\n                           node"
+  },
+  {
+    "page": 25,
+    "part": 1,
+    "sourcePage": 25,
+    "text": "       Binary Tree Traversals (2/9)\n▪ Arithmetic Expression using binary tree\n   ▪ inorder   traversal (infix expression)\n     A / B * C * D + E\n   ▪ preorder   traversal (prefix expression)\n     + * * / A B C D E\n   ▪ postorder    traversal\n     (postfix expression)\n     A B / C * D * E +\n   ▪ level order traversal\n     + * E * D / C A B"
+  },
+  {
+    "page": 26,
+    "part": 1,
+    "sourcePage": 26,
+    "text": "   Binary Tree Traversals (3/9)\n▪ Inorder  traversal (LVR) (recursive version)\n\n                           output:A  /B *C *D + E\n\n\n                                  ptr\n                              L\n                              V\n                              R"
+  },
+  {
+    "page": 27,
+    "part": 1,
+    "sourcePage": 27,
+    "text": "       Binary Tree Traversals (6/9)\n   ▪ Iterative inorder    traversal\n      ▪ we use a stack  to simulate recursion\n                                                     5  48113142171\n                                                     A  /B*C *D +E\n\n                                         L\n                                         V\n\n                                         R\n\n\n\n\n\noutput:A /B*C * D +E                                        node"
+  },
+  {
+    "page": 28,
+    "part": 1,
+    "sourcePage": 28,
+    "text": "     Binary Tree Traversals (7/9)\n\n▪  Analysis of Iterative Inorder               traversal\n    ▪  Let n   be the number of nodes in the tree\n         ▪ Time complexity: O(n)\n             ▪  Every node of the tree is placed on and removed\n                from the stack exactly once\n         ▪ Space complexity: O(n)\n             ▪  equal to the depth of the tree which\n                (skewed tree is the worst case)"
+  },
+  {
+    "page": 29,
+    "part": 1,
+    "sourcePage": 29,
+    "text": "    Binary Tree Traversals (4/9)\n▪ Preorder traversal (VLR) (recursive version)\n                            output:+** /A B C D E\n\n\n\n\n                               V\n                               L\n                               R"
+  },
+  {
+    "page": 30,
+    "part": 1,
+    "sourcePage": 30,
+    "text": "     Binary Tree Traversals (5/9)\n▪ Postorder traversal (LRV) (recursive version)\n                               output:A B /C * D *E +\n\n\n\n\n                                L\n                                R\n                                V"
+  },
+  {
+    "page": 31,
+    "part": 1,
+    "sourcePage": 31,
+    "text": " ▪ LevelBinary Tree Traversals (9/9)-order traversal (using queue)\n\n\n                                      output:+*E *D /C  AB\n\n                                      1217 3 14 4 11 5 8\n                                      +*E  * D  / C  A B\n\n\n\n\n\nFIFO\n\n\n\n\n\n                                                        ptr"
+  },
+  {
+    "page": 32,
+    "part": 1,
+    "sourcePage": 32,
+    "text": "     Binary Tree Traversals (8/9)\n\n▪  Level-order traversal\n    ▪  visit the root first, then the root’s left child, followed by the\n       root’s right child.\n        ▪ continue in this manner, visiting the nodes at each new level\n          from the leftmost node to the rightmost nodes\n    ▪  requires a queue"
+  },
+  {
+    "page": 33,
+    "part": 2,
+    "sourcePage": 1,
+    "text": "Data Structures\n\n    Chapter 5 Trees"
+  },
+  {
+    "page": 34,
+    "part": 2,
+    "sourcePage": 2,
+    "text": "   Additional Binary Tree Operations (1/8)\n▪ Copying Binary Trees\n   ▪ modify the postorder   traversal algorithm slightly to copy\n     the binary tree"
+  },
+  {
+    "page": 35,
+    "part": 2,
+    "sourcePage": 3,
+    "text": "Additional Binary Tree Operations (2/8)\n\n▪ Testing Equality\n   ▪  Binary trees are equivalent if they have the same\n      topology and the information in corresponding nodes\n      is identical           V                       L           R"
+  },
+  {
+    "page": 36,
+    "part": 2,
+    "sourcePage": 4,
+    "text": "Additional Binary Tree Operations (3/8)\n▪ Variables: x1, x2, …, xn\n▪ Variable value: true    or false\n▪ Operators: (and), (or), ¬      (not)\n\n▪ Propositional Calculus Expression\n   ▪ ¬ x, xy, xy are expressions\n   ▪ x1  (x2  ¬x3)"
+  },
+  {
+    "page": 37,
+    "part": 2,
+    "sourcePage": 5,
+    "text": "Additional Binary Tree Operations (4/8)\n\n▪ this assignment makes the expression true?\n   ▪  Example x1      (x2  ¬ x3) :\n       ▪ If x1and x3 are falseand x2 is true\n       ▪ false  (true ¬false) = falsetrue = true\n\n\n\n\n                                      ¬\n\n         X1         X2                      X3"
+  },
+  {
+    "page": 38,
+    "part": 2,
+    "sourcePage": 6,
+    "text": "  Additional Binary Tree Operations (5/8)\n           (x1 ¬x2)   (¬x1  x3)  (¬x3)\n\n\npostordertraversal         \n\n  data                            \n\n\n value                                  X3\n\n\n        X1                   X3\n\n\n                   X2      X1"
+  },
+  {
+    "page": 39,
+    "part": 2,
+    "sourcePage": 7,
+    "text": "Additional Binary Tree Operations (6/8)\n▪ node structure\n\n\n\n\n\n   ▪ node structure in C"
+  },
+  {
+    "page": 40,
+    "part": 2,
+    "sourcePage": 8,
+    "text": "Additional Binary Tree Operations (7/8)\nevaluate the tree\n▪ recursive postorder       traversal\n\n\n\n\n\n\n                                                     TRUE\n\n\n\n                                              TRUE   FALSE\n\n                          T                        FALSE      T\n                                                         TRUE\n                                         TRUE\n\n\n T                 F                T        TRUE FALSEFFALSE\n                                     TRUE\n           F     T                       FALSE F    T TRUE"
+  },
+  {
+    "page": 41,
+    "part": 2,
+    "sourcePage": 9,
+    "text": "   Additional Binary Tree Operations (7/8)\n▪ Satisfiability function\n\n\n\n\n                                                 L\n                                                 R\n                                                 V"
+  },
+  {
+    "page": 42,
+    "part": 2,
+    "sourcePage": 10,
+    "text": "     Threaded Binary Trees (1/14)\n▪ Too many null pointers in current\n  representation of binary trees\n         n: number of nodes\n         number of non-null links: n-1\n         total links: 2n                                A   1\n         null links: 2n-(n-1) =n+1\n▪ Solution: replace these null                   B  2           C  3\n      pointers with some useful\n      “threads”                             D         E     F\n\n                                            4         5    6"
+  },
+  {
+    "page": 43,
+    "part": 2,
+    "sourcePage": 11,
+    "text": "  Threaded Binary Trees (2/14)\n▪ A Binary Tree\n             root           A\n\n\n\n              B                           C\n\n\n        D             E            F            G\n\n                                 inorder traversal:\n  H           I               H  D  I  B  E  A  FC  G"
+  },
+  {
+    "page": 44,
+    "part": 2,
+    "sourcePage": 12,
+    "text": " Threaded              Binary Trees (3/14)\n\n▪ Rules for constructing the threads\n   ▪  If ptr->left_child     is null,\n      replace it with a pointer to the node that would be\n      visited before  ptr  in an inorder   traversal\n   ▪  If ptr->right_child      is null,\n      replace it with a pointer to the node that would be\n      visited after ptr  in an inorder   traversal"
+  },
+  {
+    "page": 45,
+    "part": 2,
+    "sourcePage": 13,
+    "text": "     Threaded Binary Trees (4/14)\n  ▪  A Threaded Binary Tree\n\n  t: true threadroot             A\n\n  f: falsechild\n                                                        dangling\n                f B   f                           C\n\n\ndangling    D            t E   t          F              G\n\n                                        inorder traversal:\n     H            I                 H  D  I  B  E  A  F   C  G"
+  },
+  {
+    "page": 46,
+    "part": 2,
+    "sourcePage": 14,
+    "text": "Threaded Binary Trees (5/14)\n  ▪  Two additional fields of the node structure,\n     left-thread    and right-thread\n      ▪  If ptr->left-thread=TRUE,\n         then ptr->left-child contains a thread;\n      ▪  Otherwise    it contains a pointer to the left child.\n      ▪  Similarly for the right-thread"
+  },
+  {
+    "page": 47,
+    "part": 2,
+    "sourcePage": 15,
+    "text": "  Threaded Binary Trees (6/14)\n▪ If we don’t want the left pointer of H   and the right\n  pointer of G  to be dangling pointers, we may\n  create root node and assign them pointing to the\n  root node"
+  },
+  {
+    "page": 48,
+    "part": 2,
+    "sourcePage": 16,
+    "text": "  Threaded Binary Trees (7/14)\n\n▪   Inorder   traversal of a threaded       binary tree\n   ▪   By using of threads we can perform an inorder\n       traversal without making use of a stack\n       (simplifying the task)"
+  },
+  {
+    "page": 49,
+    "part": 2,
+    "sourcePage": 17,
+    "text": " Threaded Binary Trees (8/14)\n▪    Inorder   traversal of a threaded binary tree\n   1.   If ptr->right_thread   = TRUE,\n        the inorder  successor of ptr    is ptr->right_child by\n        definition of the threads\n   2.   Otherwise\n        we obtain the inorder    successor of ptr   by following a\n        path of left-child links from the right-child of ptr  until\n        we reach a node with left_thread       = TRUE\n                                                     tree\n     tree       temp\n\n                                                             temp"
+  },
+  {
+    "page": 50,
+    "part": 2,
+    "sourcePage": 18,
+    "text": "      Threaded Binary Trees (9/14)\n\n▪ Finding the inorder       successor of a node\n   threaded_pointer   insucc(threaded_pointer     tree){\n      threaded_pointer   temp;\n      temp = tree->right_child;                            tree\n      if (! tree->right_thread)\n       while (!temp->left_thread)\n              temp = temp->left_child;                              temp\n      return temp;\n   }                  tree       temp"
+  },
+  {
+    "page": 51,
+    "part": 2,
+    "sourcePage": 19,
+    "text": "  Threaded Binary Trees (10/14)                                    tree\n▪ Inorder    traversal of a threaded binary tree\n   void tinorder(threaded_pointer     tree){\n   /* traverse the threaded binary tree inorder     */\n      threaded_pointer    temp = tree;     output: H D  IB  E A F C  G\n      for (;;) {\n       temp = insucc(temp);\n       if (temp==tree)                                             tree\n               break;\n       printf(“%3c”,temp->data);\n      }\n   }\n   Time Complexity: O(n)"
+  },
+  {
+    "page": 52,
+    "part": 2,
+    "sourcePage": 20,
+    "text": "    Threaded Binary Trees (11/14)\n\n▪ Insertion of Threaded Binary Tree\n   ▪ Insert child x as the right child of node parent\n\n\n                  root\n\n                    A    parent\n                        B\n\n                    C      X    child"
+  },
+  {
+    "page": 53,
+    "part": 2,
+    "sourcePage": 21,
+    "text": "    Threaded Binary Trees (12/14)\n\n▪ Insertion of Threaded Binary Tree\n   ▪ Insert child x as the right child of node parent\n\n\n\n\n                  A      parent\n                      B       child\n                  C       X\n\n                             D\n                         E       F"
+  },
+  {
+    "page": 54,
+    "part": 2,
+    "sourcePage": 22,
+    "text": "         Threaded Binary Trees (13/14)\n▪  Right insertion in a threaded binary tree\n    void insert_right(thread_pointer     parent, threaded_pointer      child){\n    /* insert child as the right child of parent in a threaded binary tree */\n       threaded_pointer     temp;                               root\n       child->right_child   = parent->right_child;\n       child->right_thread    = parent->right_thread;             A      parent\n       child->left_child  = parent;                                     B\n       child->left_thread   = TRUE;\n       parent->right_child    = child;                            C         X      child\n       parent->right_thread     = FALSE;\n       If(!child->right_thread){\n         temp = insucc(child);\n         temp->left_child   = child;\n       }\n    }\n             First Case"
+  },
+  {
+    "page": 55,
+    "part": 2,
+    "sourcePage": 23,
+    "text": "         Threaded Binary Trees (14/14)\n▪  Right insertion in a threaded binary tree\n    void insert_right(thread_pointer     parent, threaded_pointer     child){\n    /* insert child as the right child of parent in a threaded binary tree */\n       threaded_pointer    temp;\n       child->right_child  = parent->right_child;\n       child->right_thread   = parent->right_thread;\n       child->left_child  = parent;\n       child->left_thread   = TRUE;\n       parent->right_child   = child;\n       parent->right_thread    = FALSE;\n       If(!child->right_thread){               A         parent               temp\n         temp = insucc(child);                      B           child\n         temp->left_child   = child;                         X\n       }                                      C\n    }                                                          D\n             Second Case                                 E           F\n                                                    successor"
+  },
+  {
+    "page": 56,
+    "part": 2,
+    "sourcePage": 24,
+    "text": "                  Heaps           (1/9)\n\n▪ Definition: A max     (min  ) tree is a tree  in which the\n  key value in each node is no smaller (no         larger) than\n  the key values in its children.\n\n▪ Definition: A    max  (min) heap    is a complete binary\n  tree that is also a  max   (min) tree"
+  },
+  {
+    "page": 57,
+    "part": 2,
+    "sourcePage": 25,
+    "text": "                     Heaps          (2/9)\n\n▪ Basic Operations:\n   ▪  creation of an empty heap\n   ▪  insertion of a new element into a heap\n   ▪  deletion of the largest (smallest) element from the\n      max (min) heap"
+  },
+  {
+    "page": 58,
+    "part": 2,
+    "sourcePage": 26,
+    "text": "                  Heaps (3/9)\n▪ max heaps\n   ▪ The root ofmax heap contains   thelargest element"
+  },
+  {
+    "page": 59,
+    "part": 2,
+    "sourcePage": 27,
+    "text": "                  Heaps (4/9)\nmin heaps\n▪ The root ofmin heap   containsthe smallest element"
+  },
+  {
+    "page": 60,
+    "part": 2,
+    "sourcePage": 28,
+    "text": "                     Heaps (5/9)\n▪ Priority queues\n   ▪ delete  the element with highest (lowest)   priority\n   ▪ insert the element with arbitrary  priority\n\n\n\n\n\n\n▪ Heaps is the only way to implement priority\n  queue"
+  },
+  {
+    "page": 61,
+    "part": 2,
+    "sourcePage": 29,
+    "text": "                       Heaps (6/9)\n▪  Insertion     Into A Max Heap\n    ▪ Analysis of insert_max_heap\n        ▪ The complexity of the insertion function is O(log2n)\n\n\n\n                                 [1]\n         insert 215                 2120\n\n\n                            [2]        [3]\n                              15          202\n                                          5\n\n\n                          [4]   [5]  [6]   [7]\n                            14   10     2    5"
+  },
+  {
+    "page": 62,
+    "part": 2,
+    "sourcePage": 30,
+    "text": "                       Heaps (7/9)\n  ▪  Insertion Into A Max Heap\n\n\n\n    insert 215\n    *n= 65\n      i=63731\n\n\n       [1]\n         2120\n\n\n  [2]       [3]\n    15        2052                                         parent sink\n                                                           item upheap\n[4]  [5]  [6]   [7]\n 14   10     2    5"
+  },
+  {
+    "page": 63,
+    "part": 2,
+    "sourcePage": 31,
+    "text": "                   Heaps (8/9)\n▪ Deletion from a max heap\n   ▪  After deletion, the heap is still a complete binary tree\n   ▪  The complexity of the deletion function is O(log2        n)\n\n\n                                    *n= 54\n\n                           [1]\n                         10   1520\n\n\n                       [2]       [3]\n                         1514        2\n\n\n                    [4]  [5]\n                       1410 10"
+  },
+  {
+    "page": 64,
+    "part": 2,
+    "sourcePage": 32,
+    "text": "▪ Deletion from a max heap               Heaps (9/9)\n\n\n\n\n\n\n\n parent =  124     *n= 54\n child = 248[1]\n             1520\n\n\n       [2]       [3]           <\n        1514       2\n\n\n    [4]  [5]\n      1410 10\n                                                      item.key =  20\n                                                      temp.key =   10"
+  },
+  {
+    "page": 65,
+    "part": 2,
+    "sourcePage": 33,
+    "text": "      Binary Search Trees (1/12)\n\n▪ Why do binary search trees need?\n   ▪  Heap is not suited for arbitrary elements deletion\n       ▪ a min (max) element is deleted        O(log2n)\n       ▪ deletion of an arbitrary element      O(n)\n       ▪ search for an arbitrary element       O(n)"
+  },
+  {
+    "page": 66,
+    "part": 2,
+    "sourcePage": 34,
+    "text": "      Binary Search Trees (2/12)\n\n▪ Definition\n   ▪  Every element has a unique key\n   ▪  The keys in a nonempty     left subtree (right subtree)\n      are smaller (larger) than the key in the root of subtree\n   ▪  The left and right subtrees are also binary search trees"
+  },
+  {
+    "page": 67,
+    "part": 2,
+    "sourcePage": 35,
+    "text": "       Binary Search Trees (3/12)\n▪ Example: (b) and (c) are binary search trees\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                           medium\n\n\n\n                                    smaller        larger"
+  },
+  {
+    "page": 68,
+    "part": 2,
+    "sourcePage": 36,
+    "text": "       Binary Search Trees (4/12)\n▪ Search:    Search(25)Search(76)\n\n                   44\n\n          17                           88\n\n               32            65               97\n\n\n         28             54         82\n\n\n               29              76\n\n                                     80"
+  },
+  {
+    "page": 69,
+    "part": 2,
+    "sourcePage": 37,
+    "text": "       Binary Search Trees (5/12)\n▪ Searching a binary search  tree"
+  },
+  {
+    "page": 70,
+    "part": 2,
+    "sourcePage": 38,
+    "text": "        Binary Search Trees (6/12)\n▪  Searching a binary search tree\n\n\n\n\n\n\nO(h)"
+  },
+  {
+    "page": 71,
+    "part": 2,
+    "sourcePage": 39,
+    "text": "         Binary Search Trees (7/12)\n▪ Insert:      insert(26)Search(74)\n\n                     44\n\n            17                            88\n\n                  32            65               97\n\n\n            28            54          82\n\n\n                  29              76\n\n                                        80"
+  },
+  {
+    "page": 72,
+    "part": 2,
+    "sourcePage": 40,
+    "text": "    Binary Search Trees (8/12)\n▪ Inserting into a binary search tree\n\n\n\n\n\n\n                    An empty tree\n                                         參下方備忘稿"
+  },
+  {
+    "page": 73,
+    "part": 2,
+    "sourcePage": 41,
+    "text": "          Binary Search Trees (9/12)\n▪ Deletion from a binary search tree"
+  },
+  {
+    "page": 74,
+    "part": 2,
+    "sourcePage": 42,
+    "text": "            Binary Search Trees (10/12)\n▪ Deletion from a binary search tree\n   ▪  Three cases should be considered\n   ▪  case 1. leaf →   delete\n   ▪  case 2. one child →     delete and change the pointer to this child\n      case 3. two child →    either the smallest element in the right\n                             subtree   or the largest element in the\n                              left subtree"
+  },
+  {
+    "page": 75,
+    "part": 2,
+    "sourcePage": 43,
+    "text": "    Binary Search Trees (11/12)\n\n▪ Height of a binary search tree\n   ▪  The height of a binary search tree with n      elements\n      can become as large as n.\n   ▪  It can be shown that when insertions and deletions\n      are made at random, the height of the binary search\n      tree is O(log2n) on the average.\n   ▪  Search trees with a worst-case height of O(log2n) are\n      called balance search trees"
+  },
+  {
+    "page": 76,
+    "part": 2,
+    "sourcePage": 44,
+    "text": "    Binary Search Trees (12/12)\n\n▪ Time Complexity\n   ▪  Searching, insertion, deletion\n       ▪ O(h), where h is the height of the tree\n   ▪  Worst case -   skewed binary tree\n       ▪ O(n), where n is the # of internal nodes\n▪ Prevent worst case\n   ▪  rebalancing scheme\n   ▪  AVL, 2-3, and Red-black tree"
+  },
+  {
+    "page": 77,
+    "part": 2,
+    "sourcePage": 45,
+    "text": "           Selection Trees (1/7)\n▪ Problem:\n   ▪ Input:    korder sequences, called runs\n   ▪ Output put:     a single ordered sequence\n\n      10     9      20     6      8      9     90     17\n\n      15     20     20    15     15     11     95     18\n\n      16     38     30    25     50     16     99     20\n\n      …      …      …     28     …      …      …      …\n\n      …      …      …     …      …      …      …      …\n▪ Solution: (for determine maximum/minimum)\n   ▪ straightforward : k-1  comparison\n   ▪ selection tree : log2k+1"
+  },
+  {
+    "page": 78,
+    "part": 2,
+    "sourcePage": 46,
+    "text": "                 Selection Trees (2/7)\n\n▪ Winner Tree                  6\n\n\n                   6                        8\n\n\n             9           6            8          17\n\n\n          10    9     20     6     8     9    90    17\n\n          15    20    20    15    15    11    95    18\n\n          16    38    30    25    50    16    99    20\n\n          …     …     …     28    …     …     …      …\n\n          …     …     …     …     …     …     …      …"
+  },
+  {
+    "page": 79,
+    "part": 2,
+    "sourcePage": 47,
+    "text": "            Selection Trees (3/7)\n\n▪ Definition: (Winner tree)\n   ▪  a selection tree is the binary tree where each node\n      represents the smaller of its two children\n   ▪  root node is the smallest node in the tree\n   ▪  a winner is the record with smaller key\n▪ Rules:\n   ▪  tournament : between sibling nodes\n   ▪  put X  in the parent node      X win"
+  },
+  {
+    "page": 80,
+    "part": 2,
+    "sourcePage": 48,
+    "text": "                Selection Trees (4/7)\n▪ After one record has been output\n\n                                 68\n\n                    69                          8\n\n\n             9            156            8             17\n\n\n         10     9      20     156    8       9     90     17\n\n         15     20     20     25     15     11     95     18\n\n         16     38     30     28     50     16     99     20\n\n         …      …      …      …      …      …      …      …\n\n         …      …      …      …      …      …      …      …"
+  },
+  {
+    "page": 81,
+    "part": 2,
+    "sourcePage": 49,
+    "text": "                  Selection Trees (5/7)\n▪ Loser Tree can be conducted by Winner tree\n\n        Winner tree                  0              Loser tree\n                                      6         8\n\n\n                                      9                  17\n\n\n                                 10       20         9        90"
+  },
+  {
+    "page": 82,
+    "part": 2,
+    "sourcePage": 50,
+    "text": "           Selection Trees (6/7)\n\n▪ Analysis of merging runs using winner trees\n   ▪ # of levels: log2K +1\n   ▪ restructure time: O(log2K)\n   ▪ merge time: O(nlog2K)"
+  }
+]

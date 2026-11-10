@@ -1,0 +1,11 @@
+const {chromium}=require('C:/Users/miu99/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {pathToFileURL}=require('url'),path=require('path'),fs=require('fs'),assert=require('assert');
+(async()=>{const b=await chromium.launch({headless:true,channel:'chrome'});try{const p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));const base=pathToFileURL(path.resolve('index.html')).href,unit='#/data-structures/chapter-5/';
+await p.goto(base+unit+'pages/33');await p.waitForSelector('#reader-stream');await p.locator('#pdf-page-33 [data-zoom]').click();assert((await p.locator('#zoom-caption').innerText())==='5-2 PDF p. 1 · 自製學習封面');await p.locator('#image-dialog .close').click();
+await p.goto(base+unit+'slides/20');await p.waitForSelector('.slide');await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:'work/data-structures-ch5/website-slides.png',fullPage:true});
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(100);await p.screenshot({path:'work/data-structures-ch5/website-slides-mobile.png',fullPage:true});
+assert(await p.locator('.slide').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'slide clipping');
+await p.setViewportSize({width:1882,height:960});await p.goto(base+unit+'diagrams/');await p.waitForSelector('#heap-next');await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:'work/data-structures-ch5/website-diagrams.png',fullPage:true});
+for(const key of ['linear-algebra/lecture-5','linear-algebra/lecture-6','assembly-language/chapter-8']){await p.goto(base+'#/'+key+'/slides/1');await p.waitForSelector('#slide-select');await p.locator('#slide-next').click();await p.waitForFunction(()=>document.getElementById('slide-select').value==='2');assert((await p.locator('.speaker a').getAttribute('href')).includes('/pages/'));}
+assert.deepStrictEqual(errors,[]);const result={date:'2026-11-10',zoom_source_label:true,mobile_slide_not_clipped:true,previous_units_slide_switch:true,errors};fs.writeFileSync('work/data-structures-ch5/final-smoke-results.json',JSON.stringify(result,null,2));console.log(result);
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
