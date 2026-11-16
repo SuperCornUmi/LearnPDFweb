@@ -65,3 +65,8 @@ work/              可重建的擷取文字、OCR 與頁面影像
 ## 資料結構第五章
 
 新增5-1、5-2整合單元：82頁、23張簡報；來源頁碼按原檔獨立保留。教材與重建說明見 [teaching/data-structures/chapter-5](teaching/data-structures/chapter-5/README.md)。
+
+
+## 資料結構第六章（6-1）
+
+新增圖論單元：60頁、20張簡報及講稿，含DFS/BFS、刪點與三種MST互動。來源、重建及驗收見[單元說明](teaching/data-structures/chapter-6-1/README.md)。第五章保留可用。

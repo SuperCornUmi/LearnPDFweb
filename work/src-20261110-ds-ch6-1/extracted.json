@@ -1,0 +1,242 @@
+[
+  {
+    "page": 1,
+    "text": "   CS235102\nData Structures\n\n   Chapter 6 Graphs"
+  },
+  {
+    "page": 2,
+    "text": "        Chapter 6 Graphs: Outline\n▪ The Graph Abstract Data Type\n   ▪ Graph Representations\n▪ Elementary Graph Operations\n   ▪ Death First and Breadth First Search\n   ▪ Spanning Tree\n▪ Minimum Cost Spanning Trees\n   ▪ Kruskal’s, Prim’s and Sollin’s Algorithm\n▪ Shortest Paths\n   ▪ Transitive Closure\n▪ Topological Sorts\n   ▪ Activity Networks\n   ▪ Critical Paths"
+  },
+  {
+    "page": 3,
+    "text": "                       Graph (1/13)\n\n▪  Definitions\n    ▪  A graph    G  consists of two sets\n        ▪  a finite, nonempty set of vertices V(G)\n        ▪  a finite, possible empty set of edges E(G)\n        ▪  G(V,E) represents a graph\n    ▪  An  undirected graph        is one in which the pair of\n       vertices in an edge is unordered,           (v0, v1) = (v1,v0)\n    ▪  A directed graph      is one in which each edge is a\n       directed pair of vertices,      < v 0, v1> != <v1, v0>\n                                           tail                        head"
+  },
+  {
+    "page": 4,
+    "text": "                  Graph (2/13)\n▪ Complete Graph\n   each pair of vertices is connected by an edge\n   ▪ complete undirected graph: n(n-1)/2 edges\n   ▪ complete directed graph: n(n-1) edges\n                                                         0\n      0                0                    0\n 1         2     1            2       1          2       1\n\n      3                3           3     4    5     6    2\n      G1                                   G2            G3\n      complete graph                 incomplete graph"
+  },
+  {
+    "page": 5,
+    "text": "                      Graph(3/13)\n▪  Restrictions on graphs\n    ▪ No self loops: A graph may not have an edge from a\n      vertex, i, back to itself.\n    ▪ No Multigraph: A graph may not have multiple\n      occurrences of the same edge. If we remove this\n      restriction, we obtain a graph referred to as a\n      multigraph\n\n\n\n\n\n     feedback                    multigraph\n     loops"
+  },
+  {
+    "page": 6,
+    "text": "                   Graph (4/13)\n\n(v0, v1) is an edge\n▪ in an undirected graph,\n   ▪  v0and v1  are adjacent\n\n                 V0           V1\n▪ in a directed graph\n   ▪  v0is adjacent to v1, and v1 is adjacent from  v0\n\n                  V0         V1"
+  },
+  {
+    "page": 7,
+    "text": "                  Graph (5/13)\n\n▪  A subgraph     of undirected graph     G  is an undirected\n   graph   G’ such that   V(G’)   V(G) and E(G’)    E(G).\n\n\n\n     0\n\n1         2\n     3\n    G1"
+  },
+  {
+    "page": 8,
+    "text": "                     Graph (6/13)\n▪ A subgraph     of directed graph    G  is a directed graph\n  G’ such that   V(G’)    V(G) and E(G’)       E(G).\n\n\n\n           0\n\n\n           1\n\n           2\n          G3"
+  },
+  {
+    "page": 9,
+    "text": "                        Graph (7/13)\n▪  Path\n    ▪  A  path  is a sequence of vertices, vp, vi1, vi2, ..., vin, vq,\n       such that (vp, vi1), (vi1, vi2), ..., (vin, vq) are edges in an\n       undirected graph.\n         ▪ A path such as (0, 2), (2, 1), (1, 3) is also written as 0, 2, 1, 3\n    ▪  The   length of a path is the number of edges on it\n\n\n              0                       0                       0\n\n       1             2         1             2          1            2\n              3                       3                       3"
+  },
+  {
+    "page": 10,
+    "text": "                  Graph (8/13)\n▪ Simple path and cycle\n   ▪  simple path (simple directed path):         a path in\n     which all vertices, except possibly the first       and\n     the last, are distinct.\n   ▪ A  cycle  is a simple path in which the first and\n     the last vertices are the same.\n                                                    0\n\n                                               1          2\n                                                    3"
+  },
+  {
+    "page": 11,
+    "text": "                        Graph (9/13)\n▪ Connected        graph\n   ▪  In an undirected graph G, two       vertices, v0 and v1, are\n      connected if there is a path in G from v0      to v1\n   ▪  An undirected graph is        connected if, for every pair\n      of distinct vertices vi, vj, there is a path from vi       to vj"
+  },
+  {
+    "page": 12,
+    "text": "                     Graph (10/13)\n▪ Connected component\n   ▪ A  connected component     of an undirected graph is a\n     maximal connected subgraph.\n   ▪ A  tree is a graph that is connected and   acyclic (i.e,\n     has no cycle)."
+  },
+  {
+    "page": 13,
+    "text": "                     Graph (11/13)\n▪  Strongly     Connected Component\n    ▪ A directed    graph is   strongly connected       if there is a\n      directed path from      vi to vj and also from     vjto vi\n    ▪ A  strongly   connected component          is a maximal\n      subgraph that is strongly connected\n\n                 0                 strongly connected component\n\n                 1                        0\n                                                             2\n\n                 2                        1\n                G3"
+  },
+  {
+    "page": 14,
+    "text": "                      Graph (12/13)\n▪ For undirected graph\n   ▪  Degree   : the number of edges incident to that vertex.\n▪ For directed graph\n   ▪  in-degree  (v) : the number of edges that have      v as the\n      head\n   ▪  out-degree   (v) : the number of edges that have v      as the tail\n\n▪ If di is the degree of a vertex i        in a graph G     with n\n  vertices and e      edges, the number of edges is"
+  },
+  {
+    "page": 15,
+    "text": "                   Graph (13/13)\n\n\n          undirected graph                    directed graph\n\n        3                     2               0     in:1, out: 1\n        0              3     0     3\n  1          2          1          2          1     in: 1, out: 2\n3               3   1      1   1        1\n        3 3         3      4    5     6       2     in: 1, out: 0\n\n       G1                   G2                G3"
+  },
+  {
+    "page": 16,
+    "text": "  Graph Representations (1/16)\n▪ Adjacency Matrix\n▪ Adjacency Lists\n▪ Adjacency Multilists"
+  },
+  {
+    "page": 17,
+    "text": "     Graph Representations (2/16)\n▪ Adjacency Matrix\n   ▪ The  adjacency matrix   of graph G  is a two-dimensional\n     array, say adj_mat\n   ▪ If the edge (vi, vj) is(not) in E(G), adj_mat[i][j]=1(0)\n\n\n                                         0\n               0\n           1        2                    1\n               3\n              G1                    G3   2"
+  },
+  {
+    "page": 18,
+    "text": "     Graph Representations (3/16)\n▪ Adjacency Matrix\n   ▪ undirected graph: adjacency matrix is symmetric;\n   ▪ directed graph: the adjacency matrix for a digraph\n     need not be symmetric\n                                             0\n           0\n       1        2                            1\n           3                                 2\n           G1                            G3"
+  },
+  {
+    "page": 19,
+    "text": "  Graph Representations (4/16)\n▪ Adjacency Matrix\n   ▪ degree  of any vertex, i, is its row sum\n   ▪ out-degree:  row sum\n   ▪ in-degree: column sum\n\n\n\n                                         0\n         0\n     1       2                           1\n         3                               2\n        G1                           G3"
+  },
+  {
+    "page": 20,
+    "text": "  Graph Representations (5/16)\n▪ Adjacency Matrix\n   ▪ The complexity of examining if G   is connect\n       ▪G  is undirected: O(n2/2)\n       ▪G  is directed: O(n2)"
+  },
+  {
+    "page": 21,
+    "text": "      Graph Representations (6/16)\n▪ Adjacency lists\n\n                        0               1                2   Null\n         G4\n    0            4      1                0               3   Null\n 2      1    5          2                0               3   Null\n     3           6      3                1               2   Null\n\n                        4                5   Null\n             7\n                        5                4               6   Null\n\n                        6                5               7   Null\n\n                        7                6   Null"
+  },
+  {
+    "page": 22,
+    "text": "  Graph Representations (7/16)\n▪ Adjacency lists\n   ▪ There is one list for each vertex in G.\n   ▪ The nodes in list i represent the vertices that are\n     adjacent from vertex i"
+  },
+  {
+    "page": 23,
+    "text": "Graph Representations (8/16)\n▪Sequential Representation of Graph\n\n\n\n\n\n\n   0          4\n\n2     1    5\n   3         6\n\n           7"
+  },
+  {
+    "page": 24,
+    "text": "      Graph Representations (9/16)\n▪ Sequential Representation of Graph\n   ▪  node[0] ~ node[n-1] gives the starting point of the list for\n      vertex i, 0≦in\n   ▪  node[n] stores “n+2e+1”\n   ▪  The vertices adjacent from vertex i   are stored in\n      node[node[i]], … , node[node[i+1]-1], 0≦in"
+  },
+  {
+    "page": 25,
+    "text": " Graph Representations (10/16)\n\n▪ Interesting Operations\n   ▪ degree of a vertex in an undirected graph\n       ▪# of nodes in adjacency list\n   ▪ # of edges in a graph\n       ▪determined in O(n+e)\n   ▪ out-degree    of a vertex in a directed graph\n       ▪# of nodes in its adjacency list\n   ▪ in-degree    of a vertex in a directed graph\n       ▪traverse the whole data structure"
+  },
+  {
+    "page": 26,
+    "text": " Graph Representations (11/16)\n▪ Finding In-degree     of Vertices\n\n         0                   1       NULL\n                 0\n         1       1           0       NULL\n\n                 2           1       NULL\n         2      Inverse adjacency list of G3"
+  },
+  {
+    "page": 27,
+    "text": " Graph Representations (12/16)\n▪ Changing Node Structure\n\n                      0              1                2\n\n0                                0    1 NULLNULL\n\n\n1                1    0NULL                      1    2 NULLNULL   0\n\n\n2            NULL                                                  1\n\n\n               Orthogonal representation of G  3                   2"
+  },
+  {
+    "page": 28,
+    "text": "Graph Representations (13/16)\n▪  Adjacency list\n     ▪  Two nodes for an edge\n\n   Head nodes    vertex links\n0              3              1              2   NULL\n\n1              2              0              3   NULL\n\n2              3              0              1   NULL\n                                                                  0\n3              2              1              0   NULL     1         2\n\n                                                         G1       3"
+  },
+  {
+    "page": 29,
+    "text": "   Graph Representations (14/16)\n  ▪  Adjacency Multlists\n\n     0          0                N1     0    1    N2    N4    edge(0,1)\n1          2    1                N2     0     2    N3   N4    edge(0,2)\n     3          2                N3     0     3   Null  N5    edge(0,3)\n\n                3                N4     1     2    N5    N6   edge(1,2)\n\n                                 N5     1     3   Null   N6   edge(1,3)\n\n                                 N6     2     3   Null  Null  edge(2,3)"
+  },
+  {
+    "page": 30,
+    "text": "  Graph Representations (15/16)\n▪ Adjacency Multilists\n  ▪ exactly one node for each edge."
+  },
+  {
+    "page": 31,
+    "text": " Graph Representations (16/16)\n▪ Weighted edges\n   ▪ adjacency matrix: adj_mat[i][j] would keep the weights   .\n   ▪ adjacency lists: add a weight  field to the node\n     structure.\n\n\n           0\n      1        2\n           3\n          G1"
+  },
+  {
+    "page": 32,
+    "text": "       Graph Operations (1/20)\n\n▪ Traversal\n   ▪ start at a chosen node\n   ▪ preorder traversal: Depth First Search (DFS)\n   ▪ level order traversal: Breadth First Search (BFS)\n▪ Spanning Trees\n▪ Biconnected     Components"
+  },
+  {
+    "page": 33,
+    "text": "       Graph Operations (2/20)\ndepth first search (DFS): v0, v1, v3, v7, v4, v5, v2, v6"
+  },
+  {
+    "page": 34,
+    "text": "        Graph Operations (3/20)\ndepth first search (DFS): v0, v1, v3, v7, v4, v5, v2, v6\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                       using Adjacency List\n\n\n                                               [0][1][2][3][4][5][6][7]\n                                      visited:"
+  },
+  {
+    "page": 35,
+    "text": "▪ Depth First Search"
+  },
+  {
+    "page": 36,
+    "text": "▪  Depth First Search                                  w\n\n\n\n\n\n\n\n\n\n\n                                                              Data structure\n                                                              adjacency list: O(e)\n                                                              adjacency matrix: O(n2)\n\n\n                                                      #define FALSE       0\n                                                      #define TRUE        1\n                                                      short int visited[MAX_VERTICES];\n\n\n\n\n                                                                        [0][1][2][3][4][5][6][7]\n                                                             visited:\n                                                       output:    0  1   3  7  4  5  2  6"
+  },
+  {
+    "page": 37,
+    "text": "        Graph Operations (6/20)\nBreadth first search (BFS): v0, v1, v2, v3, v4, v5, v6, v7"
+  },
+  {
+    "page": 38,
+    "text": "          Graph Operations (7/20)\nBreadth first search (BFS): v0, v1, v2, v3, v4, v5, v6, v7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                               [0][1][2][3][4][5][6][7]\n                                      visited:"
+  },
+  {
+    "page": 39,
+    "text": "Breadth First Search"
+  },
+  {
+    "page": 40,
+    "text": "                                                   ▪  Breadth First Search :\n                                                                           Example\n\n\n\n\n                                                                         [0][1][2][3][4][5][6][7]\n                                                              visited:\n\n                                       out        0   1   2  3   4   5  6   7        in\n\n                                                            output:  0 1  2  3  4  5  6  7\n\n adjacency list: O(e)\n adjacency matrix: O(n2)\n\nw"
+  },
+  {
+    "page": 41,
+    "text": "       Graph Operations (10/20)\n▪  Connected components\n        ▪ simply making a call to either dfsor bfs\n▪  Connected graph:\n        ▪ simply making a call to either dfsor bfs\n        ▪ then determining if there is any unvisited vertex\n\n\n\n\n\n\n\n                                           adjacency list: O(n+e)\n                                           adjacency matrix: O(n2)"
+  },
+  {
+    "page": 42,
+    "text": "    Graph Operations (11/20)\n▪Spanning trees"
+  },
+  {
+    "page": 43,
+    "text": "   Graph Operations (12/20)\n▪"
+  },
+  {
+    "page": 44,
+    "text": "          Graph Operations (13/20)\n▪ We may use DFS or BFS to create a spanning tree\n   ▪  Depth first spanning tree when DFS is used\n   ▪  Breadth first spanning tree when BFS is used\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                  DFS                                            BFS"
+  },
+  {
+    "page": 45,
+    "text": "       Graph Operations (14/20)\n ▪  Articulation Points (node 1, 3, 5, 7)\n\n\n  0          8        9  0         8        9   0         8        9\n\n  1          7           1         7            1         7\n\n2    3    5           2     3   5            2     3   5\n\n  4          6           4         6            4         6\nConnected graph       two connected        one connected graph\n                        components"
+  },
+  {
+    "page": 46,
+    "text": "   Graph Operations (15/20)\n\nArticulation point:\nA vertex v of G  is an articulation point   iffthe deletion\nof v, together with the deletion of all edges incident to v,\nleaves behind a graph that has at least two connected\ncomponents."
+  },
+  {
+    "page": 47,
+    "text": "        Graph Operations (16/20)\n▪ Biconnected graph          :\n  a connected graph that has no articulation points.\n\n▪ Biconnected component             :\n  a maximal biconnected subgraph H\n          ▪ no other subgraph that is both biconnected and properly contains H."
+  },
+  {
+    "page": 48,
+    "text": "    Graph Operations (17/20)\n▪Biconnected component:"
+  },
+  {
+    "page": 49,
+    "text": "Graph Operations (18/20)\n\n\n\n\n\n\n       Biconnected Component\n\n\n\n\n\n        Connected Component"
+  },
+  {
+    "page": 50,
+    "text": "           Graph Operations (19/20)\n▪  Finding the biconnected components\n\n             4  0         9   8      98                    3   0\n                                                   1                     5\n             3               7  7                  4               5\n                1   0    5                                      6\n                    33     5                  2    2                6\n         2   2\n                                                3  1            7   7\n                4                6                                8          9\n                1                6            4     0              9       8\n                                                result of dfs(3)"
+  },
+  {
+    "page": 51,
+    "text": "Graph Operations (20/20)\n\n\n\n                      3\n               1                    5\n               4             5\n            2 2           6   6\n\n            3  1          7   7\n                            8          9\n            4  0             9      8"
+  },
+  {
+    "page": 52,
+    "text": "Minimum Cost Spanning Trees (1/9)\n▪  Cost of a spanning tree\n   ▪  the sum of the costs (weights) of the edges in the\n      spanning tree.\n▪  minimum-cost spanning tree\n   ▪  is a spanning tree of least cost."
+  },
+  {
+    "page": 53,
+    "text": "Minimum Cost Spanning Trees (2/9)\n▪  Algorithms can be used to obtain a minimum cost\n   spanning tree.\n        ▪Kruskal’s algorithm\n        ▪Prim’s algorithm\n        ▪Sollin’salgorithm\n    ▪ All the three use a design strategy called the greedy\n      method"
+  },
+  {
+    "page": 54,
+    "text": "Minimum Cost Spanning Trees (3/9)\n▪  Greedy Strategy\n    ▪  At each stage, we make the best decision\n       (selection) possible at this time.\n        ▪  using least-cost criterion for constructing minimum-cost\n           spanning trees\n        ▪  Make sure that the decision will result in a feasible solution\n        ▪  A feasible solution works within the constraints specified by\n           the problem"
+  },
+  {
+    "page": 55,
+    "text": " Minimum Cost Spanning Trees (4/9)\n▪ Kruskal’s Algorithm\n   ▪ adding edges    to treeT one at a time\n   ▪ Select the edges in non-decreasing order of the cost\n     (…sorting)\n   ▪ An edge is added to T    if it does not form a cycle\n                             0   28\n\n                        10        1\n                               14    16\n                       5       6     2\n                       25  24\n                          4    18  12\n        choose              22  3"
+  },
+  {
+    "page": 56,
+    "text": "Minimum Cost Spanning Trees (5/9)\n▪ Kruskal’s Algorithm (cont’d)\n\n\n\n                                               0  28\n\n                                           10       1\n                                                 14   16\n                                          5      6    2\n                                          25  24\n                                             4   18 12\n                              choose          22  3"
+  },
+  {
+    "page": 57,
+    "text": "Minimum Cost Spanning Trees (6/9)\n▪  Prim’s Algorithm\n   ▪  add a least cost edge  to T   such that the set of selected\n      edges is still a tree.\n   ▪  Repeat the edge addition step until T    contains n-1 edges.\n\n                            0   28\n\n                       10        1\n                              14    16\n                      5       6     2\n                      25  24\n                         4      18 12\n\n                           22  3"
+  },
+  {
+    "page": 58,
+    "text": "Minimum Cost Spanning Trees (7/9)\n▪ Prim’s Algorithm (cont’d)\n\n\n\n                                               0  28\n\n                                           10      1\n                                                14   16\n                                          5     6    2\n                                         25  24\n                                            4    18  12\n\n                                             22  3"
+  },
+  {
+    "page": 59,
+    "text": " Minimum Cost Spanning Trees (8/9)\n▪ Sollin’sAlgorithm\n\n                       0 28\n\n                   10      1\n                        14   16\n                  5     6    2\n                 25  24\n                    4    18 12\n\n                      22 3"
+  },
+  {
+    "page": 60,
+    "text": "   Minimum Cost Spanning Trees (9/9)\n▪  Sollin’s    Algorithm\n    ▪  During a stage, for each tree, select a minimum\n       cost edge to connect another tree in the forest.\n    ▪  Repeat until only one tree at the end of\n       a stage    or no edges remain          for selection.\n         ▪ Stage 1: (0, 5), (1, 6), (2, 3), (3, 2), (4, 3),\n           (5, 0), (6, 1){(0, 5)}, {(1, 6)}, {(2, 3), (4, 3)}\n         ▪ Stage 2: {(0, 5), (5, 4)}, {(1, 6), (1, 2)},\n            {(2, 3), (4, 3), (1, 2)}\n         ▪ Result: {(0, 5), (5, 4), (1, 6), (1, 2), (2, 3), (4, 3)}"
+  }
+]

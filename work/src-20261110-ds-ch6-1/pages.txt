@@ -1,0 +1,777 @@
+=== PDF p. 1 ===
+   CS235102
+Data Structures
+
+   Chapter 6 Graphs
+
+=== PDF p. 2 ===
+        Chapter 6 Graphs: Outline
+▪ The Graph Abstract Data Type
+   ▪ Graph Representations
+▪ Elementary Graph Operations
+   ▪ Death First and Breadth First Search
+   ▪ Spanning Tree
+▪ Minimum Cost Spanning Trees
+   ▪ Kruskal’s, Prim’s and Sollin’s Algorithm
+▪ Shortest Paths
+   ▪ Transitive Closure
+▪ Topological Sorts
+   ▪ Activity Networks
+   ▪ Critical Paths
+
+=== PDF p. 3 ===
+                       Graph (1/13)
+
+▪  Definitions
+    ▪  A graph    G  consists of two sets
+        ▪  a finite, nonempty set of vertices V(G)
+        ▪  a finite, possible empty set of edges E(G)
+        ▪  G(V,E) represents a graph
+    ▪  An  undirected graph        is one in which the pair of
+       vertices in an edge is unordered,           (v0, v1) = (v1,v0)
+    ▪  A directed graph      is one in which each edge is a
+       directed pair of vertices,      < v 0, v1> != <v1, v0>
+                                           tail                        head
+
+=== PDF p. 4 ===
+                  Graph (2/13)
+▪ Complete Graph
+   each pair of vertices is connected by an edge
+   ▪ complete undirected graph: n(n-1)/2 edges
+   ▪ complete directed graph: n(n-1) edges
+                                                         0
+      0                0                    0
+ 1         2     1            2       1          2       1
+
+      3                3           3     4    5     6    2
+      G1                                   G2            G3
+      complete graph                 incomplete graph
+
+=== PDF p. 5 ===
+                      Graph(3/13)
+▪  Restrictions on graphs
+    ▪ No self loops: A graph may not have an edge from a
+      vertex, i, back to itself.
+    ▪ No Multigraph: A graph may not have multiple
+      occurrences of the same edge. If we remove this
+      restriction, we obtain a graph referred to as a
+      multigraph
+
+
+
+
+
+     feedback                    multigraph
+     loops
+
+=== PDF p. 6 ===
+                   Graph (4/13)
+
+(v0, v1) is an edge
+▪ in an undirected graph,
+   ▪  v0and v1  are adjacent
+
+                 V0           V1
+▪ in a directed graph
+   ▪  v0is adjacent to v1, and v1 is adjacent from  v0
+
+                  V0         V1
+
+=== PDF p. 7 ===
+                  Graph (5/13)
+
+▪  A subgraph     of undirected graph     G  is an undirected
+   graph   G’ such that   V(G’)   V(G) and E(G’)    E(G).
+
+
+
+     0
+
+1         2
+     3
+    G1
+
+=== PDF p. 8 ===
+                     Graph (6/13)
+▪ A subgraph     of directed graph    G  is a directed graph
+  G’ such that   V(G’)    V(G) and E(G’)       E(G).
+
+
+
+           0
+
+
+           1
+
+           2
+          G3
+
+=== PDF p. 9 ===
+                        Graph (7/13)
+▪  Path
+    ▪  A  path  is a sequence of vertices, vp, vi1, vi2, ..., vin, vq,
+       such that (vp, vi1), (vi1, vi2), ..., (vin, vq) are edges in an
+       undirected graph.
+         ▪ A path such as (0, 2), (2, 1), (1, 3) is also written as 0, 2, 1, 3
+    ▪  The   length of a path is the number of edges on it
+
+
+              0                       0                       0
+
+       1             2         1             2          1            2
+              3                       3                       3
+
+=== PDF p. 10 ===
+                  Graph (8/13)
+▪ Simple path and cycle
+   ▪  simple path (simple directed path):         a path in
+     which all vertices, except possibly the first       and
+     the last, are distinct.
+   ▪ A  cycle  is a simple path in which the first and
+     the last vertices are the same.
+                                                    0
+
+                                               1          2
+                                                    3
+
+=== PDF p. 11 ===
+                        Graph (9/13)
+▪ Connected        graph
+   ▪  In an undirected graph G, two       vertices, v0 and v1, are
+      connected if there is a path in G from v0      to v1
+   ▪  An undirected graph is        connected if, for every pair
+      of distinct vertices vi, vj, there is a path from vi       to vj
+
+=== PDF p. 12 ===
+                     Graph (10/13)
+▪ Connected component
+   ▪ A  connected component     of an undirected graph is a
+     maximal connected subgraph.
+   ▪ A  tree is a graph that is connected and   acyclic (i.e,
+     has no cycle).
+
+=== PDF p. 13 ===
+                     Graph (11/13)
+▪  Strongly     Connected Component
+    ▪ A directed    graph is   strongly connected       if there is a
+      directed path from      vi to vj and also from     vjto vi
+    ▪ A  strongly   connected component          is a maximal
+      subgraph that is strongly connected
+
+                 0                 strongly connected component
+
+                 1                        0
+                                                             2
+
+                 2                        1
+                G3
+
+=== PDF p. 14 ===
+                      Graph (12/13)
+▪ For undirected graph
+   ▪  Degree   : the number of edges incident to that vertex.
+▪ For directed graph
+   ▪  in-degree  (v) : the number of edges that have      v as the
+      head
+   ▪  out-degree   (v) : the number of edges that have v      as the tail
+
+▪ If di is the degree of a vertex i        in a graph G     with n
+  vertices and e      edges, the number of edges is
+
+=== PDF p. 15 ===
+                   Graph (13/13)
+
+
+          undirected graph                    directed graph
+
+        3                     2               0     in:1, out: 1
+        0              3     0     3
+  1          2          1          2          1     in: 1, out: 2
+3               3   1      1   1        1
+        3 3         3      4    5     6       2     in: 1, out: 0
+
+       G1                   G2                G3
+
+=== PDF p. 16 ===
+  Graph Representations (1/16)
+▪ Adjacency Matrix
+▪ Adjacency Lists
+▪ Adjacency Multilists
+
+=== PDF p. 17 ===
+     Graph Representations (2/16)
+▪ Adjacency Matrix
+   ▪ The  adjacency matrix   of graph G  is a two-dimensional
+     array, say adj_mat
+   ▪ If the edge (vi, vj) is(not) in E(G), adj_mat[i][j]=1(0)
+
+
+                                         0
+               0
+           1        2                    1
+               3
+              G1                    G3   2
+
+=== PDF p. 18 ===
+     Graph Representations (3/16)
+▪ Adjacency Matrix
+   ▪ undirected graph: adjacency matrix is symmetric;
+   ▪ directed graph: the adjacency matrix for a digraph
+     need not be symmetric
+                                             0
+           0
+       1        2                            1
+           3                                 2
+           G1                            G3
+
+=== PDF p. 19 ===
+  Graph Representations (4/16)
+▪ Adjacency Matrix
+   ▪ degree  of any vertex, i, is its row sum
+   ▪ out-degree:  row sum
+   ▪ in-degree: column sum
+
+
+
+                                         0
+         0
+     1       2                           1
+         3                               2
+        G1                           G3
+
+=== PDF p. 20 ===
+  Graph Representations (5/16)
+▪ Adjacency Matrix
+   ▪ The complexity of examining if G   is connect
+       ▪G  is undirected: O(n2/2)
+       ▪G  is directed: O(n2)
+
+=== PDF p. 21 ===
+      Graph Representations (6/16)
+▪ Adjacency lists
+
+                        0               1                2   Null
+         G4
+    0            4      1                0               3   Null
+ 2      1    5          2                0               3   Null
+     3           6      3                1               2   Null
+
+                        4                5   Null
+             7
+                        5                4               6   Null
+
+                        6                5               7   Null
+
+                        7                6   Null
+
+=== PDF p. 22 ===
+  Graph Representations (7/16)
+▪ Adjacency lists
+   ▪ There is one list for each vertex in G.
+   ▪ The nodes in list i represent the vertices that are
+     adjacent from vertex i
+
+=== PDF p. 23 ===
+Graph Representations (8/16)
+▪Sequential Representation of Graph
+
+
+
+
+
+
+   0          4
+
+2     1    5
+   3         6
+
+           7
+
+=== PDF p. 24 ===
+      Graph Representations (9/16)
+▪ Sequential Representation of Graph
+   ▪  node[0] ~ node[n-1] gives the starting point of the list for
+      vertex i, 0≦in
+   ▪  node[n] stores “n+2e+1”
+   ▪  The vertices adjacent from vertex i   are stored in
+      node[node[i]], … , node[node[i+1]-1], 0≦in
+
+=== PDF p. 25 ===
+ Graph Representations (10/16)
+
+▪ Interesting Operations
+   ▪ degree of a vertex in an undirected graph
+       ▪# of nodes in adjacency list
+   ▪ # of edges in a graph
+       ▪determined in O(n+e)
+   ▪ out-degree    of a vertex in a directed graph
+       ▪# of nodes in its adjacency list
+   ▪ in-degree    of a vertex in a directed graph
+       ▪traverse the whole data structure
+
+=== PDF p. 26 ===
+ Graph Representations (11/16)
+▪ Finding In-degree     of Vertices
+
+         0                   1       NULL
+                 0
+         1       1           0       NULL
+
+                 2           1       NULL
+         2      Inverse adjacency list of G3
+
+=== PDF p. 27 ===
+ Graph Representations (12/16)
+▪ Changing Node Structure
+
+                      0              1                2
+
+0                                0    1 NULLNULL
+
+
+1                1    0NULL                      1    2 NULLNULL   0
+
+
+2            NULL                                                  1
+
+
+               Orthogonal representation of G  3                   2
+
+=== PDF p. 28 ===
+Graph Representations (13/16)
+▪  Adjacency list
+     ▪  Two nodes for an edge
+
+   Head nodes    vertex links
+0              3              1              2   NULL
+
+1              2              0              3   NULL
+
+2              3              0              1   NULL
+                                                                  0
+3              2              1              0   NULL     1         2
+
+                                                         G1       3
+
+=== PDF p. 29 ===
+   Graph Representations (14/16)
+  ▪  Adjacency Multlists
+
+     0          0                N1     0    1    N2    N4    edge(0,1)
+1          2    1                N2     0     2    N3   N4    edge(0,2)
+     3          2                N3     0     3   Null  N5    edge(0,3)
+
+                3                N4     1     2    N5    N6   edge(1,2)
+
+                                 N5     1     3   Null   N6   edge(1,3)
+
+                                 N6     2     3   Null  Null  edge(2,3)
+
+=== PDF p. 30 ===
+  Graph Representations (15/16)
+▪ Adjacency Multilists
+  ▪ exactly one node for each edge.
+
+=== PDF p. 31 ===
+ Graph Representations (16/16)
+▪ Weighted edges
+   ▪ adjacency matrix: adj_mat[i][j] would keep the weights   .
+   ▪ adjacency lists: add a weight  field to the node
+     structure.
+
+
+           0
+      1        2
+           3
+          G1
+
+=== PDF p. 32 ===
+       Graph Operations (1/20)
+
+▪ Traversal
+   ▪ start at a chosen node
+   ▪ preorder traversal: Depth First Search (DFS)
+   ▪ level order traversal: Breadth First Search (BFS)
+▪ Spanning Trees
+▪ Biconnected     Components
+
+=== PDF p. 33 ===
+       Graph Operations (2/20)
+depth first search (DFS): v0, v1, v3, v7, v4, v5, v2, v6
+
+=== PDF p. 34 ===
+        Graph Operations (3/20)
+depth first search (DFS): v0, v1, v3, v7, v4, v5, v2, v6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                       using Adjacency List
+
+
+                                               [0][1][2][3][4][5][6][7]
+                                      visited:
+
+=== PDF p. 35 ===
+▪ Depth First Search
+
+=== PDF p. 36 ===
+▪  Depth First Search                                  w
+
+
+
+
+
+
+
+
+
+
+                                                              Data structure
+                                                              adjacency list: O(e)
+                                                              adjacency matrix: O(n2)
+
+
+                                                      #define FALSE       0
+                                                      #define TRUE        1
+                                                      short int visited[MAX_VERTICES];
+
+
+
+
+                                                                        [0][1][2][3][4][5][6][7]
+                                                             visited:
+                                                       output:    0  1   3  7  4  5  2  6
+
+=== PDF p. 37 ===
+        Graph Operations (6/20)
+Breadth first search (BFS): v0, v1, v2, v3, v4, v5, v6, v7
+
+=== PDF p. 38 ===
+          Graph Operations (7/20)
+Breadth first search (BFS): v0, v1, v2, v3, v4, v5, v6, v7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                               [0][1][2][3][4][5][6][7]
+                                      visited:
+
+=== PDF p. 39 ===
+Breadth First Search
+
+=== PDF p. 40 ===
+                                                   ▪  Breadth First Search :
+                                                                           Example
+
+
+
+
+                                                                         [0][1][2][3][4][5][6][7]
+                                                              visited:
+
+                                       out        0   1   2  3   4   5  6   7        in
+
+                                                            output:  0 1  2  3  4  5  6  7
+
+ adjacency list: O(e)
+ adjacency matrix: O(n2)
+
+w
+
+=== PDF p. 41 ===
+       Graph Operations (10/20)
+▪  Connected components
+        ▪ simply making a call to either dfsor bfs
+▪  Connected graph:
+        ▪ simply making a call to either dfsor bfs
+        ▪ then determining if there is any unvisited vertex
+
+
+
+
+
+
+
+                                           adjacency list: O(n+e)
+                                           adjacency matrix: O(n2)
+
+=== PDF p. 42 ===
+    Graph Operations (11/20)
+▪Spanning trees
+
+=== PDF p. 43 ===
+   Graph Operations (12/20)
+▪
+
+=== PDF p. 44 ===
+          Graph Operations (13/20)
+▪ We may use DFS or BFS to create a spanning tree
+   ▪  Depth first spanning tree when DFS is used
+   ▪  Breadth first spanning tree when BFS is used
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                  DFS                                            BFS
+
+=== PDF p. 45 ===
+       Graph Operations (14/20)
+ ▪  Articulation Points (node 1, 3, 5, 7)
+
+
+  0          8        9  0         8        9   0         8        9
+
+  1          7           1         7            1         7
+
+2    3    5           2     3   5            2     3   5
+
+  4          6           4         6            4         6
+Connected graph       two connected        one connected graph
+                        components
+
+=== PDF p. 46 ===
+   Graph Operations (15/20)
+
+Articulation point:
+A vertex v of G  is an articulation point   iffthe deletion
+of v, together with the deletion of all edges incident to v,
+leaves behind a graph that has at least two connected
+components.
+
+=== PDF p. 47 ===
+        Graph Operations (16/20)
+▪ Biconnected graph          :
+  a connected graph that has no articulation points.
+
+▪ Biconnected component             :
+  a maximal biconnected subgraph H
+          ▪ no other subgraph that is both biconnected and properly contains H.
+
+=== PDF p. 48 ===
+    Graph Operations (17/20)
+▪Biconnected component:
+
+=== PDF p. 49 ===
+Graph Operations (18/20)
+
+
+
+
+
+
+       Biconnected Component
+
+
+
+
+
+        Connected Component
+
+=== PDF p. 50 ===
+           Graph Operations (19/20)
+▪  Finding the biconnected components
+
+             4  0         9   8      98                    3   0
+                                                   1                     5
+             3               7  7                  4               5
+                1   0    5                                      6
+                    33     5                  2    2                6
+         2   2
+                                                3  1            7   7
+                4                6                                8          9
+                1                6            4     0              9       8
+                                                result of dfs(3)
+
+=== PDF p. 51 ===
+Graph Operations (20/20)
+
+
+
+                      3
+               1                    5
+               4             5
+            2 2           6   6
+
+            3  1          7   7
+                            8          9
+            4  0             9      8
+
+=== PDF p. 52 ===
+Minimum Cost Spanning Trees (1/9)
+▪  Cost of a spanning tree
+   ▪  the sum of the costs (weights) of the edges in the
+      spanning tree.
+▪  minimum-cost spanning tree
+   ▪  is a spanning tree of least cost.
+
+=== PDF p. 53 ===
+Minimum Cost Spanning Trees (2/9)
+▪  Algorithms can be used to obtain a minimum cost
+   spanning tree.
+        ▪Kruskal’s algorithm
+        ▪Prim’s algorithm
+        ▪Sollin’salgorithm
+    ▪ All the three use a design strategy called the greedy
+      method
+
+=== PDF p. 54 ===
+Minimum Cost Spanning Trees (3/9)
+▪  Greedy Strategy
+    ▪  At each stage, we make the best decision
+       (selection) possible at this time.
+        ▪  using least-cost criterion for constructing minimum-cost
+           spanning trees
+        ▪  Make sure that the decision will result in a feasible solution
+        ▪  A feasible solution works within the constraints specified by
+           the problem
+
+=== PDF p. 55 ===
+ Minimum Cost Spanning Trees (4/9)
+▪ Kruskal’s Algorithm
+   ▪ adding edges    to treeT one at a time
+   ▪ Select the edges in non-decreasing order of the cost
+     (…sorting)
+   ▪ An edge is added to T    if it does not form a cycle
+                             0   28
+
+                        10        1
+                               14    16
+                       5       6     2
+                       25  24
+                          4    18  12
+        choose              22  3
+
+=== PDF p. 56 ===
+Minimum Cost Spanning Trees (5/9)
+▪ Kruskal’s Algorithm (cont’d)
+
+
+
+                                               0  28
+
+                                           10       1
+                                                 14   16
+                                          5      6    2
+                                          25  24
+                                             4   18 12
+                              choose          22  3
+
+=== PDF p. 57 ===
+Minimum Cost Spanning Trees (6/9)
+▪  Prim’s Algorithm
+   ▪  add a least cost edge  to T   such that the set of selected
+      edges is still a tree.
+   ▪  Repeat the edge addition step until T    contains n-1 edges.
+
+                            0   28
+
+                       10        1
+                              14    16
+                      5       6     2
+                      25  24
+                         4      18 12
+
+                           22  3
+
+=== PDF p. 58 ===
+Minimum Cost Spanning Trees (7/9)
+▪ Prim’s Algorithm (cont’d)
+
+
+
+                                               0  28
+
+                                           10      1
+                                                14   16
+                                          5     6    2
+                                         25  24
+                                            4    18  12
+
+                                             22  3
+
+=== PDF p. 59 ===
+ Minimum Cost Spanning Trees (8/9)
+▪ Sollin’sAlgorithm
+
+                       0 28
+
+                   10      1
+                        14   16
+                  5     6    2
+                 25  24
+                    4    18 12
+
+                      22 3
+
+=== PDF p. 60 ===
+   Minimum Cost Spanning Trees (9/9)
+▪  Sollin’s    Algorithm
+    ▪  During a stage, for each tree, select a minimum
+       cost edge to connect another tree in the forest.
+    ▪  Repeat until only one tree at the end of
+       a stage    or no edges remain          for selection.
+         ▪ Stage 1: (0, 5), (1, 6), (2, 3), (3, 2), (4, 3),
+           (5, 0), (6, 1){(0, 5)}, {(1, 6)}, {(2, 3), (4, 3)}
+         ▪ Stage 2: {(0, 5), (5, 4)}, {(1, 6), (1, 2)},
+            {(2, 3), (4, 3), (1, 2)}
+         ▪ Result: {(0, 5), (5, 4), (1, 6), (1, 2), (2, 3), (4, 3)}

@@ -1,0 +1,2805 @@
+{
+  "meta": {
+    "key": "data-structures/chapter-6-1",
+    "course": "data-structures",
+    "courseName": "資料結構",
+    "courseTag": "COMPUTER SCIENCE · GRAPHS",
+    "courseDescription": "從樹與圖，理解資料的關係、走訪與最佳化。",
+    "unit": "chapter-6-1",
+    "label": "第六章（6-1）",
+    "number": 6,
+    "title": "圖的表示、走訪與最小生成樹",
+    "english": "Graphs: Representation, Traversal and MST",
+    "pdf": "raw/pdfs/CH6-1_2026.pdf",
+    "assetBase": "website/assets/data-structures-ch6-1/",
+    "sourceWiki": "wiki/sources/src-20261110-ds-ch6-1.md",
+    "sourceId": "src-20261110-ds-ch6-1",
+    "downloads": "website/downloads/data-structures-ch6-1",
+    "script": "website/lessons/data-structures-ch6-1.js",
+    "diagrams": "graphs",
+    "expectedPages": 60,
+    "sources": [
+      {
+        "id": "src-20261110-ds-ch6-1",
+        "pdf": "raw/pdfs/CH6-1_2026.pdf",
+        "pages": 60
+      }
+    ],
+    "groups": [
+      [
+        "封面與範圍",
+        1,
+        2
+      ],
+      [
+        "圖的定義",
+        3,
+        15
+      ],
+      [
+        "儲存表示",
+        16,
+        31
+      ],
+      [
+        "DFS與BFS",
+        32,
+        41
+      ],
+      [
+        "生成樹與雙連通",
+        42,
+        51
+      ],
+      [
+        "最小成本生成樹",
+        52,
+        60
+      ]
+    ],
+    "references": [
+      {
+        "title": "資料結構6-1原始PDF",
+        "url": "raw/pdfs/CH6-1_2026.pdf",
+        "detail": "主要來源，60頁全讀；作者與發布日未知，PDF屬性Gary不逕作作者"
+      },
+      {
+        "title": "MIT 6.006 Lecture13｜BFS typed notes",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf",
+        "detail": "2026-11-10有限閱讀PDF pp.3–6中鄰接表示、BFS與分析，未匯入魔術方塊例"
+      },
+      {
+        "title": "CMU Lecture11｜Graphs II",
+        "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture11.pdf",
+        "detail": "Victor Adamchik，2014-02-07；僅PDF p.1與pp.4–5的走訪、low與根例外"
+      },
+      {
+        "title": "IARCS｜Articulation points",
+        "url": "https://www.iarcs.org.in/inoi/online-study-material/topics/articulation-points.php",
+        "detail": "有限閱讀敘述判準；原網頁偽碼有變數／註解疑點，未複製使用"
+      },
+      {
+        "title": "UT Austin｜Minimum Spanning Tree",
+        "url": "https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html",
+        "detail": "Vijay K. Garg；僅Setting、cut property與三種古典方法，未使用LLP延伸或原碼"
+      },
+      {
+        "title": "Northeastern Lecture32｜MST",
+        "url": "https://course.khoury.northeastern.edu/cs2510sp21/lecture32.html",
+        "detail": "僅導言Sollin命名與32.2 Prim候選跨邊；未匯入Java實作"
+      }
+    ],
+    "referenceNote": "6-1共60頁全部對應。最短路徑、拓樸排序等只在目錄出現，未列入已教授範圍。原文疑點與代理推導分開；原始片段缺佇列依賴，補齊的C測試程式與原碼驗證範圍見交付紀錄。外部文獻需連網。"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "title": "第六章：圖形（6-1）",
+      "translation": "CS235102 資料結構（Data Structures），第六章：圖形（Graphs）。",
+      "explanation": "第五章的樹只有特定階層關係，圖允許一般的網路連結與循環。本單元先定義頂點與邊，選擇儲存表示，再用DFS／BFS探索，最後處理單點故障與低成本連通。本頁在網站以自製封面呈現，原檔完整保留。",
+      "supplement": "",
+      "sourcePage": 1,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 1",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": true
+    },
+    {
+      "page": 2,
+      "title": "第六章目錄與本份範圍",
+      "translation": "章節目錄：圖形抽象資料型別與表示；基本圖操作，包括深度優先、廣度優先搜尋及生成樹；最小成本生成樹，包括Kruskal、Prim、Sollin；最短路徑及遞移閉包；拓樸排序、活動網路與關鍵路徑。原頁將Depth First誤寫為Death First。",
+      "explanation": "這是整章路線圖，不代表每個項目都已收錄在6-1。這份PDF共60頁，最後止於Sollin演算法；最短路徑、遞移閉包、拓樸排序、活動網路與關鍵路徑只有目錄名稱，尚無完整內文。教材不將它們標為已教授，也不假造後續頁面。",
+      "supplement": "",
+      "sourcePage": 2,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 2",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 3,
+      "title": "圖的頂點、邊與方向",
+      "translation": "圖G由兩個集合組成：有限且非空的頂點集V(G)，有限且可以為空的邊集E(G)，記為G(V,E)。無向圖的邊是無序對，(v0,v1)=(v1,v0)。有向圖的邊是有序對，〈v0,v1〉≠〈v1,v0〉；箭頭由tail（尾）指向head（頭）。",
+      "explanation": "先把研究對象抽象成頂點，再用邊表示關係。無向邊只是一對端點，有向邊還記錄出發與到達；同兩個頂點可分別存在兩個相反方向的邊。E可以空，所以只有一個或多個孤立頂點仍可成圖，不像樹必須連在一起。",
+      "supplement": "",
+      "sourcePage": 3,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 3",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 4,
+      "title": "完全圖與邊數",
+      "translation": "完全圖中每一對不同頂點都有相應邊。n頂點完全無向圖有n(n−1)/2邊；完全有向圖有n(n−1)邊。圖G1為四頂點完全無向圖；G2為七頂點、六邊的非完全圖；G3有0→1、1→0、1→2，也非完全有向圖。G1旁圖把頂點排成方形仍保留全部六邊。",
+      "explanation": "無向圖先選起點n種，再選不同終點n−1種，但每條邊被兩端各數一次，所以除2。四頂點得4×3/2=6。若有向，0→1和1→0不同，不能除2；三頂點完全有向圖應有6邊，G3僅3邊，因此不是完全圖。",
+      "supplement": "",
+      "sourcePage": 4,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 4",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 5,
+      "title": "本章的簡單圖限制",
+      "translation": "不允許自環：不放從頂點i回到i的邊。不允許重複邊：同一條邊不重複出現；取消此限制會得到多重圖（multigraph）。圖左圈出feedback loops，圖右以同端點間的多條曲線表示重邊。",
+      "explanation": "這是本章採用的圖模型，不是說所有圖論研究都禁止自環或重邊。前頁邊數上限及後面的0/1矩陣建立在這組限制上。有向圖的0→1與1→0是不同有序邊，不算同一條邊的重複。",
+      "supplement": "",
+      "sourcePage": 5,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 5",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 6,
+      "title": "相鄰與相鄰方向",
+      "translation": "若(v0,v1)是無向邊，v0和v1相鄰。若〈v0,v1〉是有向邊，則v0 adjacent to v1，而v1 adjacent from v0，圖示箭頭由v0指v1。",
+      "explanation": "無向相鄰關係對稱；有向時須說清出邊或入邊。從v0找「可以走到哪裡」要沿箭頭，從v1找「誰能直接進來」則查入邊。英文to/from容易互換，教材後面以出鄰居、入鄰居搭配箭頭方向表達。",
+      "supplement": "",
+      "sourcePage": 6,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 6",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 7,
+      "title": "無向子圖",
+      "translation": "G的無向子圖G′須滿足V(G′)⊆V(G)、E(G′)⊆E(G)。圖以完全圖G1示範：只有頂點0；0接1、2的兩邊；1,2,3形成三角形；以及四頂點只保留(0,3)、(1,2)、(2,3)。",
+      "explanation": "挑選頂點與邊時，每條保留邊的兩個端點都必須留在V(G′)。子圖不要求連通，也不要求保留所選頂點間的全部原邊；後者才是「誘導子圖」的額外條件。圖中線段交叉若沒有頂點標記，不會憑空多出交會節點。",
+      "supplement": "",
+      "sourcePage": 7,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 7",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 8,
+      "title": "有向子圖",
+      "translation": "有向子圖同樣要求頂點集與邊集為原圖的子集合。G3原邊為0→1、1→0、1→2。例圖依序為孤立0；0→1；0→1→2；0與1互相指向且2孤立。",
+      "explanation": "移除邊可破壞原有可達性，例如保留0→1卻移除1→0後，1無法回0。不能任意把1→2翻成2→1，因為那不是原邊的子集合。最右例保留所有頂點卻孤立2，仍是合法子圖。",
+      "supplement": "",
+      "sourcePage": 8,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 8",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 9,
+      "title": "路徑與長度",
+      "translation": "路徑是頂點序列vp,vi1,vi2,…,vin,vq，其中連續頂點對都是圖中的邊。例如(0,2),(2,1),(1,3)可寫成0,2,1,3。路徑長度是其中的邊數。下圖用紅線展示同一圖內不同路徑。",
+      "explanation": "0→2→1→3共四個頂點位置，卻只有三次移動，所以長度3，不是4。本頁討論無向圖；移到有向圖時每一步還須符合箭頭。後面若邊帶權，權重和是另一個量，不能自動等同此處的邊數長度。",
+      "supplement": "",
+      "sourcePage": 9,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 9",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 10,
+      "title": "簡單路徑與環",
+      "translation": "簡單路徑／簡單有向路徑：除了可能相同的第一與最後頂點外，其餘頂點彼此不同。環（cycle）是首尾相同的簡單路徑。圖以0,1,2,3上的閉合紅線示意。",
+      "explanation": "在本講義慣例下，0,1,3是簡單路徑；0,1,3,0首尾相同而中間不重複，是一個環。0,1,0,2的內部重訪0就不符合簡單路徑。這裡不把沿同一無向邊來回走一次當成簡單圖中的普通環。",
+      "supplement": "",
+      "sourcePage": 10,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 10",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 11,
+      "title": "連通頂點與連通圖",
+      "translation": "在無向圖G中，若v0到v1有路徑，兩頂點連通。若每一對不同頂點vi、vj之間都有路徑，整張無向圖就是連通圖。",
+      "explanation": "連通不要求任意兩點直接相鄰，允許經過中間點。以鏈4–5–6–7而言，4和7沒有直接邊，但可經5、6，所以仍連通。判定整圖時需要覆蓋每個頂點，不能看到一組可通就說全圖連通。",
+      "supplement": "",
+      "sourcePage": 11,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 11",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 12,
+      "title": "連通分量與樹",
+      "translation": "無向圖的連通分量是極大連通子圖。樹是連通且無環的圖。範例顯示H1={0,1,2,3}的四邊環，和H2={4,5,6,7}的鏈4–5–6–7，兩塊之間沒有邊。",
+      "explanation": "「極大」表示已不能再加入原圖中的其他頂點仍維持連通，不是選擇節點數最多的一塊。H1和H2都算分量，即使大小不同也不影響定義。H2連通且無環，所以是樹；H1有環，所以不是樹。這把第五章樹的階層表示連到一般圖的結構性質。",
+      "supplement": "",
+      "sourcePage": 12,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 12",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 13,
+      "title": "強連通與強連通分量",
+      "translation": "有向圖強連通，是任意vi、vj之間都有vi到vj及vj到vi的有向路徑。強連通分量是極大強連通子圖。G3的分量為{0,1}及{2}，0與1互通，2單獨一塊。",
+      "explanation": "0可經1走到2，但2沒有出邊，不能回0或1，故三個點合起來不強連通。單頂點允許長度0的自達路徑，所以2可作一個強連通分量。本頁只定義與讀圖，尚未提供Tarjan／Kosaraju等強連通演算法；後面的普通DFS外迴圈不能直接拿來算SCC。",
+      "supplement": "",
+      "sourcePage": 13,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 13",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 14,
+      "title": "度數、入度、出度與握手公式",
+      "translation": "無向圖的度數是與頂點相接的邊數。有向圖in-degree(v)數以v為頭的邊，out-degree(v)數以v為尾的邊。若無向圖有n頂點、e邊，第i點度數為di，則 e=(Σ(i=0..n−1)di)/2。",
+      "explanation": "無向邊在兩個端點各貢獻1度，所以總度數是2e。方向圖則每條邊對某個頂點貢獻一次出度、對另一頂點貢獻一次入度，因此Σ入度=Σ出度=e。此處度數與第五章「節點的孩子數」不同，無向樹裡非根的圖度數還包含父邊。",
+      "supplement": "",
+      "sourcePage": 14,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 14",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 15,
+      "title": "三張圖的度數驗算",
+      "translation": "G1四點度數皆3，總度12，邊數6。G2的0度數2，1與2各3，3,4,5,6各1，總度12，邊數6。G3：0入1出1；1入1出2；2入1出0。",
+      "explanation": "G2按圖：0連1,2；1連0,3,4；2連0,5,6，共六條邊。度數和2+3+3+1+1+1+1=12，除2得6。G3入度和3、出度和3，對應三條有向邊；不能把Σ入度再除2。",
+      "supplement": "",
+      "sourcePage": 15,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 15",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 16,
+      "title": "圖的三種表示",
+      "translation": "圖表示包括鄰接矩陣（Adjacency Matrix）、鄰接串列（Adjacency Lists）與鄰接多重串列（Adjacency Multilists）。",
+      "explanation": "表示法不改變邊的數學集合，卻會改變操作代價。矩陣適合直接查某條邊是否存在；串列只儲存實際鄰居；多重串列讓同一無向邊由兩個端點共用一個紀錄。接下來也會介紹反向串列與有向圖十字鏈結。",
+      "supplement": "",
+      "sourcePage": 16,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 16",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 17,
+      "title": "鄰接矩陣的定義與範例",
+      "translation": "圖G的鄰接矩陣是二維陣列adj_mat；(vi,vj)有邊時adj_mat[i][j]=1，否則0。G1矩陣逐列為[0,1,1,1]、[1,0,1,1]、[1,1,0,1]、[1,1,1,0]。G3逐列為[0,1,0]、[1,0,1]、[0,0,0]。",
+      "explanation": "第i列表示從i出發看所有終點，第j欄表示終點j。因此G3的[1][2]=1是1→2；[2][1]=0表示2不能直接回1。本章無自環，所以對角線全0。n點矩陣不論邊少或多，都先保留n²個位置。",
+      "supplement": "",
+      "sourcePage": 17,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 17",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 18,
+      "title": "矩陣對稱性與方向",
+      "translation": "無向圖的鄰接矩陣對稱；有向圖的矩陣不一定對稱。原頁重列G1的四階矩陣與G3的三階矩陣。",
+      "explanation": "無向邊(i,j)與(j,i)是同一件事，所以Aij=Aji。G1主對角兩側一一對應。G3的1→2存在而2→1不存在，因此不對稱；但若每個有向邊都有反向邊，有向圖矩陣也可能對稱，「不一定」不能改說「一定不」。",
+      "supplement": "",
+      "sourcePage": 18,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 18",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 19,
+      "title": "由矩陣求度數",
+      "translation": "無向圖頂點i度數為其橫列總和Σj adj_mat[i][j]。有向圖出度為第i列總和；頂點j入度為第j直欄總和Σi adj_mat[i][j]。原頁重列G1與G3矩陣。",
+      "explanation": "G3第1列[1,0,1]有兩個1，所以1出度2；第1欄[1,0,0]只有一個1，所以1入度1。畫出i→j後就能記住「出看列、入看欄」。對無向簡單圖，列欄相同；本頁公式不直接套用有自環且度數把自環計2的其他慣例。",
+      "supplement": "",
+      "sourcePage": 19,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 19",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 20,
+      "title": "矩陣掃描與連通判定的區別",
+      "translation": "原頁標「檢查G是否connect的複雜度」，列無向O(n²/2)、有向O(n²)。",
+      "explanation": "矩陣有n²格，無向對稱性可讓掃描不重複讀兩半；1/2在大O中可省，所以兩者同屬O(n²)。但只檢查矩陣有幾個1或每列非0，不能證連通：兩個互不相接的三角形每點都有鄰居，仍不連通。正確要在矩陣上做DFS／BFS等可達性搜尋；有向圖還須先說指強連通還是忽略方向的弱連通。",
+      "supplement": "",
+      "sourcePage": 20,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 20",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 21,
+      "title": "鄰接串列：兩個分量的例子",
+      "translation": "G4有兩塊：0–1–3–2–0的四邊環，及4–5–6–7的鏈。各串列為0:[1,2]；1:[0,3]；2:[0,3]；3:[1,2]；4:[5]；5:[4,6]；6:[5,7]；7:[6]，各尾端接NULL。",
+      "explanation": "graph[i]保存頂點i第一個鄰居紀錄，link再接下一個。無向邊0–1會在0串列寫1，也在1串列寫0，因此七條邊共十四個鄰接紀錄。先由0搜尋只能走到0,1,2,3，還需另從4啟動才能涵蓋整圖。",
+      "supplement": "",
+      "sourcePage": 21,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 21",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 22,
+      "title": "鄰接節點的C結構",
+      "translation": "每頂點有一條串列；串列i的節點列出從i可直接到達的鄰居。原碼：\n```c\n#define MAX_VERTICES 50\ntypedef struct node *node_pointer;\ntypedef struct node {\n    int vertex;\n    struct node *link;\n};\nnode_pointer graph[MAX_VERTICES];\nint n = 0; /* 目前使用的頂點數 */\n```",
+      "explanation": "vertex存鄰居編號，不是這份紀錄所屬的i；例如graph[0]的第一份紀錄vertex=1。link接同一串列下一個紀錄，NULL代表結束。MAX_VERTICES是容量，n才是目前頂點數，索引需小於n及容量。原碼第二段typedef未給別名；教學完整宣告可寫struct node { ... };，不要把片段當已完成建圖程式。",
+      "supplement": "",
+      "sourcePage": 22,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 22",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 23,
+      "title": "鄰接串列的連續陣列表示",
+      "translation": "圖把G4串列放進單一node陣列：node[0..8]=[9,11,13,15,17,18,20,22,23]；node[9..22]=[1,2,0,3,0,3,1,2,5,4,6,5,7,6]。0..7為各列起點，8為尾端界線。紅色0..7標示各鄰接段所屬頂點，並非要取代原本鄰居值。",
+      "explanation": "例如頂點0的資料從node[0]=9開始，到node[1]−1=10結束，因此鄰居是node[9]=1、node[10]=2。頂點4範圍17..17，只有鄰居5。全部連續保存，省去每個鄰接紀錄的link指標；但修改中間資料可能需要移動後續內容。",
+      "supplement": "",
+      "sourcePage": 23,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 23",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 24,
+      "title": "起點表與最後哨兵索引",
+      "translation": "node[0]到node[n−1]保存每頂點串列起點；node[n]保存n+2e+1。頂點i鄰居位於node[node[i]]到node[node[i+1]−1]（0≤i<n）。",
+      "explanation": "此格式使用n+1個起點／界線格，再放2e個無向鄰接紀錄，所以資料起於n+1，最後一格索引n+2e，尾界線是n+2e+1。G4的n=8,e=7，尾界23，合法資料到22，對應前頁。若是有向圖，每邊只放一次，尾界應改成n+e+1；這是格式推導，不是原頁另列的公式。",
+      "supplement": "",
+      "sourcePage": 24,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 24",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 25,
+      "title": "串列操作的代價",
+      "translation": "無向頂點度數等於其鄰接串列節點數；全圖邊數可於O(n+e)內計算。有向出度等於本列節點數；要找入度，需走訪整個資料結構。",
+      "explanation": "無向掃描各串列長度後總和除2；有向則總和直接等於e。只求某點v的入度時，若只有出鄰居串列，就要到每列數多少紀錄指v，最壞O(n+e)。若預存每點入度計數器，查詢會更快，但每次改邊也必須同步維護。",
+      "supplement": "",
+      "sourcePage": 25,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 25",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 26,
+      "title": "反向鄰接串列",
+      "translation": "圖為G3的inverse adjacency list：頂點0的入鄰居[1]；頂點1的入鄰居[0]；頂點2的入鄰居[1]。原圖仍是0↔1、1→2。",
+      "explanation": "一般出串列graph[1]=[0,2]回答「1指向誰」；反向串列in[1]=[0]回答「誰指向1」。因此入度就是反向串列長度，不必每次掃全圖。建兩套串列要額外空間，並在新增／刪除邊時維持一致。",
+      "supplement": "",
+      "sourcePage": 26,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 26",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 27,
+      "title": "十字鏈結：同時連接入邊與出邊",
+      "translation": "G3的orthogonal representation把每條有向邊保存一次：邊節點有尾、頭及入／出鏈。三條邊為0→1、1→0、1→2。每頂點表頭同時提供入邊鏈與出邊鏈入口；圖以不同藍色欄位區分，旁列矩陣[0,1,0]、[1,0,1]、[0,0,0]。",
+      "explanation": "同一份1→2紀錄要能出現在1的出鏈，也要能出現在2的入鏈，所以需要兩個不同next欄位。沿入鏈查固定頭，沿出鏈查固定尾；不能把兩種next混用。這不是多複製一份反向邊，也沒有把原方向反轉。",
+      "supplement": "",
+      "sourcePage": 27,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 27",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 28,
+      "title": "無向串列：每邊兩份紀錄",
+      "translation": "G1鄰接串列：0:[3,1,2]；1:[2,0,3]；2:[3,0,1]；3:[2,1,0]。每條無向邊使用兩個節點。圖有head nodes和vertex links。",
+      "explanation": "邊0–1同時出現在0串列中的1與1串列中的0，兩份紀錄表示同一原邊。若要給邊加刪除標記、權重或操作一次的狀態，兩份副本需同步。鄰居排列可不同，不影響圖集合，但會影響下一節DFS的具體拜訪順序。",
+      "supplement": "",
+      "sourcePage": 28,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 28",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 29,
+      "title": "鄰接多重串列的六個共用邊節點",
+      "translation": "G1六條無向邊各一個紀錄：N1=(0,1,N2,N4)，N2=(0,2,N3,N4)，N3=(0,3,NULL,N5)，N4=(1,2,N5,N6)，N5=(1,3,NULL,N6)，N6=(2,3,NULL,NULL)。四欄依序是vertex1、vertex2、path1、path2；各頂點表頭分別指N1、N1、N2、N3。",
+      "explanation": "沿頂點0：N1的vertex1=0，跟path1到N2，再到N3，再NULL。沿頂點1：先N1，此時1是vertex2，跟path2到N4；N4的vertex1=1，再跟path1到N5。每一步都先辨認目前頂點在第幾端，才能選對下一條連結；共用不代表所有頂點都跟同一欄。",
+      "supplement": "",
+      "sourcePage": 29,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 29",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 30,
+      "title": "多重串列的C邊結構",
+      "translation": "每條邊恰有一份節點，格式marked、vertex1、vertex2、path1、path2。原碼：\n```c\ntypedef struct edge *edge_pointer;\ntypedef struct edge {\n    short int marked;\n    int vertex1;\n    int vertex2;\n    edge_pointer path1;\n    edge_pointer path2;\n};\nedge_pointer graph[MAX_VERTICES];\n```",
+      "explanation": "marked保存已處理狀態，兩個vertex欄保留端點；path1連下一條與vertex1相接的邊，path2對應vertex2。前頁六邊只需六個邊物件，比普通無向串列的十二個鄰接紀錄少，但單物件欄位更多，不能直接說記憶體必減半。原碼typedef未給別名的問題同p.22。",
+      "supplement": "",
+      "sourcePage": 30,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 30",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 31,
+      "title": "加權邊的儲存",
+      "translation": "加權圖：鄰接矩陣以adj_mat[i][j]保存權重；鄰接串列則在節點結構加weight欄位。原頁仍附未加權G1的0/1矩陣作結構對照，未另指定實際權重。",
+      "explanation": "把1改為權重後，要另外定義「無邊」的表示。若合法邊可重0，就不能拿0同時表示無邊；可用獨立存在旗標或合適哨兵。後面MST的權重是邊成本，選擇時看總和；本頁沒有給出新數值，不替附圖臆造成本。",
+      "supplement": "",
+      "sourcePage": 31,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 31",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 32,
+      "title": "圖走訪與樹走訪的關係",
+      "translation": "從選定頂點出發走訪：前序式探索對應Depth First Search（DFS，深度優先）；層序式探索對應Breadth First Search（BFS，廣度優先）。本節也涵蓋生成樹與雙連通分量。",
+      "explanation": "樹不會有多條路重回已訪節點，一般圖卻可能有環，因此除了堆疊或佇列，還要有visited。DFS沿一條未探索路深入；BFS先處理較近層。單一起點只能覆蓋其可達頂點，不保證整張非連通圖都被拜訪。",
+      "supplement": "",
+      "sourcePage": 32,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 32",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 33,
+      "title": "DFS範例與探索樹",
+      "translation": "原圖邊為0–1、0–2、1–3、1–4、2–5、2–6、3–7、4–7、5–7、6–7。由v0出發的DFS順序：v0,v1,v3,v7,v4,v5,v2,v6。右圖保留首次發現新頂點的邊。",
+      "explanation": "依圖的鄰居順序，先0→1→3→7。7先遇已訪3跳過，進4；4只有已訪1、7，回到7；再進5→2→6，最後回溯。發現邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)，恰七條；原圖其餘邊不消失，只是不列入DFS生成樹。",
+      "supplement": "",
+      "sourcePage": 33,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 33",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 34,
+      "title": "DFS與鄰接串列的對應",
+      "translation": "本頁重列DFS順序0,1,3,7,4,5,2,6，旁列0:[1,2]；1:[0,3,4]；2:[0,5,6]；3:[1,7]；4:[1,7]；5:[2,7]；6:[2,7]；7:[3,4,5,6]及visited[0..7]。",
+      "explanation": "先把visited全設FALSE。進0後標0；進1標1；遇1的鄰居0已訪，不遞迴；遇3未訪才進3。原頁動畫把部分點染色，用來表示進行中的狀態，不是改變邊集合。相同圖若反轉鄰接串列順序，DFS輸出可能不同，但可達集合相同。",
+      "supplement": "",
+      "sourcePage": 34,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 34",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 35,
+      "title": "遞迴DFS程式",
+      "translation": "原碼：\n```c\nvoid dfs(int v) {\n    node_pointer w;\n    visited[v] = TRUE;\n    printf(\"%5d\", v);\n    for (w = graph[v]; w; w = w->link)\n        if (!visited[w->vertex])\n            dfs(w->vertex);\n}\n```",
+      "explanation": "輸入v為起點編號；graph是全域鄰接串列，visited需事先初始化，輸出為首次拜訪順序。w是「目前串列紀錄的指標」，w->vertex才是鄰居編號。先標記自己再遞迴，可防0→1→0無限呼叫。遞迴返回後，原層的w仍保留，所以能繼續查下一個鄰居。%5d以至少五格寬印整數。",
+      "supplement": "",
+      "sourcePage": 35,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 35",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 36,
+      "title": "DFS執行狀態與複雜度",
+      "translation": "圖以多個w箭頭連到不同鄰接紀錄，visited由FALSE逐一變TRUE；最後輸出0 1 3 7 4 5 2 6。原頁宣告#define FALSE 0、#define TRUE 1、short int visited[MAX_VERTICES]；旁註鄰接串列O(e)，鄰接矩陣O(n²)。",
+      "explanation": "多個w屬於不同遞迴呼叫，不是一個游標同時指多處。每次進入新頂點，最多掃一次它的串列；無向邊共看兩次，故邊掃描O(e)。通用完整計費還要算頂點與初始化，應寫O(n+e)；對連通圖e≥n−1時可簡寫O(e)，但孤立點／多分量情況不能漏n。矩陣每到一點掃n格，完整走訪O(n²)。",
+      "supplement": "",
+      "sourcePage": 36,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 36",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 37,
+      "title": "BFS範例的逐層順序",
+      "translation": "同一張八頂點圖，由v0廣度優先搜尋順序為v0,v1,v2,v3,v4,v5,v6,v7。左圖顯示原邊，右圖只保留首次發現邊。",
+      "explanation": "先0，再距0一條邊的1、2；之後1帶出3、4，2帶出5、6；最後3最先發現7，所以7的父是3。BFS距離層為{0}、{1,2}、{3,4,5,6}、{7}，不能把畫面上下位置直接當距離，須依實際邊計算。",
+      "supplement": "",
+      "sourcePage": 37,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 37",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 38,
+      "title": "BFS的visited與鄰居順序",
+      "translation": "本頁重列BFS順序0,1,2,3,4,5,6,7，並以與DFS相同的鄰接串列及visited[0..7]展示狀態。",
+      "explanation": "發現1、2時就標已訪並入隊，避免其他節點再次把它們排入。之後處理3時發現7，接著4、5、6雖也連7，因visited[7]已TRUE而略過。BFS在此按「發現時」輸出；不能把標記延到很久之後才做，否則共享鄰居會重複入隊。",
+      "supplement": "",
+      "sourcePage": 38,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 38",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 39,
+      "title": "佇列版BFS程式",
+      "translation": "原碼以鏈結佇列保存待展開頂點；visited事先清0，佇列操作參考未附的第四章。\n```c\nvoid bfs(int v) {\n    node_pointer w;\n    queue_pointer front, rear;\n    front = rear = NULL;\n    printf(\"%5d\", v);\n    visited[v] = TRUE;\n    addq(&front, &rear, v);\n    while (front) {\n        v = deleteq(&front);\n        for (w = graph[v]; w; w = w->link)\n            if (!visited[w->vertex]) {\n                printf(\"%5d\", w->vertex);\n                addq(&front, &rear, w->vertex);\n                visited[w->vertex] = TRUE;\n            }\n    }\n}\n```",
+      "explanation": "輸入起點v，輸出發現順序；front/rear是佇列首尾。先把起點入隊，再反覆取隊首掃其出鄰居；新鄰居輸出、入隊並立即標記，同步完成後才處理下一個紀錄。while(front)代表仍有待展開點。queue_pointer、addq、deleteq未在本份PDF實作，不能直接當完整可編譯程式；佇列空轉非空時rear也需由操作函式正確維護。",
+      "supplement": "",
+      "sourcePage": 39,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 39",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 40,
+      "title": "BFS的佇列追蹤與成本",
+      "translation": "圖示佇列紀錄依序0,1,2,3,4,5,6,7，output亦為0 1 2 3 4 5 6 7；visited標記各點。原頁旁註鄰接串列O(e)、鄰接矩陣O(n²)。",
+      "explanation": "以隊首在左：初始[0]；展開0後[1,2]；展開1後[2,3,4]；展開2後[3,4,5,6]；展開3後[4,5,6,7]；其餘只移除隊首，沒有新增。每點最多入出隊一次，邊串列只掃一次，通用時間O(n+e)，額外佇列／visited空間O(n)。原O(e)需連通或只計邊掃描的條件。",
+      "supplement": "",
+      "sourcePage": 40,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 40",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 41,
+      "title": "多個連通分量與連通判定",
+      "translation": "原文說DFS或BFS可找連通分量；判斷連通圖可先搜尋一次，再看是否仍有未訪頂點。原碼：\n```c\nvoid connected(void) {\n    int i;\n    for (i = 0; i < n; i++)\n        if (!visited[i]) {\n            dfs(i);\n            printf(\"\\n\");\n        }\n}\n```\n鄰接串列O(n+e)，矩陣O(n²)。",
+      "explanation": "每次從尚未拜訪的i啟動搜尋，就取得一個新無向連通分量；換行把分量分開。對G4第一次0的搜尋得{0,1,2,3}，後面到4再得{4,5,6,7}。必須保持跨呼叫的visited，不能每次dfs重設。只呼叫一次得到的是起點那一塊；有向圖套同外迴圈不會自動得到強連通分量。",
+      "supplement": "",
+      "sourcePage": 41,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 41",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 42,
+      "title": "一張圖可以有多棵生成樹",
+      "translation": "原頁以四頂點六邊圖示範生成樹，下面列三種不同的三邊連接形狀；各形狀均保留全部四個頂點，從原圖取邊並排除環。",
+      "explanation": "原圖可能有很多可選邊，但生成樹只需要連通所有頂點且無環。四點取三邊不是充分條件：若三條邊只圍成三角形而第四點孤立，就不是生成樹。圖例的不同樹提醒我們，走訪順序或選邊規則會決定產生哪一棵。",
+      "supplement": "",
+      "sourcePage": 42,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 42",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 43,
+      "title": "生成樹的三個條件",
+      "translation": "生成樹是包含G所有頂點的子圖；樹邊集合是原圖邊集合的子集合；若有n頂點，生成樹有n−1條邊。",
+      "explanation": "先確認保留V，再確認沒有創造新邊，最後檢查連通且無環。n−1是樹的必要邊數，可由第五章「每個非根一條父邊」推導。若原無向圖不連通，不存在涵蓋全圖的單一生成樹；各分量的生成樹合起來稱生成森林。",
+      "supplement": "",
+      "sourcePage": 43,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 43",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 44,
+      "title": "DFS與BFS生成樹的比較",
+      "translation": "DFS可產生深度優先生成樹，BFS可產生廣度優先生成樹。原圖為八點十邊；DFS樹邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)；BFS樹邊為(0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7)。",
+      "explanation": "兩者都保留八個頂點、七條邊，但樹形與到根的路長不同。DFS可能繞很長才發現某點；BFS按層探索，能保留自起點出發的最少邊數距離。原圖無權，不能把BFS的最少邊數直接推成任意加權圖的最小成本。",
+      "supplement": "",
+      "sourcePage": 44,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 44",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 45,
+      "title": "關節點：刪3與刪2對照",
+      "translation": "原圖關節點為1、3、5、7。原邊為0–1、1–2、1–3、2–4、3–4、3–5、5–6、5–7、6–7、7–8、7–9。中圖刪3及其相接邊，分成{0,1,2,4}與{5,6,7,8,9}；右圖刪2後其餘仍連通。",
+      "explanation": "刪2後仍有1–3–4可連回，不會孤立4；刪3則移除兩大塊之間唯一的3–5連接端點，因此斷開。原中／右圖把被刪點用紅色保留作定位，判連通時不再把這顆紅點當作剩餘圖的孤立頂點。",
+      "supplement": "",
+      "sourcePage": 45,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 45",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 46,
+      "title": "關節點的定義與適用範圍",
+      "translation": "頂點v是關節點，若刪除v及所有與v相接的邊後，留下的圖至少有兩個連通分量。原頁用iff表示若且唯若。",
+      "explanation": "原定義承接連通無向圖：刪除前只有一塊，刪後兩塊以上就表示連通性下降。對本來已不連通的圖，應用「刪除後分量數增加」的一般定義，否則原本兩塊的任意葉都可能被誤判。僅刪邊稱測橋（bridge），刪頂點才是本頁問題，不能混用。",
+      "supplement": "",
+      "sourcePage": 46,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 46",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 47,
+      "title": "雙連通圖與極大雙連通分量",
+      "translation": "雙連通圖是沒有關節點的連通圖。雙連通分量是極大的雙連通子圖H：不存在另一個既雙連通、又真包含H的子圖。",
+      "explanation": "這裡關心的是「頂點」故障，與強連通的方向互達不是同一概念。「極大」以包含關係判斷，不要求該分量在全圖最大。原講義後頁把橋的兩端也列為一個block；部分教材對biconnected要求至少三點，會另稱這些為退化block，閱讀時先對齊慣例。",
+      "supplement": "",
+      "sourcePage": 47,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 47",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 48,
+      "title": "把原圖拆成六個block",
+      "translation": "原圖同p.45。右圖列出六個雙連通block：{0,1}的一條邊；{1,2,3,4}的四邊環；{3,5}的一條邊；{5,6,7}的三角形；{7,8}的一條邊；{7,9}的一條邊。共享頂點1、3、5、7分別出現在多個block。",
+      "explanation": "普通連通分量的頂點集合彼此不重疊；block可以共享關節點，但不共享原邊。例子中3同時屬四邊環和橋3–5，說明「拆分」不是把3實際複製成兩個不同原頂點。此處11條原邊分配到1+4+1+3+1+1=11條，完整且不重複。",
+      "supplement": "",
+      "sourcePage": 48,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 48",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 49,
+      "title": "有替代路徑才耐單點故障",
+      "translation": "上方綠色示意為一個環，以及兩個環加上額外上方繞路，標為Biconnected Component。下方紅色示意包含環外的枝、兩側接枝的環，以及只在一點相接的兩個環，標為Connected Component。",
+      "explanation": "只「接得起來」不保證刪一點後還接得起來。下方兩環若只共用一點，刪交點就分離；上方有繞行連結，可避開原共用位置。這是拓樸示意，沒有標定每個交會點的完整數學資料，因此教材用來說明替代路徑，不從粗線條猜測額外節點數。",
+      "supplement": "",
+      "sourcePage": 49,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 49",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 50,
+      "title": "從3開始DFS：頂點編號與發現序號",
+      "translation": "左圖以頂點3作紅色起點；DFS發現順序3,4,2,1,0,5,6,7,9,8。右圖的樹邊為3–4–2–1–0及3–5–6–7，7再接9、8；旁邊小數字依序0到9是發現編號，不是改名後的頂點。",
+      "explanation": "建立對照：dfn[3]=0、[4]=1、[2]=2、[1]=3、[0]=4、[5]=5、[6]=6、[7]=7、[9]=8、[8]=9。後續判斷回邊能到多高，要比較dfn，不是比較頂點原標籤大小。右圖4、5之間可見淡色水平線，但原圖沒有(4,5)，下一頁亦不含；以原邊集合為準，不把此線新增成圖邊。",
+      "supplement": "",
+      "sourcePage": 50,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 50",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 51,
+      "title": "回邊如何揭示關節點",
+      "translation": "圖保留p.50的DFS樹，黃色虛線為回邊1–3及7–5；紅點標出關節點3、5、7、1。",
+      "explanation": "代理教學展開：以low[v]記子樹沿樹邊向下再經回邊可達的最小dfn，並含自身dfn。非根u若有孩子v使low[v]≥dfn[u]，v子樹無法繞到u的嚴格祖先，刪u會斷開。\n\n對頂點1，孩子0的low[0]=4，而dfn[1]=3；4≥3，0無法繞過1，所以1是關節點。對頂點6，孩子7的low[7]=5小於dfn[6]=6，表示可沿7–5繞回6的祖先5，所以6不是關節點。\n\n對頂點5，孩子6的low[6]=5等於dfn[5]=5；只能繞回5本身，無法避開5接到更上方，因此5是關節點。根3需用另一規則：它有兩個DFS孩子4、5，刪掉根會分開左右子樹，故也是關節點。",
+      "supplement": "low判準是為補清原圖推理而加入，原頁沒有寫出完整演算法；已核對CMU Lecture11 PDF pp.4–5，並與IARCS敘述條件交叉檢查，詳細使用範圍見Wiki。",
+      "sourcePage": 51,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 51",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 52,
+      "title": "生成樹成本與最小成本生成樹",
+      "translation": "生成樹成本是所含各邊成本／權重的總和。最小成本生成樹（minimum-cost spanning tree，MST）是在所有生成樹中成本最低者。",
+      "explanation": "限制是仍要涵蓋全部頂點、連通且無環，不能為減少成本而漏點。本單元後面使用七點加權無向圖，答案需六條邊；這與固定起點到各點的最短路徑問題不同，MST最小化全樹總邊成本，不保證每條根到點路徑最短。",
+      "supplement": "",
+      "sourcePage": 52,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 52",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 53,
+      "title": "三種MST演算法",
+      "translation": "可用Kruskal、Prim與Sollin演算法求最小成本生成樹；三者都使用greedy method（貪婪法）。",
+      "explanation": "三者都挑低成本，但候選範圍不同：Kruskal看全體剩餘邊且避免成環；Prim只挑目前樹通往外面的邊；Sollin讓每個目前分量各挑最便宜的跨出邊。Sollin亦稱Borůvka，名稱查證記於外部來源。相同MST可由不同選邊次序得到。",
+      "supplement": "",
+      "sourcePage": 53,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 53",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 54,
+      "title": "貪婪選擇必須保持可行",
+      "translation": "貪婪策略在每個階段做當下能做的最佳選擇；建MST採最低成本準則，同時確保選擇仍能形成可行解。可行解須滿足問題給定限制。",
+      "explanation": "便宜只是其中一個條件。如果選邊造成環，就消耗成本卻沒有增加可連通的新關係；若Prim選兩端都在樹外的便宜邊，則破壞它一直維持單棵樹的不變量。MST貪婪正確性可用割性質理解：目前分量與外部之間的最輕跨邊是安全候選；這是教學理由，不宣稱所有最佳化問題都能靠貪婪解。",
+      "supplement": "",
+      "sourcePage": 54,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 54",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 55,
+      "title": "Kruskal：由最便宜邊開始合併",
+      "translation": "Kruskal每次加一條邊到T，以成本非遞減順序選邊，若不成環才加入。原圖邊與成本：(0,5)=10、(2,3)=12、(1,6)=14、(1,2)=16、(3,6)=18、(3,4)=22、(4,6)=24、(4,5)=25、(0,1)=28。紅叉標18與24遭排除。",
+      "explanation": "依序選10、12、14、16；18的兩端3與6已可經3–2–1–6連通，再加會成環，所以跳過。22把4接到這塊；24的4與6也已連通，跳過。25把{0,5}接進大塊，至此七點六邊完成。代理驗算總成本10+12+14+16+22+25=99，28不需再加入。",
+      "supplement": "",
+      "sourcePage": 55,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 55",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 56,
+      "title": "Kruskal偽碼與不連通停止",
+      "translation": "原頁偽碼意譯：\n```text\nT = {}\nwhile |T| < n-1 and E非空:\n    從E取成本最小邊(v,w)，並從候選E移除\n    if 加入(v,w)不會讓T成環:\n        將(v,w)加入T\n    else:\n        丟棄此候選\nif |T| < n-1:\n    輸出 No spanning tree\n```\n右圖重列p.55的選邊及18、24紅叉。",
+      "explanation": "T在中途可以是森林，不必每一步都單棵樹。實作可用disjoint set／union-find判斷兩端是否已同分量：不同才union並收邊。從E移除指演算法的候選集合，不是修改保存的原PDF或禁止保留原圖副本。若候選用完仍不到n−1邊，原圖不連通，所得只是一個森林。",
+      "supplement": "",
+      "sourcePage": 56,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 56",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 57,
+      "title": "Prim：維持一棵成長中的樹",
+      "translation": "每次對T加入一條最低成本邊，使已選邊仍構成一棵樹；重複直到T有n−1邊。圖仍使用p.55的九條加權邊。",
+      "explanation": "從0開始，目前集合S={0}；候選0–5成本10、0–1成本28，選10。接著只考慮一端在S、一端在外的跨邊，不能選外部2–3的12，雖然它比下一步25便宜。Prim用較貴的局部下一步也能得到全域MST，因它遵守安全跨割選擇，不是單看每次數字。",
+      "supplement": "",
+      "sourcePage": 57,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 57",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 58,
+      "title": "Prim偽碼與完整六步",
+      "translation": "原頁偽碼：\n```text\nT = {}; TV = {0}\nwhile |T| < n-1:\n    取最輕(u,v)，其中u屬TV，v不屬TV\n    if 沒有這種邊: break\n    將v加入TV，將(u,v)加入T\nif |T| < n-1: 輸出 No spanning tree\n```",
+      "explanation": "逐步展開：0–5(10)後TV={0,5}；取5–4(25)；再取4–3(22)；新的跨邊中3–2(12)最小；再取2–1(16)；最後取1–6(14)。六邊總成本仍99。每步新v原先不在TV，所以不成環且保持單樹；若跨邊不存在而仍有外部頂點，就是原圖不連通。",
+      "supplement": "",
+      "sourcePage": 58,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 58",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 59,
+      "title": "Sollin：多棵樹同時挑跨邊",
+      "translation": "本頁標Sollin演算法，圖用多色半透明區域圈出初始合併：0與5、1與6、2與3與4三組。原圖權重仍為10、12、14、16、18、22、24、25、28。",
+      "explanation": "先把每個頂點視為一棵單點樹；每棵都向外挑最便宜邊，重複選到同一無向邊時只收一次。第一輪0與5都選10，1與6都選14，2與3都選12，4選22，因此形成三棵樹。色塊是階段狀態，不代表原圖新增重邊或修改頂點。",
+      "supplement": "",
+      "sourcePage": 59,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 59",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    },
+    {
+      "page": 60,
+      "title": "Sollin兩輪合併與結果",
+      "translation": "每階段對森林的每棵樹選一條連向另一棵樹的最低成本邊；直到只剩一棵，或沒有可選邊。Stage1：(0,5),(1,6),(2,3),(3,2),(4,3),(5,0),(6,1)，合成{(0,5)}、{(1,6)}、{(2,3),(4,3)}。Stage2原列{(0,5),(5,4)}、{(1,6),(1,2)}、{(2,3),(4,3),(1,2)}。結果{(0,5),(5,4),(1,6),(1,2),(2,3),(4,3)}。",
+      "explanation": "第二輪的分量A={0,5}選5–4(25)，B={1,6}選1–2(16)，C={2,3,4}也選2–1(16)。把同一無向邊去重後只新增25、16，將三棵合為一棵；連同第一輪10、14、12、22，總成本99。原Stage2以各分量的舊邊加候選邊列示，集合尚有重疊，真正合併後只是一棵樹。等權時須採一致的邊次序或union-find再判環，不能把同邊收兩次。",
+      "supplement": "",
+      "sourcePage": 60,
+      "sourcePdf": "raw/pdfs/CH6-1_2026.pdf",
+      "sourceLabel": "6-1 PDF p. 60",
+      "sourceId": "src-20261110-ds-ch6-1",
+      "cover": false
+    }
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "title": "6-1：從關係到演算法",
+      "bullets": [
+        "圖的定義 → 儲存 → 搜尋 → 連通可靠度 → MST",
+        "60頁全涵蓋，保留實體PDF頁碼",
+        "最短路徑與拓樸排序僅列目錄，尚無內文"
+      ],
+      "speaker": "目的：先界定本單元範圍。由第五章樹的階層連到圖的多重路徑；指出目錄不是完整授課證據。順序依原PDF，不補造6-2內容。",
+      "pageStart": 1,
+      "refs": "1–2",
+      "sourceRefs": "6-1 PDF pp. 1–2"
+    },
+    {
+      "number": 2,
+      "title": "頂點、邊與方向",
+      "bullets": [
+        "G=(V,E)，頂點非空，邊可空",
+        "無向邊無序；有向邊有tail與head",
+        "本章無自環、無重邊"
+      ],
+      "speaker": "目的：建立模型。用0→1和1→0說明兩邊不同；推導完全無向n(n−1)/2與有向n(n−1)。提醒限制屬本章模型，非所有圖的通則。",
+      "pageStart": 3,
+      "refs": "3–6",
+      "sourceRefs": "6-1 PDF pp. 3–6"
+    },
+    {
+      "number": 3,
+      "title": "子圖、路徑與環",
+      "bullets": [
+        "子圖只選原頂點與原邊，方向不任意翻轉",
+        "路徑0,2,1,3長度3",
+        "環首尾相同；其餘不重複"
+      ],
+      "speaker": "目的：能由圖辨識序列。每次移動對應一條原邊，四個頂點位置不等於四條邊。子圖不必連通，也不一定是誘導子圖。",
+      "pageStart": 7,
+      "refs": "7–10",
+      "sourceRefs": "6-1 PDF pp. 7–10"
+    },
+    {
+      "number": 4,
+      "title": "連通、強連通與樹",
+      "bullets": [
+        "無向連通：任意兩點之間有路",
+        "連通分量是極大連通子圖",
+        "有向強連通須雙向可達；樹連通且無環"
+      ],
+      "speaker": "目的：區分三種語意。G3的0↔1、1→2得到SCC {0,1}、{2}；不能由0可到2就說三點強連通。極大不是全圖最大。",
+      "pageStart": 11,
+      "refs": "11–13",
+      "sourceRefs": "6-1 PDF pp. 11–13"
+    },
+    {
+      "number": 5,
+      "title": "度數的兩種計費",
+      "bullets": [
+        "無向Σdegree=2e",
+        "有向Σin=Σout=e",
+        "圖度數與樹的孩子數不同"
+      ],
+      "speaker": "目的：能驗算。G1總度12除2得6邊；G3的1有出度2、入度1。畫箭頭確認頭尾，不把有向入度和再除2。",
+      "pageStart": 14,
+      "refs": "14–15",
+      "sourceRefs": "6-1 PDF pp. 14–15"
+    },
+    {
+      "number": 6,
+      "title": "鄰接矩陣的操作",
+      "bullets": [
+        "Aij=1表示i→j；無向矩陣對稱",
+        "出度看列，入度看欄",
+        "儲存O(n²)，連通判定需搜尋"
+      ],
+      "speaker": "目的：由G3矩陣算列欄和。原O(n²/2)與O(n²)同階；只看各列非零不能判連通，兩個分離三角形就是反例。",
+      "pageStart": 16,
+      "refs": "16–20",
+      "sourceRefs": "6-1 PDF pp. 16–20"
+    },
+    {
+      "number": 7,
+      "title": "鄰接串列與連續格式",
+      "bullets": [
+        "每點一條鄰居串列；無向邊放兩次",
+        "連續格式由起點表定位半開區間",
+        "G4：n=8,e=7，尾界23"
+      ],
+      "speaker": "目的：重做node[9..22]讀取。頂點0起點9、下列起點11，鄰居為1、2。紅字0..7是段落擁有者，不是替換資料；有向尾界需改成n+e+1。",
+      "pageStart": 21,
+      "refs": "21–25",
+      "sourceRefs": "6-1 PDF pp. 21–25"
+    },
+    {
+      "number": 8,
+      "title": "入鏈、出鏈與共用邊物件",
+      "bullets": [
+        "反向串列列入鄰居",
+        "十字鏈結讓同一有向邊有入／出鏈",
+        "無向多重串列每邊一物件，按端點選path欄"
+      ],
+      "speaker": "目的：解釋指標用途。由N1=(0,1)沿頂點1要用path2，進N4=(1,2)後改用path1。加權時另存weight，無邊不能與合法0權重混用。",
+      "pageStart": 26,
+      "refs": "26–31",
+      "sourceRefs": "6-1 PDF pp. 26–31"
+    },
+    {
+      "number": 9,
+      "title": "DFS：先標記，再深入",
+      "bullets": [
+        "visited防循環；w是紀錄，w→vertex是編號",
+        "例：0 1 3 7 4 5 2 6",
+        "串列通用時間O(n+e)，遞迴空間O(n)"
+      ],
+      "speaker": "目的：追蹤遞迴。先走0→1→3→7，再4返回，再5→2→6。每次呼叫保存自己的w；O(e)需要連通或僅計邊掃描的前提。",
+      "pageStart": 32,
+      "refs": "32–36",
+      "sourceRefs": "6-1 PDF pp. 32–36"
+    },
+    {
+      "number": 10,
+      "title": "BFS：發現時即入隊標記",
+      "bullets": [
+        "FIFO先處理近層",
+        "例：0 1 2 3 4 5 6 7",
+        "展開3首次發現7，其餘鄰居不重複加入"
+      ],
+      "speaker": "目的：追蹤隊列。[0]→[1,2]→[2,3,4]→[3,4,5,6]→[4,5,6,7]。每點入出隊一次，通用O(n+e)；原碼缺隊列依賴，補齊測試與原片段分清。",
+      "pageStart": 37,
+      "refs": "37–40",
+      "sourceRefs": "6-1 PDF pp. 37–40"
+    },
+    {
+      "number": 11,
+      "title": "一次搜尋不等於整圖",
+      "bullets": [
+        "從未訪頂點重新啟動DFS／BFS",
+        "G4兩分量：{0,1,2,3}、{4,5,6,7}",
+        "有向圖不能直接以此求SCC"
+      ],
+      "speaker": "目的：理解外迴圈。visited保留跨呼叫結果，否則每次重設會重複輸出。計數啟動次數可得無向分量數；單次搜尋後還有未訪點就不是無向連通圖。",
+      "pageStart": 41,
+      "refs": "41–41",
+      "sourceRefs": "6-1 PDF pp. 41–41"
+    },
+    {
+      "number": 12,
+      "title": "生成樹來自發現邊",
+      "bullets": [
+        "保留全部n點、原邊子集、連通無環",
+        "恰n−1邊；多分量得到森林",
+        "DFS與BFS可得不同樹形"
+      ],
+      "speaker": "目的：由八點十邊刪到七條發現邊。BFS樹保留起點的最少邊數距離，DFS不保證；任意七條邊不一定是生成樹。",
+      "pageStart": 42,
+      "refs": "42–44",
+      "sourceRefs": "6-1 PDF pp. 42–44"
+    },
+    {
+      "number": 13,
+      "title": "刪點後是否斷開？",
+      "bullets": [
+        "原例關節點：1、3、5、7",
+        "刪3分兩塊；刪2仍可繞行",
+        "一般定義：刪點後分量數增加"
+      ],
+      "speaker": "目的：讓讀者實際刪點比較。紅點在圖中只為定位，不再算剩餘孤立點。原文至少兩分量的定義承接原圖連通前提，不能用於任意非連通圖。",
+      "pageStart": 45,
+      "refs": "45–46",
+      "sourceRefs": "6-1 PDF pp. 45–46"
+    },
+    {
+      "number": 14,
+      "title": "雙連通block可共用關節點",
+      "bullets": [
+        "無關節點的連通圖",
+        "原例分成環、三角形與四條橋block",
+        "極大以包含關係，不是頂點數最大"
+      ],
+      "speaker": "目的：解釋拆分。六個block的邊總和1+4+1+3+1+1=11，各邊一次；1、3、5、7可在多塊出現。橋作二點block是本講義慣例，與至少三點的定義對齊後再比較。",
+      "pageStart": 47,
+      "refs": "47–49",
+      "sourceRefs": "6-1 PDF pp. 47–49"
+    },
+    {
+      "number": 15,
+      "title": "DFS編號與low：根要例外",
+      "bullets": [
+        "dfn是發現次序，不是原頂點標籤",
+        "非根u：某孩子v滿足low[v]≥dfn[u]",
+        "根：至少兩個DFS孩子"
+      ],
+      "speaker": "目的：補清圖中的推理。根3編號0；左鏈4,2,1,0，右鏈5,6,7後接9,8。回邊1–3與7–5形成繞行，因此6不是關節點，5是；原頁沒有完整low演算法，補充已先入Wiki。",
+      "pageStart": 50,
+      "refs": "50–51",
+      "sourceRefs": "6-1 PDF pp. 50–51"
+    },
+    {
+      "number": 16,
+      "title": "最小生成樹的目標",
+      "bullets": [
+        "在生成樹中最小化邊權總和",
+        "Kruskal／Prim／Sollin採不同候選範圍",
+        "便宜之外，還要保持可行"
+      ],
+      "speaker": "目的：先說最佳化目標再比較策略。七點需六邊；不能漏點或成環。MST與單源最短路徑目的不同，目錄雖列最短路徑，本份未教其演算法。",
+      "pageStart": 52,
+      "refs": "52–54",
+      "sourceRefs": "6-1 PDF pp. 52–54"
+    },
+    {
+      "number": 17,
+      "title": "Kruskal：全圖依權重排序",
+      "bullets": [
+        "取10、12、14、16；18成環跳過",
+        "再取22；24成環跳過；取25完成",
+        "六邊成本99"
+      ],
+      "speaker": "目的：重做每次判環。18端點已可經3–2–1–6連通，24端點已同塊，皆不可收。union-find可維護分量；候選用完不足n−1邊則無生成樹。",
+      "pageStart": 55,
+      "refs": "55–56",
+      "sourceRefs": "6-1 PDF pp. 55–56"
+    },
+    {
+      "number": 18,
+      "title": "Prim：只選樹到外部的跨邊",
+      "bullets": [
+        "從0出發：10→25→22→12→16→14",
+        "每次加一個新頂點，始終單樹",
+        "最終成本仍99"
+      ],
+      "speaker": "目的：解釋為何第二步能選25而非全圖更小12。此時2、3都在外部，12不是跨邊；TV限定合法候選。沒有跨邊而點尚未全入，表示圖不連通。",
+      "pageStart": 57,
+      "refs": "57–58",
+      "sourceRefs": "6-1 PDF pp. 57–58"
+    },
+    {
+      "number": 19,
+      "title": "Sollin：每個分量同時挑邊",
+      "bullets": [
+        "第一輪變成{0,5}、{1,6}、{2,3,4}",
+        "第二輪新增25與16，重複選邊只收一次",
+        "合併為一樹，總成本99"
+      ],
+      "speaker": "目的：把彩色疊印拆成兩輪。指出(0,5)/(5,0)與(1,2)/(2,1)是相同無向邊；多個分量各挑完還要去重與合併。等權時採一致次序或判環，Sollin亦稱Borůvka。",
+      "pageStart": 59,
+      "refs": "59–60",
+      "sourceRefs": "6-1 PDF pp. 59–60"
+    },
+    {
+      "number": 20,
+      "title": "選方法先看不變量",
+      "bullets": [
+        "Kruskal：森林逐步合併，不成環",
+        "Prim：一棵樹擴張跨割",
+        "Sollin：各分量並行挑最輕跨邊"
+      ],
+      "speaker": "目的：比較而不只背名稱。三者在此例都得99，但順序不同；MST不是要求根到各點最短。回查完整notes中的逐步表與程式限制，圖解模式可逐步重播DFS/BFS及MST。",
+      "pageStart": 52,
+      "refs": "52–60",
+      "sourceRefs": "6-1 PDF pp. 52–60"
+    }
+  ],
+  "notes": "---\ntitle: \"資料結構第六章（6-1）：圖的表示、走訪與最小生成樹\"\ncourse: data-structures\nunit: chapter-6-1\ncreated: 2026-11-10\nupdated: 2026-11-10\nstatus: reviewed\nstandard_version: \"1.1\"\nsource_ids: [src-20261110-ds-ch6-1, web-20261110-graphs-verification]\ncoverage: \"PDF pp.1–60，全部已讀與逐頁講解\"\n---\n\n# 資料結構第六章（6-1）：圖的表示、走訪與最小生成樹\n\n[網站入口](../../index.html#/data-structures/chapter-6-1/pages/1) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md) · [課程主題](../../wiki/topics/資料結構.md) · [原始PDF](../../raw/pdfs/CH6-1_2026.pdf)\n\n## 來源與閱讀說明\n\n按PDF實體頁序1–60一頁一節，含封面與目錄。英文小節如(1/20)不是PDF頁碼；本檔引用採實體頁序。根據原文完整意譯，圖的頂點、邊、權重、公式與程式流程均保留，講解另補推理與狀態。只有直接有助理解時才加補充，無補充不顯示空標題。圖用「橫列row、直欄column」區分。\n\n本份6-1止於Sollin；最短路徑、遞移閉包、拓樸排序、活動網路與關鍵路徑只列於目錄，不冒充已有完整教材。原PDF不改寫，自製網站封面不取代來源紀錄。原碼、教學修正與補齊依賴的測試程式分開，原片段仍需佇列等外部依賴；實際編譯範圍見交付紀錄。\n\n## 逐頁目錄\n\n- [PDF p. 1：第六章：圖形（6-1）](#pdf-p-1)\n- [PDF p. 2：第六章目錄與本份範圍](#pdf-p-2)\n- [PDF p. 3：圖的頂點、邊與方向](#pdf-p-3)\n- [PDF p. 4：完全圖與邊數](#pdf-p-4)\n- [PDF p. 5：本章的簡單圖限制](#pdf-p-5)\n- [PDF p. 6：相鄰與相鄰方向](#pdf-p-6)\n- [PDF p. 7：無向子圖](#pdf-p-7)\n- [PDF p. 8：有向子圖](#pdf-p-8)\n- [PDF p. 9：路徑與長度](#pdf-p-9)\n- [PDF p. 10：簡單路徑與環](#pdf-p-10)\n- [PDF p. 11：連通頂點與連通圖](#pdf-p-11)\n- [PDF p. 12：連通分量與樹](#pdf-p-12)\n- [PDF p. 13：強連通與強連通分量](#pdf-p-13)\n- [PDF p. 14：度數、入度、出度與握手公式](#pdf-p-14)\n- [PDF p. 15：三張圖的度數驗算](#pdf-p-15)\n- [PDF p. 16：圖的三種表示](#pdf-p-16)\n- [PDF p. 17：鄰接矩陣的定義與範例](#pdf-p-17)\n- [PDF p. 18：矩陣對稱性與方向](#pdf-p-18)\n- [PDF p. 19：由矩陣求度數](#pdf-p-19)\n- [PDF p. 20：矩陣掃描與連通判定的區別](#pdf-p-20)\n- [PDF p. 21：鄰接串列：兩個分量的例子](#pdf-p-21)\n- [PDF p. 22：鄰接節點的C結構](#pdf-p-22)\n- [PDF p. 23：鄰接串列的連續陣列表示](#pdf-p-23)\n- [PDF p. 24：起點表與最後哨兵索引](#pdf-p-24)\n- [PDF p. 25：串列操作的代價](#pdf-p-25)\n- [PDF p. 26：反向鄰接串列](#pdf-p-26)\n- [PDF p. 27：十字鏈結：同時連接入邊與出邊](#pdf-p-27)\n- [PDF p. 28：無向串列：每邊兩份紀錄](#pdf-p-28)\n- [PDF p. 29：鄰接多重串列的六個共用邊節點](#pdf-p-29)\n- [PDF p. 30：多重串列的C邊結構](#pdf-p-30)\n- [PDF p. 31：加權邊的儲存](#pdf-p-31)\n- [PDF p. 32：圖走訪與樹走訪的關係](#pdf-p-32)\n- [PDF p. 33：DFS範例與探索樹](#pdf-p-33)\n- [PDF p. 34：DFS與鄰接串列的對應](#pdf-p-34)\n- [PDF p. 35：遞迴DFS程式](#pdf-p-35)\n- [PDF p. 36：DFS執行狀態與複雜度](#pdf-p-36)\n- [PDF p. 37：BFS範例的逐層順序](#pdf-p-37)\n- [PDF p. 38：BFS的visited與鄰居順序](#pdf-p-38)\n- [PDF p. 39：佇列版BFS程式](#pdf-p-39)\n- [PDF p. 40：BFS的佇列追蹤與成本](#pdf-p-40)\n- [PDF p. 41：多個連通分量與連通判定](#pdf-p-41)\n- [PDF p. 42：一張圖可以有多棵生成樹](#pdf-p-42)\n- [PDF p. 43：生成樹的三個條件](#pdf-p-43)\n- [PDF p. 44：DFS與BFS生成樹的比較](#pdf-p-44)\n- [PDF p. 45：關節點：刪3與刪2對照](#pdf-p-45)\n- [PDF p. 46：關節點的定義與適用範圍](#pdf-p-46)\n- [PDF p. 47：雙連通圖與極大雙連通分量](#pdf-p-47)\n- [PDF p. 48：把原圖拆成六個block](#pdf-p-48)\n- [PDF p. 49：有替代路徑才耐單點故障](#pdf-p-49)\n- [PDF p. 50：從3開始DFS：頂點編號與發現序號](#pdf-p-50)\n- [PDF p. 51：回邊如何揭示關節點](#pdf-p-51)\n- [PDF p. 52：生成樹成本與最小成本生成樹](#pdf-p-52)\n- [PDF p. 53：三種MST演算法](#pdf-p-53)\n- [PDF p. 54：貪婪選擇必須保持可行](#pdf-p-54)\n- [PDF p. 55：Kruskal：由最便宜邊開始合併](#pdf-p-55)\n- [PDF p. 56：Kruskal偽碼與不連通停止](#pdf-p-56)\n- [PDF p. 57：Prim：維持一棵成長中的樹](#pdf-p-57)\n- [PDF p. 58：Prim偽碼與完整六步](#pdf-p-58)\n- [PDF p. 59：Sollin：多棵樹同時挑跨邊](#pdf-p-59)\n- [PDF p. 60：Sollin兩輪合併與結果](#pdf-p-60)\n\n<a id=\"pdf-p-1\"></a>\n## PDF p. 1｜第六章：圖形（6-1）\n\n來源：[原PDF第1頁](../../raw/pdfs/CH6-1_2026.pdf#page=1) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nCS235102 資料結構（Data Structures），第六章：圖形（Graphs）。\n\n### 觀念講解\n\n第五章的樹只有特定階層關係，圖允許一般的網路連結與循環。本單元先定義頂點與邊，選擇儲存表示，再用DFS／BFS探索，最後處理單點故障與低成本連通。本頁在網站以自製封面呈現，原檔完整保留。\n\n<a id=\"pdf-p-2\"></a>\n## PDF p. 2｜第六章目錄與本份範圍\n\n來源：[原PDF第2頁](../../raw/pdfs/CH6-1_2026.pdf#page=2) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n章節目錄：圖形抽象資料型別與表示；基本圖操作，包括深度優先、廣度優先搜尋及生成樹；最小成本生成樹，包括Kruskal、Prim、Sollin；最短路徑及遞移閉包；拓樸排序、活動網路與關鍵路徑。原頁將Depth First誤寫為Death First。\n\n### 觀念講解\n\n這是整章路線圖，不代表每個項目都已收錄在6-1。這份PDF共60頁，最後止於Sollin演算法；最短路徑、遞移閉包、拓樸排序、活動網路與關鍵路徑只有目錄名稱，尚無完整內文。教材不將它們標為已教授，也不假造後續頁面。\n\n<a id=\"pdf-p-3\"></a>\n## PDF p. 3｜圖的頂點、邊與方向\n\n來源：[原PDF第3頁](../../raw/pdfs/CH6-1_2026.pdf#page=3) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖G由兩個集合組成：有限且非空的頂點集V(G)，有限且可以為空的邊集E(G)，記為G(V,E)。無向圖的邊是無序對，(v0,v1)=(v1,v0)。有向圖的邊是有序對，〈v0,v1〉≠〈v1,v0〉；箭頭由tail（尾）指向head（頭）。\n\n### 觀念講解\n\n先把研究對象抽象成頂點，再用邊表示關係。無向邊只是一對端點，有向邊還記錄出發與到達；同兩個頂點可分別存在兩個相反方向的邊。E可以空，所以只有一個或多個孤立頂點仍可成圖，不像樹必須連在一起。\n\n<a id=\"pdf-p-4\"></a>\n## PDF p. 4｜完全圖與邊數\n\n來源：[原PDF第4頁](../../raw/pdfs/CH6-1_2026.pdf#page=4) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n完全圖中每一對不同頂點都有相應邊。n頂點完全無向圖有n(n−1)/2邊；完全有向圖有n(n−1)邊。圖G1為四頂點完全無向圖；G2為七頂點、六邊的非完全圖；G3有0→1、1→0、1→2，也非完全有向圖。G1旁圖把頂點排成方形仍保留全部六邊。\n\n### 觀念講解\n\n無向圖先選起點n種，再選不同終點n−1種，但每條邊被兩端各數一次，所以除2。四頂點得4×3/2=6。若有向，0→1和1→0不同，不能除2；三頂點完全有向圖應有6邊，G3僅3邊，因此不是完全圖。\n\n<a id=\"pdf-p-5\"></a>\n## PDF p. 5｜本章的簡單圖限制\n\n來源：[原PDF第5頁](../../raw/pdfs/CH6-1_2026.pdf#page=5) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n不允許自環：不放從頂點i回到i的邊。不允許重複邊：同一條邊不重複出現；取消此限制會得到多重圖（multigraph）。圖左圈出feedback loops，圖右以同端點間的多條曲線表示重邊。\n\n### 觀念講解\n\n這是本章採用的圖模型，不是說所有圖論研究都禁止自環或重邊。前頁邊數上限及後面的0/1矩陣建立在這組限制上。有向圖的0→1與1→0是不同有序邊，不算同一條邊的重複。\n\n<a id=\"pdf-p-6\"></a>\n## PDF p. 6｜相鄰與相鄰方向\n\n來源：[原PDF第6頁](../../raw/pdfs/CH6-1_2026.pdf#page=6) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n若(v0,v1)是無向邊，v0和v1相鄰。若〈v0,v1〉是有向邊，則v0 adjacent to v1，而v1 adjacent from v0，圖示箭頭由v0指v1。\n\n### 觀念講解\n\n無向相鄰關係對稱；有向時須說清出邊或入邊。從v0找「可以走到哪裡」要沿箭頭，從v1找「誰能直接進來」則查入邊。英文to/from容易互換，教材後面以出鄰居、入鄰居搭配箭頭方向表達。\n\n<a id=\"pdf-p-7\"></a>\n## PDF p. 7｜無向子圖\n\n來源：[原PDF第7頁](../../raw/pdfs/CH6-1_2026.pdf#page=7) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG的無向子圖G′須滿足V(G′)⊆V(G)、E(G′)⊆E(G)。圖以完全圖G1示範：只有頂點0；0接1、2的兩邊；1,2,3形成三角形；以及四頂點只保留(0,3)、(1,2)、(2,3)。\n\n### 觀念講解\n\n挑選頂點與邊時，每條保留邊的兩個端點都必須留在V(G′)。子圖不要求連通，也不要求保留所選頂點間的全部原邊；後者才是「誘導子圖」的額外條件。圖中線段交叉若沒有頂點標記，不會憑空多出交會節點。\n\n<a id=\"pdf-p-8\"></a>\n## PDF p. 8｜有向子圖\n\n來源：[原PDF第8頁](../../raw/pdfs/CH6-1_2026.pdf#page=8) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n有向子圖同樣要求頂點集與邊集為原圖的子集合。G3原邊為0→1、1→0、1→2。例圖依序為孤立0；0→1；0→1→2；0與1互相指向且2孤立。\n\n### 觀念講解\n\n移除邊可破壞原有可達性，例如保留0→1卻移除1→0後，1無法回0。不能任意把1→2翻成2→1，因為那不是原邊的子集合。最右例保留所有頂點卻孤立2，仍是合法子圖。\n\n<a id=\"pdf-p-9\"></a>\n## PDF p. 9｜路徑與長度\n\n來源：[原PDF第9頁](../../raw/pdfs/CH6-1_2026.pdf#page=9) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n路徑是頂點序列vp,vi1,vi2,…,vin,vq，其中連續頂點對都是圖中的邊。例如(0,2),(2,1),(1,3)可寫成0,2,1,3。路徑長度是其中的邊數。下圖用紅線展示同一圖內不同路徑。\n\n### 觀念講解\n\n0→2→1→3共四個頂點位置，卻只有三次移動，所以長度3，不是4。本頁討論無向圖；移到有向圖時每一步還須符合箭頭。後面若邊帶權，權重和是另一個量，不能自動等同此處的邊數長度。\n\n<a id=\"pdf-p-10\"></a>\n## PDF p. 10｜簡單路徑與環\n\n來源：[原PDF第10頁](../../raw/pdfs/CH6-1_2026.pdf#page=10) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n簡單路徑／簡單有向路徑：除了可能相同的第一與最後頂點外，其餘頂點彼此不同。環（cycle）是首尾相同的簡單路徑。圖以0,1,2,3上的閉合紅線示意。\n\n### 觀念講解\n\n在本講義慣例下，0,1,3是簡單路徑；0,1,3,0首尾相同而中間不重複，是一個環。0,1,0,2的內部重訪0就不符合簡單路徑。這裡不把沿同一無向邊來回走一次當成簡單圖中的普通環。\n\n<a id=\"pdf-p-11\"></a>\n## PDF p. 11｜連通頂點與連通圖\n\n來源：[原PDF第11頁](../../raw/pdfs/CH6-1_2026.pdf#page=11) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n在無向圖G中，若v0到v1有路徑，兩頂點連通。若每一對不同頂點vi、vj之間都有路徑，整張無向圖就是連通圖。\n\n### 觀念講解\n\n連通不要求任意兩點直接相鄰，允許經過中間點。以鏈4–5–6–7而言，4和7沒有直接邊，但可經5、6，所以仍連通。判定整圖時需要覆蓋每個頂點，不能看到一組可通就說全圖連通。\n\n<a id=\"pdf-p-12\"></a>\n## PDF p. 12｜連通分量與樹\n\n來源：[原PDF第12頁](../../raw/pdfs/CH6-1_2026.pdf#page=12) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的連通分量是極大連通子圖。樹是連通且無環的圖。範例顯示H1={0,1,2,3}的四邊環，和H2={4,5,6,7}的鏈4–5–6–7，兩塊之間沒有邊。\n\n### 觀念講解\n\n「極大」表示已不能再加入原圖中的其他頂點仍維持連通，不是選擇節點數最多的一塊。H1和H2都算分量，即使大小不同也不影響定義。H2連通且無環，所以是樹；H1有環，所以不是樹。這把第五章樹的階層表示連到一般圖的結構性質。\n\n<a id=\"pdf-p-13\"></a>\n## PDF p. 13｜強連通與強連通分量\n\n來源：[原PDF第13頁](../../raw/pdfs/CH6-1_2026.pdf#page=13) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n有向圖強連通，是任意vi、vj之間都有vi到vj及vj到vi的有向路徑。強連通分量是極大強連通子圖。G3的分量為{0,1}及{2}，0與1互通，2單獨一塊。\n\n### 觀念講解\n\n0可經1走到2，但2沒有出邊，不能回0或1，故三個點合起來不強連通。單頂點允許長度0的自達路徑，所以2可作一個強連通分量。本頁只定義與讀圖，尚未提供Tarjan／Kosaraju等強連通演算法；後面的普通DFS外迴圈不能直接拿來算SCC。\n\n<a id=\"pdf-p-14\"></a>\n## PDF p. 14｜度數、入度、出度與握手公式\n\n來源：[原PDF第14頁](../../raw/pdfs/CH6-1_2026.pdf#page=14) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的度數是與頂點相接的邊數。有向圖in-degree(v)數以v為頭的邊，out-degree(v)數以v為尾的邊。若無向圖有n頂點、e邊，第i點度數為di，則 e=(Σ(i=0..n−1)di)/2。\n\n### 觀念講解\n\n無向邊在兩個端點各貢獻1度，所以總度數是2e。方向圖則每條邊對某個頂點貢獻一次出度、對另一頂點貢獻一次入度，因此Σ入度=Σ出度=e。此處度數與第五章「節點的孩子數」不同，無向樹裡非根的圖度數還包含父邊。\n\n<a id=\"pdf-p-15\"></a>\n## PDF p. 15｜三張圖的度數驗算\n\n來源：[原PDF第15頁](../../raw/pdfs/CH6-1_2026.pdf#page=15) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1四點度數皆3，總度12，邊數6。G2的0度數2，1與2各3，3,4,5,6各1，總度12，邊數6。G3：0入1出1；1入1出2；2入1出0。\n\n### 觀念講解\n\nG2按圖：0連1,2；1連0,3,4；2連0,5,6，共六條邊。度數和2+3+3+1+1+1+1=12，除2得6。G3入度和3、出度和3，對應三條有向邊；不能把Σ入度再除2。\n\n<a id=\"pdf-p-16\"></a>\n## PDF p. 16｜圖的三種表示\n\n來源：[原PDF第16頁](../../raw/pdfs/CH6-1_2026.pdf#page=16) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖表示包括鄰接矩陣（Adjacency Matrix）、鄰接串列（Adjacency Lists）與鄰接多重串列（Adjacency Multilists）。\n\n### 觀念講解\n\n表示法不改變邊的數學集合，卻會改變操作代價。矩陣適合直接查某條邊是否存在；串列只儲存實際鄰居；多重串列讓同一無向邊由兩個端點共用一個紀錄。接下來也會介紹反向串列與有向圖十字鏈結。\n\n<a id=\"pdf-p-17\"></a>\n## PDF p. 17｜鄰接矩陣的定義與範例\n\n來源：[原PDF第17頁](../../raw/pdfs/CH6-1_2026.pdf#page=17) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖G的鄰接矩陣是二維陣列adj_mat；(vi,vj)有邊時adj_mat[i][j]=1，否則0。G1矩陣逐列為[0,1,1,1]、[1,0,1,1]、[1,1,0,1]、[1,1,1,0]。G3逐列為[0,1,0]、[1,0,1]、[0,0,0]。\n\n### 觀念講解\n\n第i列表示從i出發看所有終點，第j欄表示終點j。因此G3的[1][2]=1是1→2；[2][1]=0表示2不能直接回1。本章無自環，所以對角線全0。n點矩陣不論邊少或多，都先保留n²個位置。\n\n<a id=\"pdf-p-18\"></a>\n## PDF p. 18｜矩陣對稱性與方向\n\n來源：[原PDF第18頁](../../raw/pdfs/CH6-1_2026.pdf#page=18) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的鄰接矩陣對稱；有向圖的矩陣不一定對稱。原頁重列G1的四階矩陣與G3的三階矩陣。\n\n### 觀念講解\n\n無向邊(i,j)與(j,i)是同一件事，所以Aij=Aji。G1主對角兩側一一對應。G3的1→2存在而2→1不存在，因此不對稱；但若每個有向邊都有反向邊，有向圖矩陣也可能對稱，「不一定」不能改說「一定不」。\n\n<a id=\"pdf-p-19\"></a>\n## PDF p. 19｜由矩陣求度數\n\n來源：[原PDF第19頁](../../raw/pdfs/CH6-1_2026.pdf#page=19) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖頂點i度數為其橫列總和Σj adj_mat[i][j]。有向圖出度為第i列總和；頂點j入度為第j直欄總和Σi adj_mat[i][j]。原頁重列G1與G3矩陣。\n\n### 觀念講解\n\nG3第1列[1,0,1]有兩個1，所以1出度2；第1欄[1,0,0]只有一個1，所以1入度1。畫出i→j後就能記住「出看列、入看欄」。對無向簡單圖，列欄相同；本頁公式不直接套用有自環且度數把自環計2的其他慣例。\n\n<a id=\"pdf-p-20\"></a>\n## PDF p. 20｜矩陣掃描與連通判定的區別\n\n來源：[原PDF第20頁](../../raw/pdfs/CH6-1_2026.pdf#page=20) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁標「檢查G是否connect的複雜度」，列無向O(n²/2)、有向O(n²)。\n\n### 觀念講解\n\n矩陣有n²格，無向對稱性可讓掃描不重複讀兩半；1/2在大O中可省，所以兩者同屬O(n²)。但只檢查矩陣有幾個1或每列非0，不能證連通：兩個互不相接的三角形每點都有鄰居，仍不連通。正確要在矩陣上做DFS／BFS等可達性搜尋；有向圖還須先說指強連通還是忽略方向的弱連通。\n\n<a id=\"pdf-p-21\"></a>\n## PDF p. 21｜鄰接串列：兩個分量的例子\n\n來源：[原PDF第21頁](../../raw/pdfs/CH6-1_2026.pdf#page=21) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG4有兩塊：0–1–3–2–0的四邊環，及4–5–6–7的鏈。各串列為0:[1,2]；1:[0,3]；2:[0,3]；3:[1,2]；4:[5]；5:[4,6]；6:[5,7]；7:[6]，各尾端接NULL。\n\n### 觀念講解\n\ngraph[i]保存頂點i第一個鄰居紀錄，link再接下一個。無向邊0–1會在0串列寫1，也在1串列寫0，因此七條邊共十四個鄰接紀錄。先由0搜尋只能走到0,1,2,3，還需另從4啟動才能涵蓋整圖。\n\n<a id=\"pdf-p-22\"></a>\n## PDF p. 22｜鄰接節點的C結構\n\n來源：[原PDF第22頁](../../raw/pdfs/CH6-1_2026.pdf#page=22) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每頂點有一條串列；串列i的節點列出從i可直接到達的鄰居。原碼：\n```c\n#define MAX_VERTICES 50\ntypedef struct node *node_pointer;\ntypedef struct node {\n    int vertex;\n    struct node *link;\n};\nnode_pointer graph[MAX_VERTICES];\nint n = 0; /* 目前使用的頂點數 */\n```\n\n### 觀念講解\n\nvertex存鄰居編號，不是這份紀錄所屬的i；例如graph[0]的第一份紀錄vertex=1。link接同一串列下一個紀錄，NULL代表結束。MAX_VERTICES是容量，n才是目前頂點數，索引需小於n及容量。原碼第二段typedef未給別名；教學完整宣告可寫struct node { ... };，不要把片段當已完成建圖程式。\n\n<a id=\"pdf-p-23\"></a>\n## PDF p. 23｜鄰接串列的連續陣列表示\n\n來源：[原PDF第23頁](../../raw/pdfs/CH6-1_2026.pdf#page=23) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖把G4串列放進單一node陣列：node[0..8]=[9,11,13,15,17,18,20,22,23]；node[9..22]=[1,2,0,3,0,3,1,2,5,4,6,5,7,6]。0..7為各列起點，8為尾端界線。紅色0..7標示各鄰接段所屬頂點，並非要取代原本鄰居值。\n\n### 觀念講解\n\n例如頂點0的資料從node[0]=9開始，到node[1]−1=10結束，因此鄰居是node[9]=1、node[10]=2。頂點4範圍17..17，只有鄰居5。全部連續保存，省去每個鄰接紀錄的link指標；但修改中間資料可能需要移動後續內容。\n\n<a id=\"pdf-p-24\"></a>\n## PDF p. 24｜起點表與最後哨兵索引\n\n來源：[原PDF第24頁](../../raw/pdfs/CH6-1_2026.pdf#page=24) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nnode[0]到node[n−1]保存每頂點串列起點；node[n]保存n+2e+1。頂點i鄰居位於node[node[i]]到node[node[i+1]−1]（0≤i<n）。\n\n### 觀念講解\n\n此格式使用n+1個起點／界線格，再放2e個無向鄰接紀錄，所以資料起於n+1，最後一格索引n+2e，尾界線是n+2e+1。G4的n=8,e=7，尾界23，合法資料到22，對應前頁。若是有向圖，每邊只放一次，尾界應改成n+e+1；這是格式推導，不是原頁另列的公式。\n\n<a id=\"pdf-p-25\"></a>\n## PDF p. 25｜串列操作的代價\n\n來源：[原PDF第25頁](../../raw/pdfs/CH6-1_2026.pdf#page=25) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向頂點度數等於其鄰接串列節點數；全圖邊數可於O(n+e)內計算。有向出度等於本列節點數；要找入度，需走訪整個資料結構。\n\n### 觀念講解\n\n無向掃描各串列長度後總和除2；有向則總和直接等於e。只求某點v的入度時，若只有出鄰居串列，就要到每列數多少紀錄指v，最壞O(n+e)。若預存每點入度計數器，查詢會更快，但每次改邊也必須同步維護。\n\n<a id=\"pdf-p-26\"></a>\n## PDF p. 26｜反向鄰接串列\n\n來源：[原PDF第26頁](../../raw/pdfs/CH6-1_2026.pdf#page=26) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖為G3的inverse adjacency list：頂點0的入鄰居[1]；頂點1的入鄰居[0]；頂點2的入鄰居[1]。原圖仍是0↔1、1→2。\n\n### 觀念講解\n\n一般出串列graph[1]=[0,2]回答「1指向誰」；反向串列in[1]=[0]回答「誰指向1」。因此入度就是反向串列長度，不必每次掃全圖。建兩套串列要額外空間，並在新增／刪除邊時維持一致。\n\n<a id=\"pdf-p-27\"></a>\n## PDF p. 27｜十字鏈結：同時連接入邊與出邊\n\n來源：[原PDF第27頁](../../raw/pdfs/CH6-1_2026.pdf#page=27) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG3的orthogonal representation把每條有向邊保存一次：邊節點有尾、頭及入／出鏈。三條邊為0→1、1→0、1→2。每頂點表頭同時提供入邊鏈與出邊鏈入口；圖以不同藍色欄位區分，旁列矩陣[0,1,0]、[1,0,1]、[0,0,0]。\n\n### 觀念講解\n\n同一份1→2紀錄要能出現在1的出鏈，也要能出現在2的入鏈，所以需要兩個不同next欄位。沿入鏈查固定頭，沿出鏈查固定尾；不能把兩種next混用。這不是多複製一份反向邊，也沒有把原方向反轉。\n\n<a id=\"pdf-p-28\"></a>\n## PDF p. 28｜無向串列：每邊兩份紀錄\n\n來源：[原PDF第28頁](../../raw/pdfs/CH6-1_2026.pdf#page=28) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1鄰接串列：0:[3,1,2]；1:[2,0,3]；2:[3,0,1]；3:[2,1,0]。每條無向邊使用兩個節點。圖有head nodes和vertex links。\n\n### 觀念講解\n\n邊0–1同時出現在0串列中的1與1串列中的0，兩份紀錄表示同一原邊。若要給邊加刪除標記、權重或操作一次的狀態，兩份副本需同步。鄰居排列可不同，不影響圖集合，但會影響下一節DFS的具體拜訪順序。\n\n<a id=\"pdf-p-29\"></a>\n## PDF p. 29｜鄰接多重串列的六個共用邊節點\n\n來源：[原PDF第29頁](../../raw/pdfs/CH6-1_2026.pdf#page=29) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1六條無向邊各一個紀錄：N1=(0,1,N2,N4)，N2=(0,2,N3,N4)，N3=(0,3,NULL,N5)，N4=(1,2,N5,N6)，N5=(1,3,NULL,N6)，N6=(2,3,NULL,NULL)。四欄依序是vertex1、vertex2、path1、path2；各頂點表頭分別指N1、N1、N2、N3。\n\n### 觀念講解\n\n沿頂點0：N1的vertex1=0，跟path1到N2，再到N3，再NULL。沿頂點1：先N1，此時1是vertex2，跟path2到N4；N4的vertex1=1，再跟path1到N5。每一步都先辨認目前頂點在第幾端，才能選對下一條連結；共用不代表所有頂點都跟同一欄。\n\n<a id=\"pdf-p-30\"></a>\n## PDF p. 30｜多重串列的C邊結構\n\n來源：[原PDF第30頁](../../raw/pdfs/CH6-1_2026.pdf#page=30) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每條邊恰有一份節點，格式marked、vertex1、vertex2、path1、path2。原碼：\n```c\ntypedef struct edge *edge_pointer;\ntypedef struct edge {\n    short int marked;\n    int vertex1;\n    int vertex2;\n    edge_pointer path1;\n    edge_pointer path2;\n};\nedge_pointer graph[MAX_VERTICES];\n```\n\n### 觀念講解\n\nmarked保存已處理狀態，兩個vertex欄保留端點；path1連下一條與vertex1相接的邊，path2對應vertex2。前頁六邊只需六個邊物件，比普通無向串列的十二個鄰接紀錄少，但單物件欄位更多，不能直接說記憶體必減半。原碼typedef未給別名的問題同p.22。\n\n<a id=\"pdf-p-31\"></a>\n## PDF p. 31｜加權邊的儲存\n\n來源：[原PDF第31頁](../../raw/pdfs/CH6-1_2026.pdf#page=31) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n加權圖：鄰接矩陣以adj_mat[i][j]保存權重；鄰接串列則在節點結構加weight欄位。原頁仍附未加權G1的0/1矩陣作結構對照，未另指定實際權重。\n\n### 觀念講解\n\n把1改為權重後，要另外定義「無邊」的表示。若合法邊可重0，就不能拿0同時表示無邊；可用獨立存在旗標或合適哨兵。後面MST的權重是邊成本，選擇時看總和；本頁沒有給出新數值，不替附圖臆造成本。\n\n<a id=\"pdf-p-32\"></a>\n## PDF p. 32｜圖走訪與樹走訪的關係\n\n來源：[原PDF第32頁](../../raw/pdfs/CH6-1_2026.pdf#page=32) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n從選定頂點出發走訪：前序式探索對應Depth First Search（DFS，深度優先）；層序式探索對應Breadth First Search（BFS，廣度優先）。本節也涵蓋生成樹與雙連通分量。\n\n### 觀念講解\n\n樹不會有多條路重回已訪節點，一般圖卻可能有環，因此除了堆疊或佇列，還要有visited。DFS沿一條未探索路深入；BFS先處理較近層。單一起點只能覆蓋其可達頂點，不保證整張非連通圖都被拜訪。\n\n<a id=\"pdf-p-33\"></a>\n## PDF p. 33｜DFS範例與探索樹\n\n來源：[原PDF第33頁](../../raw/pdfs/CH6-1_2026.pdf#page=33) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖邊為0–1、0–2、1–3、1–4、2–5、2–6、3–7、4–7、5–7、6–7。由v0出發的DFS順序：v0,v1,v3,v7,v4,v5,v2,v6。右圖保留首次發現新頂點的邊。\n\n### 觀念講解\n\n依圖的鄰居順序，先0→1→3→7。7先遇已訪3跳過，進4；4只有已訪1、7，回到7；再進5→2→6，最後回溯。發現邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)，恰七條；原圖其餘邊不消失，只是不列入DFS生成樹。\n\n<a id=\"pdf-p-34\"></a>\n## PDF p. 34｜DFS與鄰接串列的對應\n\n來源：[原PDF第34頁](../../raw/pdfs/CH6-1_2026.pdf#page=34) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁重列DFS順序0,1,3,7,4,5,2,6，旁列0:[1,2]；1:[0,3,4]；2:[0,5,6]；3:[1,7]；4:[1,7]；5:[2,7]；6:[2,7]；7:[3,4,5,6]及visited[0..7]。\n\n### 觀念講解\n\n先把visited全設FALSE。進0後標0；進1標1；遇1的鄰居0已訪，不遞迴；遇3未訪才進3。原頁動畫把部分點染色，用來表示進行中的狀態，不是改變邊集合。相同圖若反轉鄰接串列順序，DFS輸出可能不同，但可達集合相同。\n\n<a id=\"pdf-p-35\"></a>\n## PDF p. 35｜遞迴DFS程式\n\n來源：[原PDF第35頁](../../raw/pdfs/CH6-1_2026.pdf#page=35) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原碼：\n```c\nvoid dfs(int v) {\n    node_pointer w;\n    visited[v] = TRUE;\n    printf(\"%5d\", v);\n    for (w = graph[v]; w; w = w->link)\n        if (!visited[w->vertex])\n            dfs(w->vertex);\n}\n```\n\n### 觀念講解\n\n輸入v為起點編號；graph是全域鄰接串列，visited需事先初始化，輸出為首次拜訪順序。w是「目前串列紀錄的指標」，w->vertex才是鄰居編號。先標記自己再遞迴，可防0→1→0無限呼叫。遞迴返回後，原層的w仍保留，所以能繼續查下一個鄰居。%5d以至少五格寬印整數。\n\n<a id=\"pdf-p-36\"></a>\n## PDF p. 36｜DFS執行狀態與複雜度\n\n來源：[原PDF第36頁](../../raw/pdfs/CH6-1_2026.pdf#page=36) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖以多個w箭頭連到不同鄰接紀錄，visited由FALSE逐一變TRUE；最後輸出0 1 3 7 4 5 2 6。原頁宣告#define FALSE 0、#define TRUE 1、short int visited[MAX_VERTICES]；旁註鄰接串列O(e)，鄰接矩陣O(n²)。\n\n### 觀念講解\n\n多個w屬於不同遞迴呼叫，不是一個游標同時指多處。每次進入新頂點，最多掃一次它的串列；無向邊共看兩次，故邊掃描O(e)。通用完整計費還要算頂點與初始化，應寫O(n+e)；對連通圖e≥n−1時可簡寫O(e)，但孤立點／多分量情況不能漏n。矩陣每到一點掃n格，完整走訪O(n²)。\n\n<a id=\"pdf-p-37\"></a>\n## PDF p. 37｜BFS範例的逐層順序\n\n來源：[原PDF第37頁](../../raw/pdfs/CH6-1_2026.pdf#page=37) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n同一張八頂點圖，由v0廣度優先搜尋順序為v0,v1,v2,v3,v4,v5,v6,v7。左圖顯示原邊，右圖只保留首次發現邊。\n\n### 觀念講解\n\n先0，再距0一條邊的1、2；之後1帶出3、4，2帶出5、6；最後3最先發現7，所以7的父是3。BFS距離層為{0}、{1,2}、{3,4,5,6}、{7}，不能把畫面上下位置直接當距離，須依實際邊計算。\n\n<a id=\"pdf-p-38\"></a>\n## PDF p. 38｜BFS的visited與鄰居順序\n\n來源：[原PDF第38頁](../../raw/pdfs/CH6-1_2026.pdf#page=38) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁重列BFS順序0,1,2,3,4,5,6,7，並以與DFS相同的鄰接串列及visited[0..7]展示狀態。\n\n### 觀念講解\n\n發現1、2時就標已訪並入隊，避免其他節點再次把它們排入。之後處理3時發現7，接著4、5、6雖也連7，因visited[7]已TRUE而略過。BFS在此按「發現時」輸出；不能把標記延到很久之後才做，否則共享鄰居會重複入隊。\n\n<a id=\"pdf-p-39\"></a>\n## PDF p. 39｜佇列版BFS程式\n\n來源：[原PDF第39頁](../../raw/pdfs/CH6-1_2026.pdf#page=39) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原碼以鏈結佇列保存待展開頂點；visited事先清0，佇列操作參考未附的第四章。\n```c\nvoid bfs(int v) {\n    node_pointer w;\n    queue_pointer front, rear;\n    front = rear = NULL;\n    printf(\"%5d\", v);\n    visited[v] = TRUE;\n    addq(&front, &rear, v);\n    while (front) {\n        v = deleteq(&front);\n        for (w = graph[v]; w; w = w->link)\n            if (!visited[w->vertex]) {\n                printf(\"%5d\", w->vertex);\n                addq(&front, &rear, w->vertex);\n                visited[w->vertex] = TRUE;\n            }\n    }\n}\n```\n\n### 觀念講解\n\n輸入起點v，輸出發現順序；front/rear是佇列首尾。先把起點入隊，再反覆取隊首掃其出鄰居；新鄰居輸出、入隊並立即標記，同步完成後才處理下一個紀錄。while(front)代表仍有待展開點。queue_pointer、addq、deleteq未在本份PDF實作，不能直接當完整可編譯程式；佇列空轉非空時rear也需由操作函式正確維護。\n\n<a id=\"pdf-p-40\"></a>\n## PDF p. 40｜BFS的佇列追蹤與成本\n\n來源：[原PDF第40頁](../../raw/pdfs/CH6-1_2026.pdf#page=40) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖示佇列紀錄依序0,1,2,3,4,5,6,7，output亦為0 1 2 3 4 5 6 7；visited標記各點。原頁旁註鄰接串列O(e)、鄰接矩陣O(n²)。\n\n### 觀念講解\n\n以隊首在左：初始[0]；展開0後[1,2]；展開1後[2,3,4]；展開2後[3,4,5,6]；展開3後[4,5,6,7]；其餘只移除隊首，沒有新增。每點最多入出隊一次，邊串列只掃一次，通用時間O(n+e)，額外佇列／visited空間O(n)。原O(e)需連通或只計邊掃描的條件。\n\n<a id=\"pdf-p-41\"></a>\n## PDF p. 41｜多個連通分量與連通判定\n\n來源：[原PDF第41頁](../../raw/pdfs/CH6-1_2026.pdf#page=41) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原文說DFS或BFS可找連通分量；判斷連通圖可先搜尋一次，再看是否仍有未訪頂點。原碼：\n```c\nvoid connected(void) {\n    int i;\n    for (i = 0; i < n; i++)\n        if (!visited[i]) {\n            dfs(i);\n            printf(\"\\n\");\n        }\n}\n```\n鄰接串列O(n+e)，矩陣O(n²)。\n\n### 觀念講解\n\n每次從尚未拜訪的i啟動搜尋，就取得一個新無向連通分量；換行把分量分開。對G4第一次0的搜尋得{0,1,2,3}，後面到4再得{4,5,6,7}。必須保持跨呼叫的visited，不能每次dfs重設。只呼叫一次得到的是起點那一塊；有向圖套同外迴圈不會自動得到強連通分量。\n\n<a id=\"pdf-p-42\"></a>\n## PDF p. 42｜一張圖可以有多棵生成樹\n\n來源：[原PDF第42頁](../../raw/pdfs/CH6-1_2026.pdf#page=42) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁以四頂點六邊圖示範生成樹，下面列三種不同的三邊連接形狀；各形狀均保留全部四個頂點，從原圖取邊並排除環。\n\n### 觀念講解\n\n原圖可能有很多可選邊，但生成樹只需要連通所有頂點且無環。四點取三邊不是充分條件：若三條邊只圍成三角形而第四點孤立，就不是生成樹。圖例的不同樹提醒我們，走訪順序或選邊規則會決定產生哪一棵。\n\n<a id=\"pdf-p-43\"></a>\n## PDF p. 43｜生成樹的三個條件\n\n來源：[原PDF第43頁](../../raw/pdfs/CH6-1_2026.pdf#page=43) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n生成樹是包含G所有頂點的子圖；樹邊集合是原圖邊集合的子集合；若有n頂點，生成樹有n−1條邊。\n\n### 觀念講解\n\n先確認保留V，再確認沒有創造新邊，最後檢查連通且無環。n−1是樹的必要邊數，可由第五章「每個非根一條父邊」推導。若原無向圖不連通，不存在涵蓋全圖的單一生成樹；各分量的生成樹合起來稱生成森林。\n\n<a id=\"pdf-p-44\"></a>\n## PDF p. 44｜DFS與BFS生成樹的比較\n\n來源：[原PDF第44頁](../../raw/pdfs/CH6-1_2026.pdf#page=44) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nDFS可產生深度優先生成樹，BFS可產生廣度優先生成樹。原圖為八點十邊；DFS樹邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)；BFS樹邊為(0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7)。\n\n### 觀念講解\n\n兩者都保留八個頂點、七條邊，但樹形與到根的路長不同。DFS可能繞很長才發現某點；BFS按層探索，能保留自起點出發的最少邊數距離。原圖無權，不能把BFS的最少邊數直接推成任意加權圖的最小成本。\n\n<a id=\"pdf-p-45\"></a>\n## PDF p. 45｜關節點：刪3與刪2對照\n\n來源：[原PDF第45頁](../../raw/pdfs/CH6-1_2026.pdf#page=45) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖關節點為1、3、5、7。原邊為0–1、1–2、1–3、2–4、3–4、3–5、5–6、5–7、6–7、7–8、7–9。中圖刪3及其相接邊，分成{0,1,2,4}與{5,6,7,8,9}；右圖刪2後其餘仍連通。\n\n### 觀念講解\n\n刪2後仍有1–3–4可連回，不會孤立4；刪3則移除兩大塊之間唯一的3–5連接端點，因此斷開。原中／右圖把被刪點用紅色保留作定位，判連通時不再把這顆紅點當作剩餘圖的孤立頂點。\n\n<a id=\"pdf-p-46\"></a>\n## PDF p. 46｜關節點的定義與適用範圍\n\n來源：[原PDF第46頁](../../raw/pdfs/CH6-1_2026.pdf#page=46) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n頂點v是關節點，若刪除v及所有與v相接的邊後，留下的圖至少有兩個連通分量。原頁用iff表示若且唯若。\n\n### 觀念講解\n\n原定義承接連通無向圖：刪除前只有一塊，刪後兩塊以上就表示連通性下降。對本來已不連通的圖，應用「刪除後分量數增加」的一般定義，否則原本兩塊的任意葉都可能被誤判。僅刪邊稱測橋（bridge），刪頂點才是本頁問題，不能混用。\n\n<a id=\"pdf-p-47\"></a>\n## PDF p. 47｜雙連通圖與極大雙連通分量\n\n來源：[原PDF第47頁](../../raw/pdfs/CH6-1_2026.pdf#page=47) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n雙連通圖是沒有關節點的連通圖。雙連通分量是極大的雙連通子圖H：不存在另一個既雙連通、又真包含H的子圖。\n\n### 觀念講解\n\n這裡關心的是「頂點」故障，與強連通的方向互達不是同一概念。「極大」以包含關係判斷，不要求該分量在全圖最大。原講義後頁把橋的兩端也列為一個block；部分教材對biconnected要求至少三點，會另稱這些為退化block，閱讀時先對齊慣例。\n\n<a id=\"pdf-p-48\"></a>\n## PDF p. 48｜把原圖拆成六個block\n\n來源：[原PDF第48頁](../../raw/pdfs/CH6-1_2026.pdf#page=48) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖同p.45。右圖列出六個雙連通block：{0,1}的一條邊；{1,2,3,4}的四邊環；{3,5}的一條邊；{5,6,7}的三角形；{7,8}的一條邊；{7,9}的一條邊。共享頂點1、3、5、7分別出現在多個block。\n\n### 觀念講解\n\n普通連通分量的頂點集合彼此不重疊；block可以共享關節點，但不共享原邊。例子中3同時屬四邊環和橋3–5，說明「拆分」不是把3實際複製成兩個不同原頂點。此處11條原邊分配到1+4+1+3+1+1=11條，完整且不重複。\n\n<a id=\"pdf-p-49\"></a>\n## PDF p. 49｜有替代路徑才耐單點故障\n\n來源：[原PDF第49頁](../../raw/pdfs/CH6-1_2026.pdf#page=49) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n上方綠色示意為一個環，以及兩個環加上額外上方繞路，標為Biconnected Component。下方紅色示意包含環外的枝、兩側接枝的環，以及只在一點相接的兩個環，標為Connected Component。\n\n### 觀念講解\n\n只「接得起來」不保證刪一點後還接得起來。下方兩環若只共用一點，刪交點就分離；上方有繞行連結，可避開原共用位置。這是拓樸示意，沒有標定每個交會點的完整數學資料，因此教材用來說明替代路徑，不從粗線條猜測額外節點數。\n\n<a id=\"pdf-p-50\"></a>\n## PDF p. 50｜從3開始DFS：頂點編號與發現序號\n\n來源：[原PDF第50頁](../../raw/pdfs/CH6-1_2026.pdf#page=50) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n左圖以頂點3作紅色起點；DFS發現順序3,4,2,1,0,5,6,7,9,8。右圖的樹邊為3–4–2–1–0及3–5–6–7，7再接9、8；旁邊小數字依序0到9是發現編號，不是改名後的頂點。\n\n### 觀念講解\n\n建立對照：dfn[3]=0、[4]=1、[2]=2、[1]=3、[0]=4、[5]=5、[6]=6、[7]=7、[9]=8、[8]=9。後續判斷回邊能到多高，要比較dfn，不是比較頂點原標籤大小。右圖4、5之間可見淡色水平線，但原圖沒有(4,5)，下一頁亦不含；以原邊集合為準，不把此線新增成圖邊。\n\n<a id=\"pdf-p-51\"></a>\n## PDF p. 51｜回邊如何揭示關節點\n\n來源：[原PDF第51頁](../../raw/pdfs/CH6-1_2026.pdf#page=51) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖保留p.50的DFS樹，黃色虛線為回邊1–3及7–5；紅點標出關節點3、5、7、1。\n\n### 觀念講解\n\n代理教學展開：以low[v]記子樹沿樹邊向下再經回邊可達的最小dfn，並含自身dfn。非根u若有孩子v使low[v]≥dfn[u]，v子樹無法繞到u的嚴格祖先，刪u會斷開。\n\n對頂點1，孩子0的low[0]=4，而dfn[1]=3；4≥3，0無法繞過1，所以1是關節點。對頂點6，孩子7的low[7]=5小於dfn[6]=6，表示可沿7–5繞回6的祖先5，所以6不是關節點。\n\n對頂點5，孩子6的low[6]=5等於dfn[5]=5；只能繞回5本身，無法避開5接到更上方，因此5是關節點。根3需用另一規則：它有兩個DFS孩子4、5，刪掉根會分開左右子樹，故也是關節點。\n\n### 教學補充／提醒\n\nlow判準是為補清原圖推理而加入，原頁沒有寫出完整演算法；已核對CMU Lecture11 PDF pp.4–5，並與IARCS敘述條件交叉檢查，詳細使用範圍見Wiki。\n\n<a id=\"pdf-p-52\"></a>\n## PDF p. 52｜生成樹成本與最小成本生成樹\n\n來源：[原PDF第52頁](../../raw/pdfs/CH6-1_2026.pdf#page=52) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n生成樹成本是所含各邊成本／權重的總和。最小成本生成樹（minimum-cost spanning tree，MST）是在所有生成樹中成本最低者。\n\n### 觀念講解\n\n限制是仍要涵蓋全部頂點、連通且無環，不能為減少成本而漏點。本單元後面使用七點加權無向圖，答案需六條邊；這與固定起點到各點的最短路徑問題不同，MST最小化全樹總邊成本，不保證每條根到點路徑最短。\n\n<a id=\"pdf-p-53\"></a>\n## PDF p. 53｜三種MST演算法\n\n來源：[原PDF第53頁](../../raw/pdfs/CH6-1_2026.pdf#page=53) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n可用Kruskal、Prim與Sollin演算法求最小成本生成樹；三者都使用greedy method（貪婪法）。\n\n### 觀念講解\n\n三者都挑低成本，但候選範圍不同：Kruskal看全體剩餘邊且避免成環；Prim只挑目前樹通往外面的邊；Sollin讓每個目前分量各挑最便宜的跨出邊。Sollin亦稱Borůvka，名稱查證記於外部來源。相同MST可由不同選邊次序得到。\n\n<a id=\"pdf-p-54\"></a>\n## PDF p. 54｜貪婪選擇必須保持可行\n\n來源：[原PDF第54頁](../../raw/pdfs/CH6-1_2026.pdf#page=54) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n貪婪策略在每個階段做當下能做的最佳選擇；建MST採最低成本準則，同時確保選擇仍能形成可行解。可行解須滿足問題給定限制。\n\n### 觀念講解\n\n便宜只是其中一個條件。如果選邊造成環，就消耗成本卻沒有增加可連通的新關係；若Prim選兩端都在樹外的便宜邊，則破壞它一直維持單棵樹的不變量。MST貪婪正確性可用割性質理解：目前分量與外部之間的最輕跨邊是安全候選；這是教學理由，不宣稱所有最佳化問題都能靠貪婪解。\n\n<a id=\"pdf-p-55\"></a>\n## PDF p. 55｜Kruskal：由最便宜邊開始合併\n\n來源：[原PDF第55頁](../../raw/pdfs/CH6-1_2026.pdf#page=55) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nKruskal每次加一條邊到T，以成本非遞減順序選邊，若不成環才加入。原圖邊與成本：(0,5)=10、(2,3)=12、(1,6)=14、(1,2)=16、(3,6)=18、(3,4)=22、(4,6)=24、(4,5)=25、(0,1)=28。紅叉標18與24遭排除。\n\n### 觀念講解\n\n依序選10、12、14、16；18的兩端3與6已可經3–2–1–6連通，再加會成環，所以跳過。22把4接到這塊；24的4與6也已連通，跳過。25把{0,5}接進大塊，至此七點六邊完成。代理驗算總成本10+12+14+16+22+25=99，28不需再加入。\n\n<a id=\"pdf-p-56\"></a>\n## PDF p. 56｜Kruskal偽碼與不連通停止\n\n來源：[原PDF第56頁](../../raw/pdfs/CH6-1_2026.pdf#page=56) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁偽碼意譯：\n```text\nT = {}\nwhile |T| < n-1 and E非空:\n    從E取成本最小邊(v,w)，並從候選E移除\n    if 加入(v,w)不會讓T成環:\n        將(v,w)加入T\n    else:\n        丟棄此候選\nif |T| < n-1:\n    輸出 No spanning tree\n```\n右圖重列p.55的選邊及18、24紅叉。\n\n### 觀念講解\n\nT在中途可以是森林，不必每一步都單棵樹。實作可用disjoint set／union-find判斷兩端是否已同分量：不同才union並收邊。從E移除指演算法的候選集合，不是修改保存的原PDF或禁止保留原圖副本。若候選用完仍不到n−1邊，原圖不連通，所得只是一個森林。\n\n<a id=\"pdf-p-57\"></a>\n## PDF p. 57｜Prim：維持一棵成長中的樹\n\n來源：[原PDF第57頁](../../raw/pdfs/CH6-1_2026.pdf#page=57) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每次對T加入一條最低成本邊，使已選邊仍構成一棵樹；重複直到T有n−1邊。圖仍使用p.55的九條加權邊。\n\n### 觀念講解\n\n從0開始，目前集合S={0}；候選0–5成本10、0–1成本28，選10。接著只考慮一端在S、一端在外的跨邊，不能選外部2–3的12，雖然它比下一步25便宜。Prim用較貴的局部下一步也能得到全域MST，因它遵守安全跨割選擇，不是單看每次數字。\n\n<a id=\"pdf-p-58\"></a>\n## PDF p. 58｜Prim偽碼與完整六步\n\n來源：[原PDF第58頁](../../raw/pdfs/CH6-1_2026.pdf#page=58) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁偽碼：\n```text\nT = {}; TV = {0}\nwhile |T| < n-1:\n    取最輕(u,v)，其中u屬TV，v不屬TV\n    if 沒有這種邊: break\n    將v加入TV，將(u,v)加入T\nif |T| < n-1: 輸出 No spanning tree\n```\n\n### 觀念講解\n\n逐步展開：0–5(10)後TV={0,5}；取5–4(25)；再取4–3(22)；新的跨邊中3–2(12)最小；再取2–1(16)；最後取1–6(14)。六邊總成本仍99。每步新v原先不在TV，所以不成環且保持單樹；若跨邊不存在而仍有外部頂點，就是原圖不連通。\n\n<a id=\"pdf-p-59\"></a>\n## PDF p. 59｜Sollin：多棵樹同時挑跨邊\n\n來源：[原PDF第59頁](../../raw/pdfs/CH6-1_2026.pdf#page=59) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁標Sollin演算法，圖用多色半透明區域圈出初始合併：0與5、1與6、2與3與4三組。原圖權重仍為10、12、14、16、18、22、24、25、28。\n\n### 觀念講解\n\n先把每個頂點視為一棵單點樹；每棵都向外挑最便宜邊，重複選到同一無向邊時只收一次。第一輪0與5都選10，1與6都選14，2與3都選12，4選22，因此形成三棵樹。色塊是階段狀態，不代表原圖新增重邊或修改頂點。\n\n<a id=\"pdf-p-60\"></a>\n## PDF p. 60｜Sollin兩輪合併與結果\n\n來源：[原PDF第60頁](../../raw/pdfs/CH6-1_2026.pdf#page=60) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每階段對森林的每棵樹選一條連向另一棵樹的最低成本邊；直到只剩一棵，或沒有可選邊。Stage1：(0,5),(1,6),(2,3),(3,2),(4,3),(5,0),(6,1)，合成{(0,5)}、{(1,6)}、{(2,3),(4,3)}。Stage2原列{(0,5),(5,4)}、{(1,6),(1,2)}、{(2,3),(4,3),(1,2)}。結果{(0,5),(5,4),(1,6),(1,2),(2,3),(4,3)}。\n\n### 觀念講解\n\n第二輪的分量A={0,5}選5–4(25)，B={1,6}選1–2(16)，C={2,3,4}也選2–1(16)。把同一無向邊去重後只新增25、16，將三棵合為一棵；連同第一輪10、14、12、22，總成本99。原Stage2以各分量的舊邊加候選邊列示，集合尚有重疊，真正合併後只是一棵樹。等權時須採一致的邊次序或union-find再判環，不能把同邊收兩次。\n\n## 參考文獻\n\n### 已使用並納入Wiki\n\n- [資料結構6-1原始PDF](../../raw/pdfs/CH6-1_2026.pdf)：主要來源，60頁全讀；作者與發布日未知，PDF屬性Gary不逕作作者。\n- [MIT 6.006 Lecture13｜BFS typed notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf)：2026-11-10有限閱讀PDF pp.3–6中鄰接表示、BFS與分析，未匯入魔術方塊例。\n- [CMU Lecture11｜Graphs II](https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture11.pdf)：Victor Adamchik，2014-02-07；僅PDF p.1與pp.4–5的走訪、low與根例外。\n- [IARCS｜Articulation points](https://www.iarcs.org.in/inoi/online-study-material/topics/articulation-points.php)：有限閱讀敘述判準；原網頁偽碼有變數／註解疑點，未複製使用。\n- [UT Austin｜Minimum Spanning Tree](https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html)：Vijay K. Garg；僅Setting、cut property與三種古典方法，未使用LLP延伸或原碼。\n- [Northeastern Lecture32｜MST](https://course.khoury.northeastern.edu/cs2510sp21/lecture32.html)：僅導言Sollin命名與32.2 Prim候選跨邊；未匯入Java實作。\n\n[實際閱讀範圍與查證](../../wiki/sources/web-20261110-graphs-verification.md)，外部連結需連網。\n\n### 延伸閱讀／待匯入\n\n未採用Princeton搜尋摘要：頁面403，未以摘要作正文證據。6-2及原第四章佇列教材未提供。\n\n## 進度與限制\n\n60頁全部讀取及核對；原程式的整合測試、模型與網站驗收各自記錄，見[交付紀錄](../../teaching/data-structures/chapter-6-1/delivery.md)。\n",
+  "references": [
+    {
+      "title": "資料結構6-1原始PDF",
+      "url": "raw/pdfs/CH6-1_2026.pdf",
+      "detail": "主要來源，60頁全讀；作者與發布日未知，PDF屬性Gary不逕作作者"
+    },
+    {
+      "title": "MIT 6.006 Lecture13｜BFS typed notes",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf",
+      "detail": "2026-11-10有限閱讀PDF pp.3–6中鄰接表示、BFS與分析，未匯入魔術方塊例"
+    },
+    {
+      "title": "CMU Lecture11｜Graphs II",
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture11.pdf",
+      "detail": "Victor Adamchik，2014-02-07；僅PDF p.1與pp.4–5的走訪、low與根例外"
+    },
+    {
+      "title": "IARCS｜Articulation points",
+      "url": "https://www.iarcs.org.in/inoi/online-study-material/topics/articulation-points.php",
+      "detail": "有限閱讀敘述判準；原網頁偽碼有變數／註解疑點，未複製使用"
+    },
+    {
+      "title": "UT Austin｜Minimum Spanning Tree",
+      "url": "https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html",
+      "detail": "Vijay K. Garg；僅Setting、cut property與三種古典方法，未使用LLP延伸或原碼"
+    },
+    {
+      "title": "Northeastern Lecture32｜MST",
+      "url": "https://course.khoury.northeastern.edu/cs2510sp21/lecture32.html",
+      "detail": "僅導言Sollin命名與32.2 Prim候選跨邊；未匯入Java實作"
+    }
+  ],
+  "downloadTexts": {
+    "notes": "---\ntitle: \"資料結構第六章（6-1）：圖的表示、走訪與最小生成樹\"\ncourse: data-structures\nunit: chapter-6-1\ncreated: 2026-11-10\nupdated: 2026-11-10\nstatus: reviewed\nstandard_version: \"1.1\"\nsource_ids: [src-20261110-ds-ch6-1, web-20261110-graphs-verification]\ncoverage: \"PDF pp.1–60，全部已讀與逐頁講解\"\n---\n\n# 資料結構第六章（6-1）：圖的表示、走訪與最小生成樹\n\n[網站入口](../../index.html#/data-structures/chapter-6-1/pages/1) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md) · [課程主題](../../wiki/topics/資料結構.md) · [原始PDF](../../raw/pdfs/CH6-1_2026.pdf)\n\n## 來源與閱讀說明\n\n按PDF實體頁序1–60一頁一節，含封面與目錄。英文小節如(1/20)不是PDF頁碼；本檔引用採實體頁序。根據原文完整意譯，圖的頂點、邊、權重、公式與程式流程均保留，講解另補推理與狀態。只有直接有助理解時才加補充，無補充不顯示空標題。圖用「橫列row、直欄column」區分。\n\n本份6-1止於Sollin；最短路徑、遞移閉包、拓樸排序、活動網路與關鍵路徑只列於目錄，不冒充已有完整教材。原PDF不改寫，自製網站封面不取代來源紀錄。原碼、教學修正與補齊依賴的測試程式分開，原片段仍需佇列等外部依賴；實際編譯範圍見交付紀錄。\n\n## 逐頁目錄\n\n- [PDF p. 1：第六章：圖形（6-1）](#pdf-p-1)\n- [PDF p. 2：第六章目錄與本份範圍](#pdf-p-2)\n- [PDF p. 3：圖的頂點、邊與方向](#pdf-p-3)\n- [PDF p. 4：完全圖與邊數](#pdf-p-4)\n- [PDF p. 5：本章的簡單圖限制](#pdf-p-5)\n- [PDF p. 6：相鄰與相鄰方向](#pdf-p-6)\n- [PDF p. 7：無向子圖](#pdf-p-7)\n- [PDF p. 8：有向子圖](#pdf-p-8)\n- [PDF p. 9：路徑與長度](#pdf-p-9)\n- [PDF p. 10：簡單路徑與環](#pdf-p-10)\n- [PDF p. 11：連通頂點與連通圖](#pdf-p-11)\n- [PDF p. 12：連通分量與樹](#pdf-p-12)\n- [PDF p. 13：強連通與強連通分量](#pdf-p-13)\n- [PDF p. 14：度數、入度、出度與握手公式](#pdf-p-14)\n- [PDF p. 15：三張圖的度數驗算](#pdf-p-15)\n- [PDF p. 16：圖的三種表示](#pdf-p-16)\n- [PDF p. 17：鄰接矩陣的定義與範例](#pdf-p-17)\n- [PDF p. 18：矩陣對稱性與方向](#pdf-p-18)\n- [PDF p. 19：由矩陣求度數](#pdf-p-19)\n- [PDF p. 20：矩陣掃描與連通判定的區別](#pdf-p-20)\n- [PDF p. 21：鄰接串列：兩個分量的例子](#pdf-p-21)\n- [PDF p. 22：鄰接節點的C結構](#pdf-p-22)\n- [PDF p. 23：鄰接串列的連續陣列表示](#pdf-p-23)\n- [PDF p. 24：起點表與最後哨兵索引](#pdf-p-24)\n- [PDF p. 25：串列操作的代價](#pdf-p-25)\n- [PDF p. 26：反向鄰接串列](#pdf-p-26)\n- [PDF p. 27：十字鏈結：同時連接入邊與出邊](#pdf-p-27)\n- [PDF p. 28：無向串列：每邊兩份紀錄](#pdf-p-28)\n- [PDF p. 29：鄰接多重串列的六個共用邊節點](#pdf-p-29)\n- [PDF p. 30：多重串列的C邊結構](#pdf-p-30)\n- [PDF p. 31：加權邊的儲存](#pdf-p-31)\n- [PDF p. 32：圖走訪與樹走訪的關係](#pdf-p-32)\n- [PDF p. 33：DFS範例與探索樹](#pdf-p-33)\n- [PDF p. 34：DFS與鄰接串列的對應](#pdf-p-34)\n- [PDF p. 35：遞迴DFS程式](#pdf-p-35)\n- [PDF p. 36：DFS執行狀態與複雜度](#pdf-p-36)\n- [PDF p. 37：BFS範例的逐層順序](#pdf-p-37)\n- [PDF p. 38：BFS的visited與鄰居順序](#pdf-p-38)\n- [PDF p. 39：佇列版BFS程式](#pdf-p-39)\n- [PDF p. 40：BFS的佇列追蹤與成本](#pdf-p-40)\n- [PDF p. 41：多個連通分量與連通判定](#pdf-p-41)\n- [PDF p. 42：一張圖可以有多棵生成樹](#pdf-p-42)\n- [PDF p. 43：生成樹的三個條件](#pdf-p-43)\n- [PDF p. 44：DFS與BFS生成樹的比較](#pdf-p-44)\n- [PDF p. 45：關節點：刪3與刪2對照](#pdf-p-45)\n- [PDF p. 46：關節點的定義與適用範圍](#pdf-p-46)\n- [PDF p. 47：雙連通圖與極大雙連通分量](#pdf-p-47)\n- [PDF p. 48：把原圖拆成六個block](#pdf-p-48)\n- [PDF p. 49：有替代路徑才耐單點故障](#pdf-p-49)\n- [PDF p. 50：從3開始DFS：頂點編號與發現序號](#pdf-p-50)\n- [PDF p. 51：回邊如何揭示關節點](#pdf-p-51)\n- [PDF p. 52：生成樹成本與最小成本生成樹](#pdf-p-52)\n- [PDF p. 53：三種MST演算法](#pdf-p-53)\n- [PDF p. 54：貪婪選擇必須保持可行](#pdf-p-54)\n- [PDF p. 55：Kruskal：由最便宜邊開始合併](#pdf-p-55)\n- [PDF p. 56：Kruskal偽碼與不連通停止](#pdf-p-56)\n- [PDF p. 57：Prim：維持一棵成長中的樹](#pdf-p-57)\n- [PDF p. 58：Prim偽碼與完整六步](#pdf-p-58)\n- [PDF p. 59：Sollin：多棵樹同時挑跨邊](#pdf-p-59)\n- [PDF p. 60：Sollin兩輪合併與結果](#pdf-p-60)\n\n<a id=\"pdf-p-1\"></a>\n## PDF p. 1｜第六章：圖形（6-1）\n\n來源：[原PDF第1頁](../../raw/pdfs/CH6-1_2026.pdf#page=1) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nCS235102 資料結構（Data Structures），第六章：圖形（Graphs）。\n\n### 觀念講解\n\n第五章的樹只有特定階層關係，圖允許一般的網路連結與循環。本單元先定義頂點與邊，選擇儲存表示，再用DFS／BFS探索，最後處理單點故障與低成本連通。本頁在網站以自製封面呈現，原檔完整保留。\n\n<a id=\"pdf-p-2\"></a>\n## PDF p. 2｜第六章目錄與本份範圍\n\n來源：[原PDF第2頁](../../raw/pdfs/CH6-1_2026.pdf#page=2) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n章節目錄：圖形抽象資料型別與表示；基本圖操作，包括深度優先、廣度優先搜尋及生成樹；最小成本生成樹，包括Kruskal、Prim、Sollin；最短路徑及遞移閉包；拓樸排序、活動網路與關鍵路徑。原頁將Depth First誤寫為Death First。\n\n### 觀念講解\n\n這是整章路線圖，不代表每個項目都已收錄在6-1。這份PDF共60頁，最後止於Sollin演算法；最短路徑、遞移閉包、拓樸排序、活動網路與關鍵路徑只有目錄名稱，尚無完整內文。教材不將它們標為已教授，也不假造後續頁面。\n\n<a id=\"pdf-p-3\"></a>\n## PDF p. 3｜圖的頂點、邊與方向\n\n來源：[原PDF第3頁](../../raw/pdfs/CH6-1_2026.pdf#page=3) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖G由兩個集合組成：有限且非空的頂點集V(G)，有限且可以為空的邊集E(G)，記為G(V,E)。無向圖的邊是無序對，(v0,v1)=(v1,v0)。有向圖的邊是有序對，〈v0,v1〉≠〈v1,v0〉；箭頭由tail（尾）指向head（頭）。\n\n### 觀念講解\n\n先把研究對象抽象成頂點，再用邊表示關係。無向邊只是一對端點，有向邊還記錄出發與到達；同兩個頂點可分別存在兩個相反方向的邊。E可以空，所以只有一個或多個孤立頂點仍可成圖，不像樹必須連在一起。\n\n<a id=\"pdf-p-4\"></a>\n## PDF p. 4｜完全圖與邊數\n\n來源：[原PDF第4頁](../../raw/pdfs/CH6-1_2026.pdf#page=4) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n完全圖中每一對不同頂點都有相應邊。n頂點完全無向圖有n(n−1)/2邊；完全有向圖有n(n−1)邊。圖G1為四頂點完全無向圖；G2為七頂點、六邊的非完全圖；G3有0→1、1→0、1→2，也非完全有向圖。G1旁圖把頂點排成方形仍保留全部六邊。\n\n### 觀念講解\n\n無向圖先選起點n種，再選不同終點n−1種，但每條邊被兩端各數一次，所以除2。四頂點得4×3/2=6。若有向，0→1和1→0不同，不能除2；三頂點完全有向圖應有6邊，G3僅3邊，因此不是完全圖。\n\n<a id=\"pdf-p-5\"></a>\n## PDF p. 5｜本章的簡單圖限制\n\n來源：[原PDF第5頁](../../raw/pdfs/CH6-1_2026.pdf#page=5) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n不允許自環：不放從頂點i回到i的邊。不允許重複邊：同一條邊不重複出現；取消此限制會得到多重圖（multigraph）。圖左圈出feedback loops，圖右以同端點間的多條曲線表示重邊。\n\n### 觀念講解\n\n這是本章採用的圖模型，不是說所有圖論研究都禁止自環或重邊。前頁邊數上限及後面的0/1矩陣建立在這組限制上。有向圖的0→1與1→0是不同有序邊，不算同一條邊的重複。\n\n<a id=\"pdf-p-6\"></a>\n## PDF p. 6｜相鄰與相鄰方向\n\n來源：[原PDF第6頁](../../raw/pdfs/CH6-1_2026.pdf#page=6) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n若(v0,v1)是無向邊，v0和v1相鄰。若〈v0,v1〉是有向邊，則v0 adjacent to v1，而v1 adjacent from v0，圖示箭頭由v0指v1。\n\n### 觀念講解\n\n無向相鄰關係對稱；有向時須說清出邊或入邊。從v0找「可以走到哪裡」要沿箭頭，從v1找「誰能直接進來」則查入邊。英文to/from容易互換，教材後面以出鄰居、入鄰居搭配箭頭方向表達。\n\n<a id=\"pdf-p-7\"></a>\n## PDF p. 7｜無向子圖\n\n來源：[原PDF第7頁](../../raw/pdfs/CH6-1_2026.pdf#page=7) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG的無向子圖G′須滿足V(G′)⊆V(G)、E(G′)⊆E(G)。圖以完全圖G1示範：只有頂點0；0接1、2的兩邊；1,2,3形成三角形；以及四頂點只保留(0,3)、(1,2)、(2,3)。\n\n### 觀念講解\n\n挑選頂點與邊時，每條保留邊的兩個端點都必須留在V(G′)。子圖不要求連通，也不要求保留所選頂點間的全部原邊；後者才是「誘導子圖」的額外條件。圖中線段交叉若沒有頂點標記，不會憑空多出交會節點。\n\n<a id=\"pdf-p-8\"></a>\n## PDF p. 8｜有向子圖\n\n來源：[原PDF第8頁](../../raw/pdfs/CH6-1_2026.pdf#page=8) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n有向子圖同樣要求頂點集與邊集為原圖的子集合。G3原邊為0→1、1→0、1→2。例圖依序為孤立0；0→1；0→1→2；0與1互相指向且2孤立。\n\n### 觀念講解\n\n移除邊可破壞原有可達性，例如保留0→1卻移除1→0後，1無法回0。不能任意把1→2翻成2→1，因為那不是原邊的子集合。最右例保留所有頂點卻孤立2，仍是合法子圖。\n\n<a id=\"pdf-p-9\"></a>\n## PDF p. 9｜路徑與長度\n\n來源：[原PDF第9頁](../../raw/pdfs/CH6-1_2026.pdf#page=9) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n路徑是頂點序列vp,vi1,vi2,…,vin,vq，其中連續頂點對都是圖中的邊。例如(0,2),(2,1),(1,3)可寫成0,2,1,3。路徑長度是其中的邊數。下圖用紅線展示同一圖內不同路徑。\n\n### 觀念講解\n\n0→2→1→3共四個頂點位置，卻只有三次移動，所以長度3，不是4。本頁討論無向圖；移到有向圖時每一步還須符合箭頭。後面若邊帶權，權重和是另一個量，不能自動等同此處的邊數長度。\n\n<a id=\"pdf-p-10\"></a>\n## PDF p. 10｜簡單路徑與環\n\n來源：[原PDF第10頁](../../raw/pdfs/CH6-1_2026.pdf#page=10) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n簡單路徑／簡單有向路徑：除了可能相同的第一與最後頂點外，其餘頂點彼此不同。環（cycle）是首尾相同的簡單路徑。圖以0,1,2,3上的閉合紅線示意。\n\n### 觀念講解\n\n在本講義慣例下，0,1,3是簡單路徑；0,1,3,0首尾相同而中間不重複，是一個環。0,1,0,2的內部重訪0就不符合簡單路徑。這裡不把沿同一無向邊來回走一次當成簡單圖中的普通環。\n\n<a id=\"pdf-p-11\"></a>\n## PDF p. 11｜連通頂點與連通圖\n\n來源：[原PDF第11頁](../../raw/pdfs/CH6-1_2026.pdf#page=11) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n在無向圖G中，若v0到v1有路徑，兩頂點連通。若每一對不同頂點vi、vj之間都有路徑，整張無向圖就是連通圖。\n\n### 觀念講解\n\n連通不要求任意兩點直接相鄰，允許經過中間點。以鏈4–5–6–7而言，4和7沒有直接邊，但可經5、6，所以仍連通。判定整圖時需要覆蓋每個頂點，不能看到一組可通就說全圖連通。\n\n<a id=\"pdf-p-12\"></a>\n## PDF p. 12｜連通分量與樹\n\n來源：[原PDF第12頁](../../raw/pdfs/CH6-1_2026.pdf#page=12) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的連通分量是極大連通子圖。樹是連通且無環的圖。範例顯示H1={0,1,2,3}的四邊環，和H2={4,5,6,7}的鏈4–5–6–7，兩塊之間沒有邊。\n\n### 觀念講解\n\n「極大」表示已不能再加入原圖中的其他頂點仍維持連通，不是選擇節點數最多的一塊。H1和H2都算分量，即使大小不同也不影響定義。H2連通且無環，所以是樹；H1有環，所以不是樹。這把第五章樹的階層表示連到一般圖的結構性質。\n\n<a id=\"pdf-p-13\"></a>\n## PDF p. 13｜強連通與強連通分量\n\n來源：[原PDF第13頁](../../raw/pdfs/CH6-1_2026.pdf#page=13) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n有向圖強連通，是任意vi、vj之間都有vi到vj及vj到vi的有向路徑。強連通分量是極大強連通子圖。G3的分量為{0,1}及{2}，0與1互通，2單獨一塊。\n\n### 觀念講解\n\n0可經1走到2，但2沒有出邊，不能回0或1，故三個點合起來不強連通。單頂點允許長度0的自達路徑，所以2可作一個強連通分量。本頁只定義與讀圖，尚未提供Tarjan／Kosaraju等強連通演算法；後面的普通DFS外迴圈不能直接拿來算SCC。\n\n<a id=\"pdf-p-14\"></a>\n## PDF p. 14｜度數、入度、出度與握手公式\n\n來源：[原PDF第14頁](../../raw/pdfs/CH6-1_2026.pdf#page=14) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的度數是與頂點相接的邊數。有向圖in-degree(v)數以v為頭的邊，out-degree(v)數以v為尾的邊。若無向圖有n頂點、e邊，第i點度數為di，則 e=(Σ(i=0..n−1)di)/2。\n\n### 觀念講解\n\n無向邊在兩個端點各貢獻1度，所以總度數是2e。方向圖則每條邊對某個頂點貢獻一次出度、對另一頂點貢獻一次入度，因此Σ入度=Σ出度=e。此處度數與第五章「節點的孩子數」不同，無向樹裡非根的圖度數還包含父邊。\n\n<a id=\"pdf-p-15\"></a>\n## PDF p. 15｜三張圖的度數驗算\n\n來源：[原PDF第15頁](../../raw/pdfs/CH6-1_2026.pdf#page=15) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1四點度數皆3，總度12，邊數6。G2的0度數2，1與2各3，3,4,5,6各1，總度12，邊數6。G3：0入1出1；1入1出2；2入1出0。\n\n### 觀念講解\n\nG2按圖：0連1,2；1連0,3,4；2連0,5,6，共六條邊。度數和2+3+3+1+1+1+1=12，除2得6。G3入度和3、出度和3，對應三條有向邊；不能把Σ入度再除2。\n\n<a id=\"pdf-p-16\"></a>\n## PDF p. 16｜圖的三種表示\n\n來源：[原PDF第16頁](../../raw/pdfs/CH6-1_2026.pdf#page=16) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖表示包括鄰接矩陣（Adjacency Matrix）、鄰接串列（Adjacency Lists）與鄰接多重串列（Adjacency Multilists）。\n\n### 觀念講解\n\n表示法不改變邊的數學集合，卻會改變操作代價。矩陣適合直接查某條邊是否存在；串列只儲存實際鄰居；多重串列讓同一無向邊由兩個端點共用一個紀錄。接下來也會介紹反向串列與有向圖十字鏈結。\n\n<a id=\"pdf-p-17\"></a>\n## PDF p. 17｜鄰接矩陣的定義與範例\n\n來源：[原PDF第17頁](../../raw/pdfs/CH6-1_2026.pdf#page=17) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖G的鄰接矩陣是二維陣列adj_mat；(vi,vj)有邊時adj_mat[i][j]=1，否則0。G1矩陣逐列為[0,1,1,1]、[1,0,1,1]、[1,1,0,1]、[1,1,1,0]。G3逐列為[0,1,0]、[1,0,1]、[0,0,0]。\n\n### 觀念講解\n\n第i列表示從i出發看所有終點，第j欄表示終點j。因此G3的[1][2]=1是1→2；[2][1]=0表示2不能直接回1。本章無自環，所以對角線全0。n點矩陣不論邊少或多，都先保留n²個位置。\n\n<a id=\"pdf-p-18\"></a>\n## PDF p. 18｜矩陣對稱性與方向\n\n來源：[原PDF第18頁](../../raw/pdfs/CH6-1_2026.pdf#page=18) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖的鄰接矩陣對稱；有向圖的矩陣不一定對稱。原頁重列G1的四階矩陣與G3的三階矩陣。\n\n### 觀念講解\n\n無向邊(i,j)與(j,i)是同一件事，所以Aij=Aji。G1主對角兩側一一對應。G3的1→2存在而2→1不存在，因此不對稱；但若每個有向邊都有反向邊，有向圖矩陣也可能對稱，「不一定」不能改說「一定不」。\n\n<a id=\"pdf-p-19\"></a>\n## PDF p. 19｜由矩陣求度數\n\n來源：[原PDF第19頁](../../raw/pdfs/CH6-1_2026.pdf#page=19) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向圖頂點i度數為其橫列總和Σj adj_mat[i][j]。有向圖出度為第i列總和；頂點j入度為第j直欄總和Σi adj_mat[i][j]。原頁重列G1與G3矩陣。\n\n### 觀念講解\n\nG3第1列[1,0,1]有兩個1，所以1出度2；第1欄[1,0,0]只有一個1，所以1入度1。畫出i→j後就能記住「出看列、入看欄」。對無向簡單圖，列欄相同；本頁公式不直接套用有自環且度數把自環計2的其他慣例。\n\n<a id=\"pdf-p-20\"></a>\n## PDF p. 20｜矩陣掃描與連通判定的區別\n\n來源：[原PDF第20頁](../../raw/pdfs/CH6-1_2026.pdf#page=20) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁標「檢查G是否connect的複雜度」，列無向O(n²/2)、有向O(n²)。\n\n### 觀念講解\n\n矩陣有n²格，無向對稱性可讓掃描不重複讀兩半；1/2在大O中可省，所以兩者同屬O(n²)。但只檢查矩陣有幾個1或每列非0，不能證連通：兩個互不相接的三角形每點都有鄰居，仍不連通。正確要在矩陣上做DFS／BFS等可達性搜尋；有向圖還須先說指強連通還是忽略方向的弱連通。\n\n<a id=\"pdf-p-21\"></a>\n## PDF p. 21｜鄰接串列：兩個分量的例子\n\n來源：[原PDF第21頁](../../raw/pdfs/CH6-1_2026.pdf#page=21) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG4有兩塊：0–1–3–2–0的四邊環，及4–5–6–7的鏈。各串列為0:[1,2]；1:[0,3]；2:[0,3]；3:[1,2]；4:[5]；5:[4,6]；6:[5,7]；7:[6]，各尾端接NULL。\n\n### 觀念講解\n\ngraph[i]保存頂點i第一個鄰居紀錄，link再接下一個。無向邊0–1會在0串列寫1，也在1串列寫0，因此七條邊共十四個鄰接紀錄。先由0搜尋只能走到0,1,2,3，還需另從4啟動才能涵蓋整圖。\n\n<a id=\"pdf-p-22\"></a>\n## PDF p. 22｜鄰接節點的C結構\n\n來源：[原PDF第22頁](../../raw/pdfs/CH6-1_2026.pdf#page=22) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每頂點有一條串列；串列i的節點列出從i可直接到達的鄰居。原碼：\n```c\n#define MAX_VERTICES 50\ntypedef struct node *node_pointer;\ntypedef struct node {\n    int vertex;\n    struct node *link;\n};\nnode_pointer graph[MAX_VERTICES];\nint n = 0; /* 目前使用的頂點數 */\n```\n\n### 觀念講解\n\nvertex存鄰居編號，不是這份紀錄所屬的i；例如graph[0]的第一份紀錄vertex=1。link接同一串列下一個紀錄，NULL代表結束。MAX_VERTICES是容量，n才是目前頂點數，索引需小於n及容量。原碼第二段typedef未給別名；教學完整宣告可寫struct node { ... };，不要把片段當已完成建圖程式。\n\n<a id=\"pdf-p-23\"></a>\n## PDF p. 23｜鄰接串列的連續陣列表示\n\n來源：[原PDF第23頁](../../raw/pdfs/CH6-1_2026.pdf#page=23) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖把G4串列放進單一node陣列：node[0..8]=[9,11,13,15,17,18,20,22,23]；node[9..22]=[1,2,0,3,0,3,1,2,5,4,6,5,7,6]。0..7為各列起點，8為尾端界線。紅色0..7標示各鄰接段所屬頂點，並非要取代原本鄰居值。\n\n### 觀念講解\n\n例如頂點0的資料從node[0]=9開始，到node[1]−1=10結束，因此鄰居是node[9]=1、node[10]=2。頂點4範圍17..17，只有鄰居5。全部連續保存，省去每個鄰接紀錄的link指標；但修改中間資料可能需要移動後續內容。\n\n<a id=\"pdf-p-24\"></a>\n## PDF p. 24｜起點表與最後哨兵索引\n\n來源：[原PDF第24頁](../../raw/pdfs/CH6-1_2026.pdf#page=24) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nnode[0]到node[n−1]保存每頂點串列起點；node[n]保存n+2e+1。頂點i鄰居位於node[node[i]]到node[node[i+1]−1]（0≤i<n）。\n\n### 觀念講解\n\n此格式使用n+1個起點／界線格，再放2e個無向鄰接紀錄，所以資料起於n+1，最後一格索引n+2e，尾界線是n+2e+1。G4的n=8,e=7，尾界23，合法資料到22，對應前頁。若是有向圖，每邊只放一次，尾界應改成n+e+1；這是格式推導，不是原頁另列的公式。\n\n<a id=\"pdf-p-25\"></a>\n## PDF p. 25｜串列操作的代價\n\n來源：[原PDF第25頁](../../raw/pdfs/CH6-1_2026.pdf#page=25) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n無向頂點度數等於其鄰接串列節點數；全圖邊數可於O(n+e)內計算。有向出度等於本列節點數；要找入度，需走訪整個資料結構。\n\n### 觀念講解\n\n無向掃描各串列長度後總和除2；有向則總和直接等於e。只求某點v的入度時，若只有出鄰居串列，就要到每列數多少紀錄指v，最壞O(n+e)。若預存每點入度計數器，查詢會更快，但每次改邊也必須同步維護。\n\n<a id=\"pdf-p-26\"></a>\n## PDF p. 26｜反向鄰接串列\n\n來源：[原PDF第26頁](../../raw/pdfs/CH6-1_2026.pdf#page=26) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖為G3的inverse adjacency list：頂點0的入鄰居[1]；頂點1的入鄰居[0]；頂點2的入鄰居[1]。原圖仍是0↔1、1→2。\n\n### 觀念講解\n\n一般出串列graph[1]=[0,2]回答「1指向誰」；反向串列in[1]=[0]回答「誰指向1」。因此入度就是反向串列長度，不必每次掃全圖。建兩套串列要額外空間，並在新增／刪除邊時維持一致。\n\n<a id=\"pdf-p-27\"></a>\n## PDF p. 27｜十字鏈結：同時連接入邊與出邊\n\n來源：[原PDF第27頁](../../raw/pdfs/CH6-1_2026.pdf#page=27) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG3的orthogonal representation把每條有向邊保存一次：邊節點有尾、頭及入／出鏈。三條邊為0→1、1→0、1→2。每頂點表頭同時提供入邊鏈與出邊鏈入口；圖以不同藍色欄位區分，旁列矩陣[0,1,0]、[1,0,1]、[0,0,0]。\n\n### 觀念講解\n\n同一份1→2紀錄要能出現在1的出鏈，也要能出現在2的入鏈，所以需要兩個不同next欄位。沿入鏈查固定頭，沿出鏈查固定尾；不能把兩種next混用。這不是多複製一份反向邊，也沒有把原方向反轉。\n\n<a id=\"pdf-p-28\"></a>\n## PDF p. 28｜無向串列：每邊兩份紀錄\n\n來源：[原PDF第28頁](../../raw/pdfs/CH6-1_2026.pdf#page=28) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1鄰接串列：0:[3,1,2]；1:[2,0,3]；2:[3,0,1]；3:[2,1,0]。每條無向邊使用兩個節點。圖有head nodes和vertex links。\n\n### 觀念講解\n\n邊0–1同時出現在0串列中的1與1串列中的0，兩份紀錄表示同一原邊。若要給邊加刪除標記、權重或操作一次的狀態，兩份副本需同步。鄰居排列可不同，不影響圖集合，但會影響下一節DFS的具體拜訪順序。\n\n<a id=\"pdf-p-29\"></a>\n## PDF p. 29｜鄰接多重串列的六個共用邊節點\n\n來源：[原PDF第29頁](../../raw/pdfs/CH6-1_2026.pdf#page=29) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nG1六條無向邊各一個紀錄：N1=(0,1,N2,N4)，N2=(0,2,N3,N4)，N3=(0,3,NULL,N5)，N4=(1,2,N5,N6)，N5=(1,3,NULL,N6)，N6=(2,3,NULL,NULL)。四欄依序是vertex1、vertex2、path1、path2；各頂點表頭分別指N1、N1、N2、N3。\n\n### 觀念講解\n\n沿頂點0：N1的vertex1=0，跟path1到N2，再到N3，再NULL。沿頂點1：先N1，此時1是vertex2，跟path2到N4；N4的vertex1=1，再跟path1到N5。每一步都先辨認目前頂點在第幾端，才能選對下一條連結；共用不代表所有頂點都跟同一欄。\n\n<a id=\"pdf-p-30\"></a>\n## PDF p. 30｜多重串列的C邊結構\n\n來源：[原PDF第30頁](../../raw/pdfs/CH6-1_2026.pdf#page=30) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每條邊恰有一份節點，格式marked、vertex1、vertex2、path1、path2。原碼：\n```c\ntypedef struct edge *edge_pointer;\ntypedef struct edge {\n    short int marked;\n    int vertex1;\n    int vertex2;\n    edge_pointer path1;\n    edge_pointer path2;\n};\nedge_pointer graph[MAX_VERTICES];\n```\n\n### 觀念講解\n\nmarked保存已處理狀態，兩個vertex欄保留端點；path1連下一條與vertex1相接的邊，path2對應vertex2。前頁六邊只需六個邊物件，比普通無向串列的十二個鄰接紀錄少，但單物件欄位更多，不能直接說記憶體必減半。原碼typedef未給別名的問題同p.22。\n\n<a id=\"pdf-p-31\"></a>\n## PDF p. 31｜加權邊的儲存\n\n來源：[原PDF第31頁](../../raw/pdfs/CH6-1_2026.pdf#page=31) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n加權圖：鄰接矩陣以adj_mat[i][j]保存權重；鄰接串列則在節點結構加weight欄位。原頁仍附未加權G1的0/1矩陣作結構對照，未另指定實際權重。\n\n### 觀念講解\n\n把1改為權重後，要另外定義「無邊」的表示。若合法邊可重0，就不能拿0同時表示無邊；可用獨立存在旗標或合適哨兵。後面MST的權重是邊成本，選擇時看總和；本頁沒有給出新數值，不替附圖臆造成本。\n\n<a id=\"pdf-p-32\"></a>\n## PDF p. 32｜圖走訪與樹走訪的關係\n\n來源：[原PDF第32頁](../../raw/pdfs/CH6-1_2026.pdf#page=32) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n從選定頂點出發走訪：前序式探索對應Depth First Search（DFS，深度優先）；層序式探索對應Breadth First Search（BFS，廣度優先）。本節也涵蓋生成樹與雙連通分量。\n\n### 觀念講解\n\n樹不會有多條路重回已訪節點，一般圖卻可能有環，因此除了堆疊或佇列，還要有visited。DFS沿一條未探索路深入；BFS先處理較近層。單一起點只能覆蓋其可達頂點，不保證整張非連通圖都被拜訪。\n\n<a id=\"pdf-p-33\"></a>\n## PDF p. 33｜DFS範例與探索樹\n\n來源：[原PDF第33頁](../../raw/pdfs/CH6-1_2026.pdf#page=33) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖邊為0–1、0–2、1–3、1–4、2–5、2–6、3–7、4–7、5–7、6–7。由v0出發的DFS順序：v0,v1,v3,v7,v4,v5,v2,v6。右圖保留首次發現新頂點的邊。\n\n### 觀念講解\n\n依圖的鄰居順序，先0→1→3→7。7先遇已訪3跳過，進4；4只有已訪1、7，回到7；再進5→2→6，最後回溯。發現邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)，恰七條；原圖其餘邊不消失，只是不列入DFS生成樹。\n\n<a id=\"pdf-p-34\"></a>\n## PDF p. 34｜DFS與鄰接串列的對應\n\n來源：[原PDF第34頁](../../raw/pdfs/CH6-1_2026.pdf#page=34) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁重列DFS順序0,1,3,7,4,5,2,6，旁列0:[1,2]；1:[0,3,4]；2:[0,5,6]；3:[1,7]；4:[1,7]；5:[2,7]；6:[2,7]；7:[3,4,5,6]及visited[0..7]。\n\n### 觀念講解\n\n先把visited全設FALSE。進0後標0；進1標1；遇1的鄰居0已訪，不遞迴；遇3未訪才進3。原頁動畫把部分點染色，用來表示進行中的狀態，不是改變邊集合。相同圖若反轉鄰接串列順序，DFS輸出可能不同，但可達集合相同。\n\n<a id=\"pdf-p-35\"></a>\n## PDF p. 35｜遞迴DFS程式\n\n來源：[原PDF第35頁](../../raw/pdfs/CH6-1_2026.pdf#page=35) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原碼：\n```c\nvoid dfs(int v) {\n    node_pointer w;\n    visited[v] = TRUE;\n    printf(\"%5d\", v);\n    for (w = graph[v]; w; w = w->link)\n        if (!visited[w->vertex])\n            dfs(w->vertex);\n}\n```\n\n### 觀念講解\n\n輸入v為起點編號；graph是全域鄰接串列，visited需事先初始化，輸出為首次拜訪順序。w是「目前串列紀錄的指標」，w->vertex才是鄰居編號。先標記自己再遞迴，可防0→1→0無限呼叫。遞迴返回後，原層的w仍保留，所以能繼續查下一個鄰居。%5d以至少五格寬印整數。\n\n<a id=\"pdf-p-36\"></a>\n## PDF p. 36｜DFS執行狀態與複雜度\n\n來源：[原PDF第36頁](../../raw/pdfs/CH6-1_2026.pdf#page=36) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖以多個w箭頭連到不同鄰接紀錄，visited由FALSE逐一變TRUE；最後輸出0 1 3 7 4 5 2 6。原頁宣告#define FALSE 0、#define TRUE 1、short int visited[MAX_VERTICES]；旁註鄰接串列O(e)，鄰接矩陣O(n²)。\n\n### 觀念講解\n\n多個w屬於不同遞迴呼叫，不是一個游標同時指多處。每次進入新頂點，最多掃一次它的串列；無向邊共看兩次，故邊掃描O(e)。通用完整計費還要算頂點與初始化，應寫O(n+e)；對連通圖e≥n−1時可簡寫O(e)，但孤立點／多分量情況不能漏n。矩陣每到一點掃n格，完整走訪O(n²)。\n\n<a id=\"pdf-p-37\"></a>\n## PDF p. 37｜BFS範例的逐層順序\n\n來源：[原PDF第37頁](../../raw/pdfs/CH6-1_2026.pdf#page=37) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n同一張八頂點圖，由v0廣度優先搜尋順序為v0,v1,v2,v3,v4,v5,v6,v7。左圖顯示原邊，右圖只保留首次發現邊。\n\n### 觀念講解\n\n先0，再距0一條邊的1、2；之後1帶出3、4，2帶出5、6；最後3最先發現7，所以7的父是3。BFS距離層為{0}、{1,2}、{3,4,5,6}、{7}，不能把畫面上下位置直接當距離，須依實際邊計算。\n\n<a id=\"pdf-p-38\"></a>\n## PDF p. 38｜BFS的visited與鄰居順序\n\n來源：[原PDF第38頁](../../raw/pdfs/CH6-1_2026.pdf#page=38) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁重列BFS順序0,1,2,3,4,5,6,7，並以與DFS相同的鄰接串列及visited[0..7]展示狀態。\n\n### 觀念講解\n\n發現1、2時就標已訪並入隊，避免其他節點再次把它們排入。之後處理3時發現7，接著4、5、6雖也連7，因visited[7]已TRUE而略過。BFS在此按「發現時」輸出；不能把標記延到很久之後才做，否則共享鄰居會重複入隊。\n\n<a id=\"pdf-p-39\"></a>\n## PDF p. 39｜佇列版BFS程式\n\n來源：[原PDF第39頁](../../raw/pdfs/CH6-1_2026.pdf#page=39) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原碼以鏈結佇列保存待展開頂點；visited事先清0，佇列操作參考未附的第四章。\n```c\nvoid bfs(int v) {\n    node_pointer w;\n    queue_pointer front, rear;\n    front = rear = NULL;\n    printf(\"%5d\", v);\n    visited[v] = TRUE;\n    addq(&front, &rear, v);\n    while (front) {\n        v = deleteq(&front);\n        for (w = graph[v]; w; w = w->link)\n            if (!visited[w->vertex]) {\n                printf(\"%5d\", w->vertex);\n                addq(&front, &rear, w->vertex);\n                visited[w->vertex] = TRUE;\n            }\n    }\n}\n```\n\n### 觀念講解\n\n輸入起點v，輸出發現順序；front/rear是佇列首尾。先把起點入隊，再反覆取隊首掃其出鄰居；新鄰居輸出、入隊並立即標記，同步完成後才處理下一個紀錄。while(front)代表仍有待展開點。queue_pointer、addq、deleteq未在本份PDF實作，不能直接當完整可編譯程式；佇列空轉非空時rear也需由操作函式正確維護。\n\n<a id=\"pdf-p-40\"></a>\n## PDF p. 40｜BFS的佇列追蹤與成本\n\n來源：[原PDF第40頁](../../raw/pdfs/CH6-1_2026.pdf#page=40) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖示佇列紀錄依序0,1,2,3,4,5,6,7，output亦為0 1 2 3 4 5 6 7；visited標記各點。原頁旁註鄰接串列O(e)、鄰接矩陣O(n²)。\n\n### 觀念講解\n\n以隊首在左：初始[0]；展開0後[1,2]；展開1後[2,3,4]；展開2後[3,4,5,6]；展開3後[4,5,6,7]；其餘只移除隊首，沒有新增。每點最多入出隊一次，邊串列只掃一次，通用時間O(n+e)，額外佇列／visited空間O(n)。原O(e)需連通或只計邊掃描的條件。\n\n<a id=\"pdf-p-41\"></a>\n## PDF p. 41｜多個連通分量與連通判定\n\n來源：[原PDF第41頁](../../raw/pdfs/CH6-1_2026.pdf#page=41) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原文說DFS或BFS可找連通分量；判斷連通圖可先搜尋一次，再看是否仍有未訪頂點。原碼：\n```c\nvoid connected(void) {\n    int i;\n    for (i = 0; i < n; i++)\n        if (!visited[i]) {\n            dfs(i);\n            printf(\"\\n\");\n        }\n}\n```\n鄰接串列O(n+e)，矩陣O(n²)。\n\n### 觀念講解\n\n每次從尚未拜訪的i啟動搜尋，就取得一個新無向連通分量；換行把分量分開。對G4第一次0的搜尋得{0,1,2,3}，後面到4再得{4,5,6,7}。必須保持跨呼叫的visited，不能每次dfs重設。只呼叫一次得到的是起點那一塊；有向圖套同外迴圈不會自動得到強連通分量。\n\n<a id=\"pdf-p-42\"></a>\n## PDF p. 42｜一張圖可以有多棵生成樹\n\n來源：[原PDF第42頁](../../raw/pdfs/CH6-1_2026.pdf#page=42) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁以四頂點六邊圖示範生成樹，下面列三種不同的三邊連接形狀；各形狀均保留全部四個頂點，從原圖取邊並排除環。\n\n### 觀念講解\n\n原圖可能有很多可選邊，但生成樹只需要連通所有頂點且無環。四點取三邊不是充分條件：若三條邊只圍成三角形而第四點孤立，就不是生成樹。圖例的不同樹提醒我們，走訪順序或選邊規則會決定產生哪一棵。\n\n<a id=\"pdf-p-43\"></a>\n## PDF p. 43｜生成樹的三個條件\n\n來源：[原PDF第43頁](../../raw/pdfs/CH6-1_2026.pdf#page=43) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n生成樹是包含G所有頂點的子圖；樹邊集合是原圖邊集合的子集合；若有n頂點，生成樹有n−1條邊。\n\n### 觀念講解\n\n先確認保留V，再確認沒有創造新邊，最後檢查連通且無環。n−1是樹的必要邊數，可由第五章「每個非根一條父邊」推導。若原無向圖不連通，不存在涵蓋全圖的單一生成樹；各分量的生成樹合起來稱生成森林。\n\n<a id=\"pdf-p-44\"></a>\n## PDF p. 44｜DFS與BFS生成樹的比較\n\n來源：[原PDF第44頁](../../raw/pdfs/CH6-1_2026.pdf#page=44) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nDFS可產生深度優先生成樹，BFS可產生廣度優先生成樹。原圖為八點十邊；DFS樹邊為(0,1),(1,3),(3,7),(7,4),(7,5),(5,2),(2,6)；BFS樹邊為(0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7)。\n\n### 觀念講解\n\n兩者都保留八個頂點、七條邊，但樹形與到根的路長不同。DFS可能繞很長才發現某點；BFS按層探索，能保留自起點出發的最少邊數距離。原圖無權，不能把BFS的最少邊數直接推成任意加權圖的最小成本。\n\n<a id=\"pdf-p-45\"></a>\n## PDF p. 45｜關節點：刪3與刪2對照\n\n來源：[原PDF第45頁](../../raw/pdfs/CH6-1_2026.pdf#page=45) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖關節點為1、3、5、7。原邊為0–1、1–2、1–3、2–4、3–4、3–5、5–6、5–7、6–7、7–8、7–9。中圖刪3及其相接邊，分成{0,1,2,4}與{5,6,7,8,9}；右圖刪2後其餘仍連通。\n\n### 觀念講解\n\n刪2後仍有1–3–4可連回，不會孤立4；刪3則移除兩大塊之間唯一的3–5連接端點，因此斷開。原中／右圖把被刪點用紅色保留作定位，判連通時不再把這顆紅點當作剩餘圖的孤立頂點。\n\n<a id=\"pdf-p-46\"></a>\n## PDF p. 46｜關節點的定義與適用範圍\n\n來源：[原PDF第46頁](../../raw/pdfs/CH6-1_2026.pdf#page=46) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n頂點v是關節點，若刪除v及所有與v相接的邊後，留下的圖至少有兩個連通分量。原頁用iff表示若且唯若。\n\n### 觀念講解\n\n原定義承接連通無向圖：刪除前只有一塊，刪後兩塊以上就表示連通性下降。對本來已不連通的圖，應用「刪除後分量數增加」的一般定義，否則原本兩塊的任意葉都可能被誤判。僅刪邊稱測橋（bridge），刪頂點才是本頁問題，不能混用。\n\n<a id=\"pdf-p-47\"></a>\n## PDF p. 47｜雙連通圖與極大雙連通分量\n\n來源：[原PDF第47頁](../../raw/pdfs/CH6-1_2026.pdf#page=47) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n雙連通圖是沒有關節點的連通圖。雙連通分量是極大的雙連通子圖H：不存在另一個既雙連通、又真包含H的子圖。\n\n### 觀念講解\n\n這裡關心的是「頂點」故障，與強連通的方向互達不是同一概念。「極大」以包含關係判斷，不要求該分量在全圖最大。原講義後頁把橋的兩端也列為一個block；部分教材對biconnected要求至少三點，會另稱這些為退化block，閱讀時先對齊慣例。\n\n<a id=\"pdf-p-48\"></a>\n## PDF p. 48｜把原圖拆成六個block\n\n來源：[原PDF第48頁](../../raw/pdfs/CH6-1_2026.pdf#page=48) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原圖同p.45。右圖列出六個雙連通block：{0,1}的一條邊；{1,2,3,4}的四邊環；{3,5}的一條邊；{5,6,7}的三角形；{7,8}的一條邊；{7,9}的一條邊。共享頂點1、3、5、7分別出現在多個block。\n\n### 觀念講解\n\n普通連通分量的頂點集合彼此不重疊；block可以共享關節點，但不共享原邊。例子中3同時屬四邊環和橋3–5，說明「拆分」不是把3實際複製成兩個不同原頂點。此處11條原邊分配到1+4+1+3+1+1=11條，完整且不重複。\n\n<a id=\"pdf-p-49\"></a>\n## PDF p. 49｜有替代路徑才耐單點故障\n\n來源：[原PDF第49頁](../../raw/pdfs/CH6-1_2026.pdf#page=49) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n上方綠色示意為一個環，以及兩個環加上額外上方繞路，標為Biconnected Component。下方紅色示意包含環外的枝、兩側接枝的環，以及只在一點相接的兩個環，標為Connected Component。\n\n### 觀念講解\n\n只「接得起來」不保證刪一點後還接得起來。下方兩環若只共用一點，刪交點就分離；上方有繞行連結，可避開原共用位置。這是拓樸示意，沒有標定每個交會點的完整數學資料，因此教材用來說明替代路徑，不從粗線條猜測額外節點數。\n\n<a id=\"pdf-p-50\"></a>\n## PDF p. 50｜從3開始DFS：頂點編號與發現序號\n\n來源：[原PDF第50頁](../../raw/pdfs/CH6-1_2026.pdf#page=50) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n左圖以頂點3作紅色起點；DFS發現順序3,4,2,1,0,5,6,7,9,8。右圖的樹邊為3–4–2–1–0及3–5–6–7，7再接9、8；旁邊小數字依序0到9是發現編號，不是改名後的頂點。\n\n### 觀念講解\n\n建立對照：dfn[3]=0、[4]=1、[2]=2、[1]=3、[0]=4、[5]=5、[6]=6、[7]=7、[9]=8、[8]=9。後續判斷回邊能到多高，要比較dfn，不是比較頂點原標籤大小。右圖4、5之間可見淡色水平線，但原圖沒有(4,5)，下一頁亦不含；以原邊集合為準，不把此線新增成圖邊。\n\n<a id=\"pdf-p-51\"></a>\n## PDF p. 51｜回邊如何揭示關節點\n\n來源：[原PDF第51頁](../../raw/pdfs/CH6-1_2026.pdf#page=51) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n圖保留p.50的DFS樹，黃色虛線為回邊1–3及7–5；紅點標出關節點3、5、7、1。\n\n### 觀念講解\n\n代理教學展開：以low[v]記子樹沿樹邊向下再經回邊可達的最小dfn，並含自身dfn。非根u若有孩子v使low[v]≥dfn[u]，v子樹無法繞到u的嚴格祖先，刪u會斷開。\n\n對頂點1，孩子0的low[0]=4，而dfn[1]=3；4≥3，0無法繞過1，所以1是關節點。對頂點6，孩子7的low[7]=5小於dfn[6]=6，表示可沿7–5繞回6的祖先5，所以6不是關節點。\n\n對頂點5，孩子6的low[6]=5等於dfn[5]=5；只能繞回5本身，無法避開5接到更上方，因此5是關節點。根3需用另一規則：它有兩個DFS孩子4、5，刪掉根會分開左右子樹，故也是關節點。\n\n### 教學補充／提醒\n\nlow判準是為補清原圖推理而加入，原頁沒有寫出完整演算法；已核對CMU Lecture11 PDF pp.4–5，並與IARCS敘述條件交叉檢查，詳細使用範圍見Wiki。\n\n<a id=\"pdf-p-52\"></a>\n## PDF p. 52｜生成樹成本與最小成本生成樹\n\n來源：[原PDF第52頁](../../raw/pdfs/CH6-1_2026.pdf#page=52) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n生成樹成本是所含各邊成本／權重的總和。最小成本生成樹（minimum-cost spanning tree，MST）是在所有生成樹中成本最低者。\n\n### 觀念講解\n\n限制是仍要涵蓋全部頂點、連通且無環，不能為減少成本而漏點。本單元後面使用七點加權無向圖，答案需六條邊；這與固定起點到各點的最短路徑問題不同，MST最小化全樹總邊成本，不保證每條根到點路徑最短。\n\n<a id=\"pdf-p-53\"></a>\n## PDF p. 53｜三種MST演算法\n\n來源：[原PDF第53頁](../../raw/pdfs/CH6-1_2026.pdf#page=53) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n可用Kruskal、Prim與Sollin演算法求最小成本生成樹；三者都使用greedy method（貪婪法）。\n\n### 觀念講解\n\n三者都挑低成本，但候選範圍不同：Kruskal看全體剩餘邊且避免成環；Prim只挑目前樹通往外面的邊；Sollin讓每個目前分量各挑最便宜的跨出邊。Sollin亦稱Borůvka，名稱查證記於外部來源。相同MST可由不同選邊次序得到。\n\n<a id=\"pdf-p-54\"></a>\n## PDF p. 54｜貪婪選擇必須保持可行\n\n來源：[原PDF第54頁](../../raw/pdfs/CH6-1_2026.pdf#page=54) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n貪婪策略在每個階段做當下能做的最佳選擇；建MST採最低成本準則，同時確保選擇仍能形成可行解。可行解須滿足問題給定限制。\n\n### 觀念講解\n\n便宜只是其中一個條件。如果選邊造成環，就消耗成本卻沒有增加可連通的新關係；若Prim選兩端都在樹外的便宜邊，則破壞它一直維持單棵樹的不變量。MST貪婪正確性可用割性質理解：目前分量與外部之間的最輕跨邊是安全候選；這是教學理由，不宣稱所有最佳化問題都能靠貪婪解。\n\n<a id=\"pdf-p-55\"></a>\n## PDF p. 55｜Kruskal：由最便宜邊開始合併\n\n來源：[原PDF第55頁](../../raw/pdfs/CH6-1_2026.pdf#page=55) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\nKruskal每次加一條邊到T，以成本非遞減順序選邊，若不成環才加入。原圖邊與成本：(0,5)=10、(2,3)=12、(1,6)=14、(1,2)=16、(3,6)=18、(3,4)=22、(4,6)=24、(4,5)=25、(0,1)=28。紅叉標18與24遭排除。\n\n### 觀念講解\n\n依序選10、12、14、16；18的兩端3與6已可經3–2–1–6連通，再加會成環，所以跳過。22把4接到這塊；24的4與6也已連通，跳過。25把{0,5}接進大塊，至此七點六邊完成。代理驗算總成本10+12+14+16+22+25=99，28不需再加入。\n\n<a id=\"pdf-p-56\"></a>\n## PDF p. 56｜Kruskal偽碼與不連通停止\n\n來源：[原PDF第56頁](../../raw/pdfs/CH6-1_2026.pdf#page=56) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁偽碼意譯：\n```text\nT = {}\nwhile |T| < n-1 and E非空:\n    從E取成本最小邊(v,w)，並從候選E移除\n    if 加入(v,w)不會讓T成環:\n        將(v,w)加入T\n    else:\n        丟棄此候選\nif |T| < n-1:\n    輸出 No spanning tree\n```\n右圖重列p.55的選邊及18、24紅叉。\n\n### 觀念講解\n\nT在中途可以是森林，不必每一步都單棵樹。實作可用disjoint set／union-find判斷兩端是否已同分量：不同才union並收邊。從E移除指演算法的候選集合，不是修改保存的原PDF或禁止保留原圖副本。若候選用完仍不到n−1邊，原圖不連通，所得只是一個森林。\n\n<a id=\"pdf-p-57\"></a>\n## PDF p. 57｜Prim：維持一棵成長中的樹\n\n來源：[原PDF第57頁](../../raw/pdfs/CH6-1_2026.pdf#page=57) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每次對T加入一條最低成本邊，使已選邊仍構成一棵樹；重複直到T有n−1邊。圖仍使用p.55的九條加權邊。\n\n### 觀念講解\n\n從0開始，目前集合S={0}；候選0–5成本10、0–1成本28，選10。接著只考慮一端在S、一端在外的跨邊，不能選外部2–3的12，雖然它比下一步25便宜。Prim用較貴的局部下一步也能得到全域MST，因它遵守安全跨割選擇，不是單看每次數字。\n\n<a id=\"pdf-p-58\"></a>\n## PDF p. 58｜Prim偽碼與完整六步\n\n來源：[原PDF第58頁](../../raw/pdfs/CH6-1_2026.pdf#page=58) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n原頁偽碼：\n```text\nT = {}; TV = {0}\nwhile |T| < n-1:\n    取最輕(u,v)，其中u屬TV，v不屬TV\n    if 沒有這種邊: break\n    將v加入TV，將(u,v)加入T\nif |T| < n-1: 輸出 No spanning tree\n```\n\n### 觀念講解\n\n逐步展開：0–5(10)後TV={0,5}；取5–4(25)；再取4–3(22)；新的跨邊中3–2(12)最小；再取2–1(16)；最後取1–6(14)。六邊總成本仍99。每步新v原先不在TV，所以不成環且保持單樹；若跨邊不存在而仍有外部頂點，就是原圖不連通。\n\n<a id=\"pdf-p-59\"></a>\n## PDF p. 59｜Sollin：多棵樹同時挑跨邊\n\n來源：[原PDF第59頁](../../raw/pdfs/CH6-1_2026.pdf#page=59) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n本頁標Sollin演算法，圖用多色半透明區域圈出初始合併：0與5、1與6、2與3與4三組。原圖權重仍為10、12、14、16、18、22、24、25、28。\n\n### 觀念講解\n\n先把每個頂點視為一棵單點樹；每棵都向外挑最便宜邊，重複選到同一無向邊時只收一次。第一輪0與5都選10，1與6都選14，2與3都選12，4選22，因此形成三棵樹。色塊是階段狀態，不代表原圖新增重邊或修改頂點。\n\n<a id=\"pdf-p-60\"></a>\n## PDF p. 60｜Sollin兩輪合併與結果\n\n來源：[原PDF第60頁](../../raw/pdfs/CH6-1_2026.pdf#page=60) · [Wiki來源](../../wiki/sources/src-20261110-ds-ch6-1.md)\n\n### 中文翻譯\n\n每階段對森林的每棵樹選一條連向另一棵樹的最低成本邊；直到只剩一棵，或沒有可選邊。Stage1：(0,5),(1,6),(2,3),(3,2),(4,3),(5,0),(6,1)，合成{(0,5)}、{(1,6)}、{(2,3),(4,3)}。Stage2原列{(0,5),(5,4)}、{(1,6),(1,2)}、{(2,3),(4,3),(1,2)}。結果{(0,5),(5,4),(1,6),(1,2),(2,3),(4,3)}。\n\n### 觀念講解\n\n第二輪的分量A={0,5}選5–4(25)，B={1,6}選1–2(16)，C={2,3,4}也選2–1(16)。把同一無向邊去重後只新增25、16，將三棵合為一棵；連同第一輪10、14、12、22，總成本99。原Stage2以各分量的舊邊加候選邊列示，集合尚有重疊，真正合併後只是一棵樹。等權時須採一致的邊次序或union-find再判環，不能把同邊收兩次。\n\n## 參考文獻\n\n### 已使用並納入Wiki\n\n- [資料結構6-1原始PDF](../../raw/pdfs/CH6-1_2026.pdf)：主要來源，60頁全讀；作者與發布日未知，PDF屬性Gary不逕作作者。\n- [MIT 6.006 Lecture13｜BFS typed notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf)：2026-11-10有限閱讀PDF pp.3–6中鄰接表示、BFS與分析，未匯入魔術方塊例。\n- [CMU Lecture11｜Graphs II](https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture11.pdf)：Victor Adamchik，2014-02-07；僅PDF p.1與pp.4–5的走訪、low與根例外。\n- [IARCS｜Articulation points](https://www.iarcs.org.in/inoi/online-study-material/topics/articulation-points.php)：有限閱讀敘述判準；原網頁偽碼有變數／註解疑點，未複製使用。\n- [UT Austin｜Minimum Spanning Tree](https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html)：Vijay K. Garg；僅Setting、cut property與三種古典方法，未使用LLP延伸或原碼。\n- [Northeastern Lecture32｜MST](https://course.khoury.northeastern.edu/cs2510sp21/lecture32.html)：僅導言Sollin命名與32.2 Prim候選跨邊；未匯入Java實作。\n\n[實際閱讀範圍與查證](../../wiki/sources/web-20261110-graphs-verification.md)，外部連結需連網。\n\n### 延伸閱讀／待匯入\n\n未採用Princeton搜尋摘要：頁面403，未以摘要作正文證據。6-2及原第四章佇列教材未提供。\n\n## 進度與限制\n\n60頁全部讀取及核對；原程式的整合測試、模型與網站驗收各自記錄，見[交付紀錄](../../teaching/data-structures/chapter-6-1/delivery.md)。\n",
+    "slides": "# 資料結構第六章（6-1）｜精簡簡報\n\n[完整教材](../../notes/data-structures/chapter-6-1.md)，依教學主線合併PDF多頁。\n\n## 投影片 1｜6-1：從關係到演算法\n\n- 圖的定義 → 儲存 → 搜尋 → 連通可靠度 → MST\n- 60頁全涵蓋，保留實體PDF頁碼\n- 最短路徑與拓樸排序僅列目錄，尚無內文\n\n依據：6-1 PDF pp. 1–2；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-1)。\n\n## 投影片 2｜頂點、邊與方向\n\n- G=(V,E)，頂點非空，邊可空\n- 無向邊無序；有向邊有tail與head\n- 本章無自環、無重邊\n\n依據：6-1 PDF pp. 3–6；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-3)。\n\n## 投影片 3｜子圖、路徑與環\n\n- 子圖只選原頂點與原邊，方向不任意翻轉\n- 路徑0,2,1,3長度3\n- 環首尾相同；其餘不重複\n\n依據：6-1 PDF pp. 7–10；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-7)。\n\n## 投影片 4｜連通、強連通與樹\n\n- 無向連通：任意兩點之間有路\n- 連通分量是極大連通子圖\n- 有向強連通須雙向可達；樹連通且無環\n\n依據：6-1 PDF pp. 11–13；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-11)。\n\n## 投影片 5｜度數的兩種計費\n\n- 無向Σdegree=2e\n- 有向Σin=Σout=e\n- 圖度數與樹的孩子數不同\n\n依據：6-1 PDF pp. 14–15；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-14)。\n\n## 投影片 6｜鄰接矩陣的操作\n\n- Aij=1表示i→j；無向矩陣對稱\n- 出度看列，入度看欄\n- 儲存O(n²)，連通判定需搜尋\n\n依據：6-1 PDF pp. 16–20；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-16)。\n\n## 投影片 7｜鄰接串列與連續格式\n\n- 每點一條鄰居串列；無向邊放兩次\n- 連續格式由起點表定位半開區間\n- G4：n=8,e=7，尾界23\n\n依據：6-1 PDF pp. 21–25；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-21)。\n\n## 投影片 8｜入鏈、出鏈與共用邊物件\n\n- 反向串列列入鄰居\n- 十字鏈結讓同一有向邊有入／出鏈\n- 無向多重串列每邊一物件，按端點選path欄\n\n依據：6-1 PDF pp. 26–31；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-26)。\n\n## 投影片 9｜DFS：先標記，再深入\n\n- visited防循環；w是紀錄，w→vertex是編號\n- 例：0 1 3 7 4 5 2 6\n- 串列通用時間O(n+e)，遞迴空間O(n)\n\n依據：6-1 PDF pp. 32–36；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-32)。\n\n## 投影片 10｜BFS：發現時即入隊標記\n\n- FIFO先處理近層\n- 例：0 1 2 3 4 5 6 7\n- 展開3首次發現7，其餘鄰居不重複加入\n\n依據：6-1 PDF pp. 37–40；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-37)。\n\n## 投影片 11｜一次搜尋不等於整圖\n\n- 從未訪頂點重新啟動DFS／BFS\n- G4兩分量：{0,1,2,3}、{4,5,6,7}\n- 有向圖不能直接以此求SCC\n\n依據：6-1 PDF pp. 41–41；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-41)。\n\n## 投影片 12｜生成樹來自發現邊\n\n- 保留全部n點、原邊子集、連通無環\n- 恰n−1邊；多分量得到森林\n- DFS與BFS可得不同樹形\n\n依據：6-1 PDF pp. 42–44；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-42)。\n\n## 投影片 13｜刪點後是否斷開？\n\n- 原例關節點：1、3、5、7\n- 刪3分兩塊；刪2仍可繞行\n- 一般定義：刪點後分量數增加\n\n依據：6-1 PDF pp. 45–46；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-45)。\n\n## 投影片 14｜雙連通block可共用關節點\n\n- 無關節點的連通圖\n- 原例分成環、三角形與四條橋block\n- 極大以包含關係，不是頂點數最大\n\n依據：6-1 PDF pp. 47–49；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-47)。\n\n## 投影片 15｜DFS編號與low：根要例外\n\n- dfn是發現次序，不是原頂點標籤\n- 非根u：某孩子v滿足low[v]≥dfn[u]\n- 根：至少兩個DFS孩子\n\n依據：6-1 PDF pp. 50–51；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-50)。\n\n## 投影片 16｜最小生成樹的目標\n\n- 在生成樹中最小化邊權總和\n- Kruskal／Prim／Sollin採不同候選範圍\n- 便宜之外，還要保持可行\n\n依據：6-1 PDF pp. 52–54；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-52)。\n\n## 投影片 17｜Kruskal：全圖依權重排序\n\n- 取10、12、14、16；18成環跳過\n- 再取22；24成環跳過；取25完成\n- 六邊成本99\n\n依據：6-1 PDF pp. 55–56；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-55)。\n\n## 投影片 18｜Prim：只選樹到外部的跨邊\n\n- 從0出發：10→25→22→12→16→14\n- 每次加一個新頂點，始終單樹\n- 最終成本仍99\n\n依據：6-1 PDF pp. 57–58；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-57)。\n\n## 投影片 19｜Sollin：每個分量同時挑邊\n\n- 第一輪變成{0,5}、{1,6}、{2,3,4}\n- 第二輪新增25與16，重複選邊只收一次\n- 合併為一樹，總成本99\n\n依據：6-1 PDF pp. 59–60；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-59)。\n\n## 投影片 20｜選方法先看不變量\n\n- Kruskal：森林逐步合併，不成環\n- Prim：一棵樹擴張跨割\n- Sollin：各分量並行挑最輕跨邊\n\n依據：6-1 PDF pp. 52–60；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-52)。\n\n",
+    "speaker-notes": "# 資料結構第六章（6-1）｜逐張講稿\n\n與slides.md編號相同；原文、教學推理與外部補充分開。\n\n## 投影片 1｜6-1：從關係到演算法\n\n目的：先界定本單元範圍。由第五章樹的階層連到圖的多重路徑；指出目錄不是完整授課證據。順序依原PDF，不補造6-2內容。\n\n回查：6-1 PDF pp. 1–2；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-1)。\n\n## 投影片 2｜頂點、邊與方向\n\n目的：建立模型。用0→1和1→0說明兩邊不同；推導完全無向n(n−1)/2與有向n(n−1)。提醒限制屬本章模型，非所有圖的通則。\n\n回查：6-1 PDF pp. 3–6；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-3)。\n\n## 投影片 3｜子圖、路徑與環\n\n目的：能由圖辨識序列。每次移動對應一條原邊，四個頂點位置不等於四條邊。子圖不必連通，也不一定是誘導子圖。\n\n回查：6-1 PDF pp. 7–10；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-7)。\n\n## 投影片 4｜連通、強連通與樹\n\n目的：區分三種語意。G3的0↔1、1→2得到SCC {0,1}、{2}；不能由0可到2就說三點強連通。極大不是全圖最大。\n\n回查：6-1 PDF pp. 11–13；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-11)。\n\n## 投影片 5｜度數的兩種計費\n\n目的：能驗算。G1總度12除2得6邊；G3的1有出度2、入度1。畫箭頭確認頭尾，不把有向入度和再除2。\n\n回查：6-1 PDF pp. 14–15；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-14)。\n\n## 投影片 6｜鄰接矩陣的操作\n\n目的：由G3矩陣算列欄和。原O(n²/2)與O(n²)同階；只看各列非零不能判連通，兩個分離三角形就是反例。\n\n回查：6-1 PDF pp. 16–20；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-16)。\n\n## 投影片 7｜鄰接串列與連續格式\n\n目的：重做node[9..22]讀取。頂點0起點9、下列起點11，鄰居為1、2。紅字0..7是段落擁有者，不是替換資料；有向尾界需改成n+e+1。\n\n回查：6-1 PDF pp. 21–25；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-21)。\n\n## 投影片 8｜入鏈、出鏈與共用邊物件\n\n目的：解釋指標用途。由N1=(0,1)沿頂點1要用path2，進N4=(1,2)後改用path1。加權時另存weight，無邊不能與合法0權重混用。\n\n回查：6-1 PDF pp. 26–31；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-26)。\n\n## 投影片 9｜DFS：先標記，再深入\n\n目的：追蹤遞迴。先走0→1→3→7，再4返回，再5→2→6。每次呼叫保存自己的w；O(e)需要連通或僅計邊掃描的前提。\n\n回查：6-1 PDF pp. 32–36；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-32)。\n\n## 投影片 10｜BFS：發現時即入隊標記\n\n目的：追蹤隊列。[0]→[1,2]→[2,3,4]→[3,4,5,6]→[4,5,6,7]。每點入出隊一次，通用O(n+e)；原碼缺隊列依賴，補齊測試與原片段分清。\n\n回查：6-1 PDF pp. 37–40；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-37)。\n\n## 投影片 11｜一次搜尋不等於整圖\n\n目的：理解外迴圈。visited保留跨呼叫結果，否則每次重設會重複輸出。計數啟動次數可得無向分量數；單次搜尋後還有未訪點就不是無向連通圖。\n\n回查：6-1 PDF pp. 41–41；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-41)。\n\n## 投影片 12｜生成樹來自發現邊\n\n目的：由八點十邊刪到七條發現邊。BFS樹保留起點的最少邊數距離，DFS不保證；任意七條邊不一定是生成樹。\n\n回查：6-1 PDF pp. 42–44；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-42)。\n\n## 投影片 13｜刪點後是否斷開？\n\n目的：讓讀者實際刪點比較。紅點在圖中只為定位，不再算剩餘孤立點。原文至少兩分量的定義承接原圖連通前提，不能用於任意非連通圖。\n\n回查：6-1 PDF pp. 45–46；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-45)。\n\n## 投影片 14｜雙連通block可共用關節點\n\n目的：解釋拆分。六個block的邊總和1+4+1+3+1+1=11，各邊一次；1、3、5、7可在多塊出現。橋作二點block是本講義慣例，與至少三點的定義對齊後再比較。\n\n回查：6-1 PDF pp. 47–49；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-47)。\n\n## 投影片 15｜DFS編號與low：根要例外\n\n目的：補清圖中的推理。根3編號0；左鏈4,2,1,0，右鏈5,6,7後接9,8。回邊1–3與7–5形成繞行，因此6不是關節點，5是；原頁沒有完整low演算法，補充已先入Wiki。\n\n回查：6-1 PDF pp. 50–51；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-50)。\n\n## 投影片 16｜最小生成樹的目標\n\n目的：先說最佳化目標再比較策略。七點需六邊；不能漏點或成環。MST與單源最短路徑目的不同，目錄雖列最短路徑，本份未教其演算法。\n\n回查：6-1 PDF pp. 52–54；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-52)。\n\n## 投影片 17｜Kruskal：全圖依權重排序\n\n目的：重做每次判環。18端點已可經3–2–1–6連通，24端點已同塊，皆不可收。union-find可維護分量；候選用完不足n−1邊則無生成樹。\n\n回查：6-1 PDF pp. 55–56；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-55)。\n\n## 投影片 18｜Prim：只選樹到外部的跨邊\n\n目的：解釋為何第二步能選25而非全圖更小12。此時2、3都在外部，12不是跨邊；TV限定合法候選。沒有跨邊而點尚未全入，表示圖不連通。\n\n回查：6-1 PDF pp. 57–58；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-57)。\n\n## 投影片 19｜Sollin：每個分量同時挑邊\n\n目的：把彩色疊印拆成兩輪。指出(0,5)/(5,0)與(1,2)/(2,1)是相同無向邊；多個分量各挑完還要去重與合併。等權時採一致次序或判環，Sollin亦稱Borůvka。\n\n回查：6-1 PDF pp. 59–60；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-59)。\n\n## 投影片 20｜選方法先看不變量\n\n目的：比較而不只背名稱。三者在此例都得99，但順序不同；MST不是要求根到各點最短。回查完整notes中的逐步表與程式限制，圖解模式可逐步重播DFS/BFS及MST。\n\n回查：6-1 PDF pp. 52–60；[逐頁講解](../../notes/data-structures/chapter-6-1.md#pdf-p-52)。\n\n"
+  },
+  "models": {
+    "source": "CH6-1_2026.pdf",
+    "traversal": {
+      "vertices": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "adj": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "dfs": [
+        {
+          "visited": [],
+          "output": [],
+          "frontier": [],
+          "tree": [],
+          "message": "尚未開始；起點0，鄰居依原PDF串列順序。"
+        },
+        {
+          "visited": [
+            0
+          ],
+          "output": [
+            0
+          ],
+          "frontier": [
+            0
+          ],
+          "tree": [],
+          "message": "發現0；遞迴路徑 0。"
+        },
+        {
+          "visited": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ],
+          "frontier": [
+            0,
+            1
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ]
+          ],
+          "message": "發現1；遞迴路徑 0 → 1。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            3
+          ],
+          "output": [
+            0,
+            1,
+            3
+          ],
+          "frontier": [
+            0,
+            1,
+            3
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "message": "發現3；遞迴路徑 0 → 1 → 3。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            3,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7
+          ],
+          "frontier": [
+            0,
+            1,
+            3,
+            7
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "發現7；遞迴路徑 0 → 1 → 3 → 7。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            3,
+            4,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7,
+            4
+          ],
+          "frontier": [
+            0,
+            1,
+            3,
+            7,
+            4
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "message": "發現4；遞迴路徑 0 → 1 → 3 → 7 → 4。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7,
+            4,
+            5
+          ],
+          "frontier": [
+            0,
+            1,
+            3,
+            7,
+            5
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          "message": "發現5；遞迴路徑 0 → 1 → 3 → 7 → 5。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7,
+            4,
+            5,
+            2
+          ],
+          "frontier": [
+            0,
+            1,
+            3,
+            7,
+            5,
+            2
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "message": "發現2；遞迴路徑 0 → 1 → 3 → 7 → 5 → 2。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7,
+            4,
+            5,
+            2,
+            6
+          ],
+          "frontier": [
+            0,
+            1,
+            3,
+            7,
+            5,
+            2,
+            6
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "message": "發現6；遞迴路徑 0 → 1 → 3 → 7 → 5 → 2 → 6。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            3,
+            7,
+            4,
+            5,
+            2,
+            6
+          ],
+          "frontier": [],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "message": "全部可達點已完成，遞迴回到呼叫端。"
+        }
+      ],
+      "bfs": [
+        {
+          "visited": [
+            0
+          ],
+          "output": [
+            0
+          ],
+          "frontier": [
+            0
+          ],
+          "tree": [],
+          "message": "先發現0並入隊；此程式於發現時輸出。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "frontier": [
+            1,
+            2
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "message": "展開0，新增鄰居 1,2；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frontier": [
+            2,
+            3,
+            4
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "message": "展開1，新增鄰居 3,4；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "frontier": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "message": "展開2，新增鄰居 5,6；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frontier": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "展開3，新增鄰居 7；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frontier": [
+            5,
+            6,
+            7
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "展開4，新增鄰居 無；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frontier": [
+            6,
+            7
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "展開5，新增鄰居 無；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frontier": [
+            7
+          ],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "展開6，新增鄰居 無；隊首在左。"
+        },
+        {
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "output": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frontier": [],
+          "tree": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "message": "展開7，新增鄰居 無；隊首在左。"
+        }
+      ]
+    },
+    "articulation": {
+      "vertices": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "cuts": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "dfn": [
+        4,
+        3,
+        2,
+        0,
+        1,
+        5,
+        6,
+        7,
+        9,
+        8
+      ],
+      "low": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        5,
+        5,
+        5,
+        9,
+        8
+      ],
+      "blocks": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            7,
+            9
+          ]
+        ],
+        [
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            3,
+            5
+          ]
+        ]
+      ]
+    },
+    "mst": {
+      "vertices": 7,
+      "edges": [
+        [
+          0,
+          5,
+          10
+        ],
+        [
+          2,
+          3,
+          12
+        ],
+        [
+          1,
+          6,
+          14
+        ],
+        [
+          1,
+          2,
+          16
+        ],
+        [
+          3,
+          6,
+          18
+        ],
+        [
+          3,
+          4,
+          22
+        ],
+        [
+          4,
+          6,
+          24
+        ],
+        [
+          4,
+          5,
+          25
+        ],
+        [
+          0,
+          1,
+          28
+        ]
+      ],
+      "kruskal": [
+        {
+          "selected": [],
+          "cost": 0,
+          "current": null,
+          "message": "初始為n棵單點樹；候選依權重排序。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ]
+          ],
+          "cost": 10,
+          "current": [
+            0,
+            5,
+            10
+          ],
+          "rejected": false,
+          "message": "接受 0–5（10）：合併不同分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ]
+          ],
+          "cost": 22,
+          "current": [
+            2,
+            3,
+            12
+          ],
+          "rejected": false,
+          "message": "接受 2–3（12）：合併不同分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ]
+          ],
+          "cost": 36,
+          "current": [
+            1,
+            6,
+            14
+          ],
+          "rejected": false,
+          "message": "接受 1–6（14）：合併不同分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              1,
+              2,
+              16
+            ]
+          ],
+          "cost": 52,
+          "current": [
+            1,
+            2,
+            16
+          ],
+          "rejected": false,
+          "message": "接受 1–2（16）：合併不同分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              1,
+              2,
+              16
+            ]
+          ],
+          "cost": 52,
+          "current": [
+            3,
+            6,
+            18
+          ],
+          "rejected": true,
+          "message": "略過 3–6（18）：兩端已連通，加上會成環。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              3,
+              4,
+              22
+            ]
+          ],
+          "cost": 74,
+          "current": [
+            3,
+            4,
+            22
+          ],
+          "rejected": false,
+          "message": "接受 3–4（22）：合併不同分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              3,
+              4,
+              22
+            ]
+          ],
+          "cost": 74,
+          "current": [
+            4,
+            6,
+            24
+          ],
+          "rejected": true,
+          "message": "略過 4–6（24）：兩端已連通，加上會成環。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              4,
+              5,
+              25
+            ]
+          ],
+          "cost": 99,
+          "current": [
+            4,
+            5,
+            25
+          ],
+          "rejected": false,
+          "message": "接受 4–5（25）：合併不同分量。"
+        }
+      ],
+      "prim": [
+        {
+          "selected": [],
+          "cost": 0,
+          "current": null,
+          "vertices": [
+            0
+          ],
+          "message": "從0出發，只考慮樹到外部的跨邊。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ]
+          ],
+          "cost": 10,
+          "current": [
+            0,
+            5,
+            10
+          ],
+          "vertices": [
+            0,
+            5
+          ],
+          "message": "選0–5（10），目前樹頂點 0,5。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              4,
+              5,
+              25
+            ]
+          ],
+          "cost": 35,
+          "current": [
+            4,
+            5,
+            25
+          ],
+          "vertices": [
+            0,
+            4,
+            5
+          ],
+          "message": "選4–5（25），目前樹頂點 0,4,5。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              4,
+              5,
+              25
+            ],
+            [
+              3,
+              4,
+              22
+            ]
+          ],
+          "cost": 57,
+          "current": [
+            3,
+            4,
+            22
+          ],
+          "vertices": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "message": "選3–4（22），目前樹頂點 0,3,4,5。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              4,
+              5,
+              25
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              2,
+              3,
+              12
+            ]
+          ],
+          "cost": 69,
+          "current": [
+            2,
+            3,
+            12
+          ],
+          "vertices": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "message": "選2–3（12），目前樹頂點 0,2,3,4,5。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              4,
+              5,
+              25
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              2,
+              16
+            ]
+          ],
+          "cost": 85,
+          "current": [
+            1,
+            2,
+            16
+          ],
+          "vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "message": "選1–2（16），目前樹頂點 0,1,2,3,4,5。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              4,
+              5,
+              25
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              1,
+              6,
+              14
+            ]
+          ],
+          "cost": 99,
+          "current": [
+            1,
+            6,
+            14
+          ],
+          "vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "message": "選1–6（14），目前樹頂點 0,1,2,3,4,5,6。"
+        }
+      ],
+      "sollin": [
+        {
+          "selected": [],
+          "cost": 0,
+          "current": null,
+          "message": "每個頂點先是一個分量。",
+          "components": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ]
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              3,
+              4,
+              22
+            ]
+          ],
+          "cost": 58,
+          "current": null,
+          "components": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "choices": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              1,
+              6,
+              14
+            ]
+          ],
+          "message": "第1輪：去重後新增 0–5(10), 2–3(12), 1–6(14), 3–4(22)，剩3個分量。"
+        },
+        {
+          "selected": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              2,
+              3,
+              12
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              3,
+              4,
+              22
+            ],
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              4,
+              5,
+              25
+            ]
+          ],
+          "cost": 99,
+          "current": null,
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "choices": [
+            [
+              4,
+              5,
+              25
+            ],
+            [
+              1,
+              2,
+              16
+            ]
+          ],
+          "message": "第2輪：去重後新增 1–2(16), 4–5(25)，剩1個分量。"
+        }
+      ]
+    }
+  }
+}

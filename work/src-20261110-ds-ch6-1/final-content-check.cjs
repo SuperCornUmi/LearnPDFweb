@@ -1,0 +1,10 @@
+const {chromium}=require('C:/Users/miu99/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {pathToFileURL}=require('url'),path=require('path'),fs=require('fs'),assert=require('assert');
+(async()=>{const b=await chromium.launch({headless:true,channel:'chrome'});try{const p=await b.newPage({viewport:{width:1255,height:640}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));const base=pathToFileURL(path.resolve('index.html')).href;
+await p.goto(base+'#/data-structures/chapter-6-1/pages/51');await p.waitForSelector('#reader-stream');await p.waitForFunction(()=>{const i=document.querySelector('#pdf-page-51 img');return i.complete&&i.naturalWidth>0;});
+assert(!(await p.locator('#pdf-page-12 .translation').innerText()).includes('G2'));assert((await p.locator('#pdf-page-51 .explanation-card').nth(1).innerText()).includes('小於'));
+assert(await p.locator('#pdf-page-51 .explanation-card').nth(1).locator('p').count()===3);
+await p.screenshot({path:'work/src-20261110-ds-ch6-1/website-short.png',fullPage:true});
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(100);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:'work/src-20261110-ds-ch6-1/website-mobile.png',fullPage:true});
+assert.deepStrictEqual(errors,[]);const result={date:'2026-11-10',p12_graph_label_correct:true,p51_low_steps_separated:true,short_and_mobile_no_overflow:true,errors};fs.writeFileSync('work/src-20261110-ds-ch6-1/final-content-results.json',JSON.stringify(result,null,2));console.log(result);
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

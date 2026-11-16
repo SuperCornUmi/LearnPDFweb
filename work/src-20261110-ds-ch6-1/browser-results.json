@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-10",
+  "checks": [
+    "60 images loaded and source page links correct; custom cover/code/optional supplement rendering",
+    "collapse/reload preference, internal scroll isolation, TOC search, page jump/sync, keyboard and zoom",
+    "20 slides keep button/scroll positions on consecutive clicks; source refs/backlinks, keyboard and fullscreen",
+    "60 continuous notes sections, Markdown toggle, actual offline download bytes and print layout",
+    "DFS/BFS final states, all three MST traces cost99, all ten deletion outcomes and reset behavior",
+    "1882×960, 1255×640, 390×844, 768×900 all modes without page overflow; slides unclipped; source fits desktop height",
+    "all four previous units retain pages/assets/diagrams and slide switching"
+  ],
+  "errors": []
+}

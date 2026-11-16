@@ -1,0 +1,104 @@
+{
+  "standard_version": "1.1",
+  "updated": "2026-11-10",
+  "source_ids": [
+    "src-20261110-ds-ch6-1",
+    "web-20261110-graphs-verification"
+  ],
+  "pdf_pages": 60,
+  "slides": 20,
+  "coverage": "PDF pp.1–60",
+  "unread_pages": [],
+  "inputs": {
+    "teaching/data-structures/chapter-6-1/config.json": "75d8808926a50db0ad4bc2cee6db0566ab03ab8a967e4ef18793440a730ac94b",
+    "teaching/data-structures/chapter-6-1/author_content.py": "321a185146cbec1d60dcfbba12886e597a5b5b86bab789fe1ad126c673627b4b",
+    "teaching/data-structures/chapter-6-1/content.json": "60ee932bc22b06cc6ac421b436e1e8970534519f91f0d68946d55171e6239d06",
+    "teaching/data-structures/chapter-6-1/slides.json": "012e66d73d9dc9953fefbf4fad08ba6c6cdec6580e7e42c5d8de9910f812ef5d",
+    "teaching/data-structures/chapter-6-1/build.py": "e21b2921c67f47480a45529de6f4a2326e42c456561c9ca8ab1f8bcb0e031ce9",
+    "teaching/data-structures/chapter-6-1/check_models.py": "5f60e040e09d4a9e87a4e34c35c23516cb086d0e1a293a69a26d94b05c436e4b",
+    "teaching/data-structures/chapter-6-1/model-data.json": "1eb42f3d353735b0d997f7d6f540cff14445b6817e6a12859b219c7a4be602b2",
+    "teaching/data-structures/chapter-6-1/traversal_harness.c": "a7b0d216566d5501f408924b331334f0dfb5f75de365e508be9623cb17cc81c7",
+    "raw/pdfs/CH6-1_2026.pdf": "e52646f5222d95e5c074cc0cfa9da4d83deec7db236ab4f6db2976978b1b670a",
+    "index.html": "dbe3a089cd81ee6f7ee710ce56e3c2a238b638edced81bc7d5b04ff0a81e97c0",
+    "website/app.js": "76b5b417c0bdbf915276bc94d8c493509898afad845ad2457ba05f4b778bc6c0",
+    "website/graph-diagrams.js": "1ecbe1e00ddd9006c5009093d84a0d976c6a1075ac2fa69327770553fd79a686",
+    "website/assets/data-structures-ch6-1/cover-1.svg": "a416719c4255e5c70802e560c0ba9ec89e5aabf81d1ca27d036f40e4b82e28b5",
+    "wiki/standards/PDF課程教材製作標準.md": "8815f79b10ddd0798e114fd5f4e35c9ce6fcdce7e72256b2bbe778f40338215d",
+    "raw/web/graphs-verification-20261110.md": "313da4469cbf7dc8a0fd3a9c8b1711155a6c3a8ba220b41b100e676ef0664d5a",
+    "wiki/sources/src-20261110-ds-ch6-1.md": "8c6fb55dee8ef1c81a2a8ec697249578628d59207b3f9b37cd266d004d225492",
+    "wiki/sources/web-20261110-graphs-verification.md": "77ed4f1c4c0a19ae3ad81ea7c26a41899265803ac8aa9f313c32462dbac313e8",
+    "wiki/topics/資料結構.md": "76b1fa0bcda72fa90c7f26191e25e0edf473d28a3b33e1a5edf522c289eddaa3",
+    "wiki/concepts/圖的表示與連通.md": "dbf876a90760866297e4b5ff179395df583adb66a4f6f6dc26e3eccb8198ecaa",
+    "wiki/concepts/圖的DFS與BFS.md": "bd6c777dff76f3d43bcad14fd785e9204f130a31ee8bed9ce002e8ff7cd35bb0",
+    "wiki/concepts/關節點與雙連通.md": "df3571f8078b4bd135927f362e098aa96d214b5ec7d5530d84f49deba8c644e2",
+    "wiki/comparisons/三種最小生成樹演算法.md": "73a5add6b78e8f6b9e9a19cdac11db5bbf1e9493a8ab8162411709cb4f110031"
+  },
+  "validation_records": {
+    "teaching/data-structures/chapter-6-1/model-results.json": {
+      "date": "2026-11-10",
+      "checks": [
+        "source DFS/BFS sequences, seven discovery edges and FIFO frontier states",
+        "G3 matrix row/column degrees; G4 compact starts/neighbor values and two connected components",
+        "source articulation dfn/low and six edge blocks; independent deletion oracle on all 64 four-vertex graphs",
+        "Kruskal/Prim/Sollin cost99, skip18/24, Prim order and two Sollin rounds; exhaustive 84 six-edge subsets certify unique optimum; disconnected/equal-weight cases"
+      ],
+      "passed": true,
+      "scope": "Python algorithm models and independent enumeration/deletion checks"
+    },
+    "teaching/data-structures/chapter-6-1/c-results.json": {
+      "date": "2026-11-10",
+      "compiler": "gcc.EXE (Rev3, Built by MSYS2 project) 16.2.0",
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic"
+      ],
+      "scope": "Original DFS/BFS core bodies in a teaching harness with supplied node types, graph construction and linked queue; not the unavailable Chapter4 implementation",
+      "passed": true,
+      "build_stderr": "",
+      "stdout": "    0    1    3    7    4    5    2    6\n    0    1    2    3    4    5    6    7\n    0\n    0\n    0    1    2\n    3    4\nC harness assertions passed\n"
+    },
+    "work/src-20261110-ds-ch6-1/browser-results.json": {
+      "date": "2026-11-10",
+      "checks": [
+        "60 images loaded and source page links correct; custom cover/code/optional supplement rendering",
+        "collapse/reload preference, internal scroll isolation, TOC search, page jump/sync, keyboard and zoom",
+        "20 slides keep button/scroll positions on consecutive clicks; source refs/backlinks, keyboard and fullscreen",
+        "60 continuous notes sections, Markdown toggle, actual offline download bytes and print layout",
+        "DFS/BFS final states, all three MST traces cost99, all ten deletion outcomes and reset behavior",
+        "1882×960, 1255×640, 390×844, 768×900 all modes without page overflow; slides unclipped; source fits desktop height",
+        "all four previous units retain pages/assets/diagrams and slide switching"
+      ],
+      "errors": []
+    },
+    "work/src-20261110-ds-ch6-1/file-results.json": {
+      "date": "2026-11-10",
+      "checks": [
+        "original and saved PDF SHA-256 match metadata; 60 source pages",
+        "all 60 sections/source mappings/assets and 20 slide/speaker pairs, downloads identical",
+        "new/updated Markdown links resolve; formal Wiki pages indexed"
+      ],
+      "errors": []
+    },
+    "work/src-20261110-ds-ch6-1/final-content-results.json": {
+      "date": "2026-11-10",
+      "p12_graph_label_correct": true,
+      "p51_low_steps_separated": true,
+      "short_and_mobile_no_overflow": true,
+      "errors": []
+    },
+    "work/src-20261110-ds-ch6-1/path-results.json": {
+      "mount": "/sample-repo/",
+      "local_resources": 77,
+      "all_status_200": true,
+      "downloads": [
+        "data-structures-ch6-1-slides.md",
+        "data-structures-ch6-1-speaker-notes.md"
+      ],
+      "download_bytes_match": true,
+      "errors": []
+    }
+  }
+}

@@ -108,3 +108,17 @@
 - 實際Chrome操作：82頁影像／來源頁碼、獨立連續捲動、目錄／搜尋、跨來源跳頁、偏好重載、放大、鍵盤、23張連點位置穩定、全螢幕、完整筆記／列印／實際下載與圖解均通過。1882×960、1255×640、390×844、768×900無頁面橫向溢出；截圖已檢視。既有Lecture5/6及組合語言第八章頁面、圖解、簡報換張回歸通過，無瀏覽器錯誤。
 - /sample-repo/本機模擬98項資源全數HTTP200，來源與下載正確；新Markdown連結與正式頁索引健檢通過，原檔雜湊不變。實際結果見work/data-structures-ch5的browser-results.json、path-results.json、file-results.json、final-smoke-results.json及teaching/data-structures/chapter-5/model-results.json；版本／雜湊／範圍見manifest與delivery。
 - 無未完成的已提供PDF頁段。未提供的備忘稿、C依賴與平衡樹完整演算法仍列限制；未上傳、推送或部署。
+
+## [2026-11-10] ingest | 資料結構第六章（6-1）：圖的表示、走訪與最小生成樹
+
+- 先讀統一標準1.1、索引／總覽／近期日誌與第五章既有教材。保存CH6-1_2026.pdf原名至raw/pdfs，原檔與保存檔SHA-256一致；來源ID為src-20261110-ds-ch6-1，metadata保留原路徑及未知作者／發布日，不逕把PDF屬性Gary當原作者。
+- 完整讀取實體PDF pp.1–60，保留封面／目錄；分頁文字、60張JPEG、五張聯絡表、WebP與放大核對範圍存work/src-20261110-ds-ch6-1。目錄列最短路徑、拓樸排序等但沒有後續內文，未冒充完整第六章全範圍或假造6-2。
+- 新增來源摘要、外部有限查證、圖表示與連通、DFS/BFS、關節點／雙連通及三種MST比較；整合既有資料結構主題、樹走訪及heap比較，更新索引／總覽與來源ID。外部只採MIT／CMU公開PDF指定段落、IARCS文字判準、UT Austin與Northeastern古典方法／名稱；實際範圍保存raw/web。Princeton403未採摘要當證據，IARCS偽碼未直接複製。
+- 完成notes/data-structures/chapter-6-1.md的60頁完整意譯與具體講解、20張精簡簡報及逐張講稿，另有圖解整理。原文／代理推導分清，明示O(e)條件、連通與SCC、矩陣掃描、串列索引、關節點前提、block慣例、DFS編號與low根例外、原圖淡線疑點及Sollin去重，原PDF未改寫。
+- 網站在既有資料結構課程新增第六章6-1，保留第五章與其他課程；新增自製封面、60頁影像、獨立資料腳本與原檔頁碼。圖解提供DFS/BFS呼叫路徑／佇列、刪點分量、dfn/low、Kruskal／Prim／Sollin追蹤。文字生成採LF，實際下載內容與實體Markdown一致。
+- 模型通過原走訪順序、G3列欄度數、G4連續格式及兩分量、原十點圖關節點／六block；另以全部64張四點簡單圖逐點刪除交叉核對關節點。枚舉九邊原圖全部84個六邊子集合確認唯一最小成本99；三種MST追蹤、等權及不連通案例通過。
+- 使用GCC16.2.0/C11及-Wall -Wextra -Werror -pedantic，編譯執行保留DFS/BFS核心的traversal_harness.c，補上本地型別、建圖及鏈結佇列；原順序、單點、含環／多分量與空圖通過。此驗證不是未附第四章原函式庫或MST偽碼的原生編譯。
+- Chrome實測60張影像、來源頁碼、目錄／搜尋、連續獨立捲動、頁碼同步／跳轉、偏好重載、鍵盤／放大、20張連點位置、全螢幕、筆記／Markdown／列印及實際下載均通過。所有互動終態、逐一刪點及重設通過；1882×960、1255×640、390×844、768×900各模式無頁面橫向溢出／投影片裁切，截圖已檢視，無JavaScript錯誤。
+- /sample-repo/模擬77個資源全HTTP200，下載實際內容一致；原四個單元頁面／資產／圖解／簡報換張回歸通過。沙箱取消下載後經授權在沙箱外重跑驗證成功，未改安全設定。最後內容修訂另確認p.12圖名及p.51分步解釋，短視窗／手機檢查通過。
+- 檔案／連結與正式頁索引健檢通過；結果見work/src-20261110-ds-ch6-1的browser-results.json、path-results.json、file-results.json、final-content-results.json與reading-progress.json，以及單元model-results.json、c-results.json。範圍、標準、輸入雜湊及限制見manifest／delivery。
+- 無未完成的已提供PDF頁段；未提供6-2及原第四章佇列庫仍列缺口。未上傳、推送或部署，未改寫舊來源與歷史日誌。

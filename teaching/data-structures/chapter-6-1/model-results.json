@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-10",
+  "checks": [
+    "source DFS/BFS sequences, seven discovery edges and FIFO frontier states",
+    "G3 matrix row/column degrees; G4 compact starts/neighbor values and two connected components",
+    "source articulation dfn/low and six edge blocks; independent deletion oracle on all 64 four-vertex graphs",
+    "Kruskal/Prim/Sollin cost99, skip18/24, Prim order and two Sollin rounds; exhaustive 84 six-edge subsets certify unique optimum; disconnected/equal-weight cases"
+  ],
+  "passed": true,
+  "scope": "Python algorithm models and independent enumeration/deletion checks"
+}

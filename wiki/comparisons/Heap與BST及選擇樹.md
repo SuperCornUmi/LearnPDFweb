@@ -5,7 +5,7 @@ created: 2026-11-10
 updated: 2026-11-10
 status: reviewed
 tags: [資料結構, 樹]
-source_ids: [src-20261110-ds-ch5-2, web-20261110-trees-verification]
+source_ids: [src-20261110-ds-ch5-2, web-20261110-trees-verification, src-20261110-ds-ch6-1]
 ---
 
 # Heap、BST與選擇樹的操作比較
@@ -25,3 +25,10 @@ source_ids: [src-20261110-ds-ch5-2, web-20261110-trees-verification]
 Priority queue是介面，heap是其中一種實作；原p.28唯一性誤述已由[官方大學教材](../sources/web-20261110-trees-verification.md)交叉核對。heap內兄弟不須排序；BST的比較條件要跨整棵子樹；winner內部紀錄可能重複葉值，不是另一批輸入紀錄。
 
 8個run初建7場，輸出6後只重比3場，得到8。原p.45的+1是含葉層數，不是本例更新比較次數。來源：同PDF pp.45–48。
+
+
+## 後續應用
+
+[第六章MST](三種最小生成樹演算法.md)的Prim可用優先佇列管理跨邊；Kruskal需追蹤分量，不把union-find誤認為BST。原講義只給選邊規則，具體容器是實作選擇。
+
+來源：[6-1](../sources/src-20261110-ds-ch6-1.md)，PDF pp.55–58；容器實作的補充依據見[有限查證](../sources/web-20261110-graphs-verification.md)。

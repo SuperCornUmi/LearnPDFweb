@@ -1,0 +1,92 @@
+{
+  "key": "data-structures/chapter-6-1",
+  "course": "data-structures",
+  "courseName": "資料結構",
+  "courseTag": "COMPUTER SCIENCE · GRAPHS",
+  "courseDescription": "從樹與圖，理解資料的關係、走訪與最佳化。",
+  "unit": "chapter-6-1",
+  "label": "第六章（6-1）",
+  "number": 6,
+  "title": "圖的表示、走訪與最小生成樹",
+  "english": "Graphs: Representation, Traversal and MST",
+  "pdf": "raw/pdfs/CH6-1_2026.pdf",
+  "assetBase": "website/assets/data-structures-ch6-1/",
+  "sourceWiki": "wiki/sources/src-20261110-ds-ch6-1.md",
+  "sourceId": "src-20261110-ds-ch6-1",
+  "downloads": "website/downloads/data-structures-ch6-1",
+  "script": "website/lessons/data-structures-ch6-1.js",
+  "diagrams": "graphs",
+  "expectedPages": 60,
+  "sources": [
+    {
+      "id": "src-20261110-ds-ch6-1",
+      "pdf": "raw/pdfs/CH6-1_2026.pdf",
+      "pages": 60
+    }
+  ],
+  "groups": [
+    [
+      "封面與範圍",
+      1,
+      2
+    ],
+    [
+      "圖的定義",
+      3,
+      15
+    ],
+    [
+      "儲存表示",
+      16,
+      31
+    ],
+    [
+      "DFS與BFS",
+      32,
+      41
+    ],
+    [
+      "生成樹與雙連通",
+      42,
+      51
+    ],
+    [
+      "最小成本生成樹",
+      52,
+      60
+    ]
+  ],
+  "references": [
+    {
+      "title": "資料結構6-1原始PDF",
+      "url": "raw/pdfs/CH6-1_2026.pdf",
+      "detail": "主要來源，60頁全讀；作者與發布日未知，PDF屬性Gary不逕作作者"
+    },
+    {
+      "title": "MIT 6.006 Lecture13｜BFS typed notes",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf",
+      "detail": "2026-11-10有限閱讀PDF pp.3–6中鄰接表示、BFS與分析，未匯入魔術方塊例"
+    },
+    {
+      "title": "CMU Lecture11｜Graphs II",
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-s14/www/LectureNotes/lecture11.pdf",
+      "detail": "Victor Adamchik，2014-02-07；僅PDF p.1與pp.4–5的走訪、low與根例外"
+    },
+    {
+      "title": "IARCS｜Articulation points",
+      "url": "https://www.iarcs.org.in/inoi/online-study-material/topics/articulation-points.php",
+      "detail": "有限閱讀敘述判準；原網頁偽碼有變數／註解疑點，未複製使用"
+    },
+    {
+      "title": "UT Austin｜Minimum Spanning Tree",
+      "url": "https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html",
+      "detail": "Vijay K. Garg；僅Setting、cut property與三種古典方法，未使用LLP延伸或原碼"
+    },
+    {
+      "title": "Northeastern Lecture32｜MST",
+      "url": "https://course.khoury.northeastern.edu/cs2510sp21/lecture32.html",
+      "detail": "僅導言Sollin命名與32.2 Prim候選跨邊；未匯入Java實作"
+    }
+  ],
+  "referenceNote": "6-1共60頁全部對應。最短路徑、拓樸排序等只在目錄出現，未列入已教授範圍。原文疑點與代理推導分開；原始片段缺佇列依賴，補齊的C測試程式與原碼驗證範圍見交付紀錄。外部文獻需連網。"
+}

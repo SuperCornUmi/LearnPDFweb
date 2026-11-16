@@ -5,7 +5,7 @@ created: 2026-11-03
 updated: 2026-11-10
 status: reviewed
 tags: [線性代數, 組合語言, 資料結構]
-source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures, src-20261110-ds-ch5-1, src-20261110-ds-ch5-2, web-20261110-trees-verification]
+source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures, src-20261110-ds-ch5-1, src-20261110-ds-ch5-2, web-20261110-trees-verification, src-20261110-ds-ch6-1, web-20261110-graphs-verification]
 ---
 
 # 知識總覽
@@ -18,11 +18,11 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 
 教材品質依 v1.1：逐頁完整意譯、補清關鍵計算與推理，只有必要且緊扣當頁的補充才保留；長文字須通過桌面／手機可讀性檢查。
 
-網站已加入線性代數 Lecture 5、6 與組合語言第八章，課程／章節由單元資料建立，閱讀進度分開保存；新增單元仍須由代理製作、註冊及驗收，沒有背景自動匯入功能。
+網站已加入線性代數 Lecture 5、6、組合語言第八章及資料結構第五章／第六章6-1，課程／章節由單元資料建立，閱讀進度分開保存；新增單元仍須由代理製作、註冊及驗收，沒有背景自動匯入功能。
 
 ## 範圍
 
-目前已匯入 5 份 PDF，共 372 頁：
+目前已匯入 6 份 PDF，共 432 頁：
 
 - [Lecture 5：線性獨立與基底](sources/src-20261103-ce2005-lecture-5.md)：87 頁逐頁教材、15 張簡報。
 - [Lecture 6：座標、秩與線性轉換](sources/src-20261103-ce2005-lecture-6.md)：152 頁逐頁教材、20 張簡報與幾何互動。
@@ -59,3 +59,12 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 主要結論：走訪順序由V的位置與堆疊／佇列決定（[5-1](sources/src-20261110-ds-ch5-1.md)，PDF pp.24–32）；heap與BST及選擇樹各維持不同不變量，須依操作需求選擇（[5-2](sources/src-20261110-ds-ch5-2.md)，PDF pp.24–50）。PQ非heap唯一實作、原碼配置疑點及用語差異已列來源勘誤。
 
 缺口：原始備忘稿、堆疊／佇列依賴與平衡樹完整演算法未提供；原頁C片段未原生編譯，模型測試不能替代該驗證。外部三個大學頁面只採已讀段落。
+
+
+## 資料結構第六章6-1新增範圍
+
+[6-1](sources/src-20261110-ds-ch6-1.md)完整60頁、20張簡報及講稿，新增圖的表示、DFS/BFS、生成樹、關節點／雙連通與MST。逐頁內文及程式先後依實體頁序保留；目錄以外尚無最短路徑／拓樸排序教材，不列為已完成。
+
+主要結論：圖走訪須以visited防重訪，連通分量需外迴圈（同來源PDF pp.32–41）；雙連通block可共享關節點（pp.45–51）；Kruskal、Prim、Sollin候選範圍不同，原圖六邊成本經代理驗算同為99（pp.52–60）。
+
+已驗證模型與補齊型別／佇列的C整合測試，並保留原片段缺依賴的限制；外部來源僅採指定已讀範圍。原第四章佇列及6-2後續內容仍未匯入。

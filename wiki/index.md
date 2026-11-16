@@ -83,3 +83,15 @@
 - [後序求值與可滿足性](questions/後序求值與可滿足性有何不同.md)：固定賦值與存在性問題的區別。
 - [82頁逐頁教材](../notes/data-structures/chapter-5.md) · [23張簡報](../presentations/data-structures/chapter-5/slides.md) · [逐張講稿](../presentations/data-structures/chapter-5/speaker-notes.md) · [圖解](../presentations/data-structures/chapter-5/diagrams.md)。
 - [網站第五章](../index.html#/data-structures/chapter-5/pages/1) · [交付與驗收](../teaching/data-structures/chapter-5/delivery.md)。
+
+
+## 資料結構第六章（6-1）
+
+- [6-1來源](sources/src-20261110-ds-ch6-1.md)：60頁完整閱讀，從圖表示到Sollin最小生成樹。
+- [外部有限查證](sources/web-20261110-graphs-verification.md)：MIT、CMU、IARCS及大學MST教材指定段落。
+- [圖的表示與連通](concepts/圖的表示與連通.md)：矩陣、串列、連續索引與共用邊。
+- [圖的DFS與BFS](concepts/圖的DFS與BFS.md)：visited、佇列／遞迴路徑、分量及發現樹。
+- [關節點與雙連通](concepts/關節點與雙連通.md)：刪點、block、dfn/low與根例外。
+- [三種最小生成樹演算法](comparisons/三種最小生成樹演算法.md)：原圖三法成本99的逐步比較與條件。
+- [60頁逐頁教材](../notes/data-structures/chapter-6-1.md) · [20張簡報](../presentations/data-structures/chapter-6-1/slides.md) · [逐張講稿](../presentations/data-structures/chapter-6-1/speaker-notes.md) · [圖解](../presentations/data-structures/chapter-6-1/diagrams.md)。
+- [網站第六章6-1](../index.html#/data-structures/chapter-6-1/pages/1) · [交付與驗收](../teaching/data-structures/chapter-6-1/delivery.md)。
