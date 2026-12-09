@@ -1,0 +1,110 @@
+{
+  "standard_version": "1.1",
+  "updated": "2026-11-25",
+  "source_ids": [
+    "src-20261125-ds-ch6-2",
+    "web-20261125-graph-paths-verification"
+  ],
+  "pdf_pages": 39,
+  "slides": 16,
+  "coverage": "PDF pp.1–39",
+  "unread_pages": [],
+  "inputs": {
+    "teaching/data-structures/chapter-6-2/author_content.py": "b61e6b09dc203abf60808ece47c054c79f60a21d57836de9bc9fa1cd39e77940",
+    "teaching/data-structures/chapter-6-2/build.py": "5cea07dfe8b99f8eccf5aaa9f8e8006abc2d8f1e89f59dcdb6b91e6926215f3a",
+    "teaching/data-structures/chapter-6-2/check_c.py": "687d4c65ee4da0df6693efbf2fa9b69e76f89a59d7cea6eb8950e04e685b6e84",
+    "teaching/data-structures/chapter-6-2/check_models.py": "7e15da6457ec79300111917fae2869102212ba951ca3dcae7e96f7bff3241a54",
+    "teaching/data-structures/chapter-6-2/finalize_files.py": "9937f2ab919605422990f6bccdc3a0e8be692aa93e6b60a0b556b78502d6c952",
+    "teaching/data-structures/chapter-6-2/integrate.py": "29d6b8c751be6a909884bbea292f45a0d4ce3336783e916c18284b29870c6d44",
+    "teaching/data-structures/chapter-6-2/prepare.py": "b3a9a971b71c2cdd58a911b17bb6dbcc4201c9f9edc0c9e5c6f60e7d33633c7b",
+    "teaching/data-structures/chapter-6-2/write_wiki.py": "9bdf3a1bfd510e60a75bd5a3fb8e16dbe05a2b15d733d1dfcfaa5c60ff4a7e55",
+    "teaching/data-structures/chapter-6-2/config.json": "86233791554f4fdf7db424ebf1ff869e13fc1afd44e03de33bc7079c2528db60",
+    "teaching/data-structures/chapter-6-2/content.json": "8c00cfe225c35fc73372894314d46a340db67098e4dceabab76f4e9538d71af6",
+    "teaching/data-structures/chapter-6-2/slides.json": "b096fd2b13a3be81448ea6a0ae810476e4370a7a5ba788325ed894623c3b60f0",
+    "teaching/data-structures/chapter-6-2/model-data.json": "8e2b7f15fd34b2e7f8a44a410db36f698d047419605561f9b1d731ab58759b76",
+    "teaching/data-structures/chapter-6-2/algorithms_harness.c": "a79cb1e320bbd3a3ef18cf7379eafe00137c3b13599ef68b6d5ccc1a1ce8524d",
+    "raw/pdfs/CH6-2_2026.pdf": "2269ec5ca50fcd45ad3f3ebc1865fabdda0c37be4e4fd7c3f75d83239e7c2f2d",
+    "index.html": "fabad7f930f1e31d40160df2e6d9d1c8cef99104fba24a20dc698205d22eb985",
+    "website/app.js": "b65578c606f4f967c2eb329f9cfa33d5651bff66298be0b85a1faa4ef06b73ca",
+    "website/path-diagrams.js": "eb15f59ec9780d3f133cfb2d27a8a8e5f4a73544734b34bc2859104df3566d17",
+    "website/styles.css": "b67dc736b1bb19f33a365d3e4adeabc3fd3b16cc4f22d4643fdd5511d5945f70",
+    "website/reader.css": "9f0424556aaf126c381c8c8461cea6ffef85d1e1189bc04c09d57f28238dd68e",
+    "website/assets/data-structures-ch6-2/cover-1.svg": "93c28988ffa9a4fc8255c7439ef410c1e192220b64328b735f184acfaa9436aa",
+    "wiki/standards/PDF課程教材製作標準.md": "8815f79b10ddd0798e114fd5f4e35c9ce6fcdce7e72256b2bbe778f40338215d",
+    "raw/web/graph-paths-verification-20261125.md": "b7eba781258dc931f21a106ee5ae3c1d5d01895f94454e4431b63c53d24b9eec",
+    "wiki/comparisons/MST與最短路徑及關鍵路徑.md": "7443a3f4974fbfd12d167331c4a0667b0eb8fee35746dbcac667239ccdac3e84",
+    "wiki/concepts/最短路徑與鬆弛.md": "81b6f485f87cacb3996fee22d227ac9ef8649d0622638b931330c1a01b680fce",
+    "wiki/concepts/拓樸排序與活動網路.md": "b3f2e75f86a0068edb375b30d9b4ca265c548adb5d23e53db0802c2d469c99d1",
+    "wiki/questions/縮短關鍵活動是否一定縮短工期.md": "52af41bc33228b74733662e62803f88c1e8c8d1cd1d881456bbfe69a9a63084c",
+    "wiki/sources/src-20261125-ds-ch6-2.md": "0d342ee2ee85579d9e5ccdc301d0db7d755908c0d43b47250d90577f34a574f4",
+    "wiki/sources/web-20261125-graph-paths-verification.md": "0e4f5ff997743c232cc1e382594a523de1ea406d41074e84ac8c1304175bac67"
+  },
+  "validation_records": {
+    "teaching/data-structures/chapter-6-2/c-results.json": {
+      "date": "2026-11-25",
+      "compiler": "gcc (Rev3, Built by MSYS2 project) 16.2.0",
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic"
+      ],
+      "result": "PASS: both six-vertex variants/all sources; unreachable, zero and single vertex; Floyd/negative DAG; stack topological/cycle/isolated/empty; AOE E/L and 11 slacks",
+      "scope": "補齊型別及安全檢查的教學整合版；非未修改原片段的獨立編譯"
+    },
+    "teaching/data-structures/chapter-6-2/model-results.json": {
+      "date": "2026-11-25",
+      "checks": [
+        "原六點圖與矩陣分開，六個來源各自與枚舉簡單路徑交叉驗證；同分順序與不可達5",
+        "Floyd三點所有階段、負環對角警訊、120張非負有向圖及40張含負邊DAG與枚舉交叉核對",
+        "六點拓樸堆疊完整狀態、64張四點DAG、環與孤立點",
+        "十五門課兩序合法；AOE每格E/L、十一浮時、所有完整路線與兩條18關鍵路獨立枚舉"
+      ],
+      "passed": true
+    },
+    "work/src-20261125-ds-ch6-2/browser-results.json": {
+      "date": "2026-11-25",
+      "checks": [
+        "39 images loaded, source labels/page links correct; custom cover/code/optional supplements",
+        "focus toggle preserves page/relative offset, reload preference, internal wheel isolation, search, page sync/jump, keyboard and zoom",
+        "16 consecutive slide changes preserve scroll/button positions, references, keyboard and fullscreen",
+        "39 continuous notes, Markdown view, actual offline download bytes and print layout",
+        "Dijkstra both variants, Floyd exact final matrix, stack topological output, AOE forward/backward final arrays, both critical routes, previous/reset",
+        "1882×960, 1255×640, 390×844, 768×900: all modes no horizontal overflow, slides unclipped, desktop source fits height",
+        "all five previous units retain pages/assets/diagrams and slide switching"
+      ],
+      "errors": []
+    },
+    "work/src-20261125-ds-ch6-2/file-results.json": {
+      "date": "2026-11-25",
+      "checks": [
+        "original and saved PDF SHA-256 match metadata; 39 source pages",
+        "39 sequential sections/source mappings/assets; 16 paired slides/speakers; all generated download text matches",
+        "new/updated Markdown links resolve, formal Wiki pages indexed, new YAML fields present"
+      ],
+      "errors": []
+    },
+    "work/src-20261125-ds-ch6-2/final-results.json": {
+      "date": "2026-11-25",
+      "checks": [
+        "Final page4 alternate-source distances and page19 punctuation note synchronized",
+        "Critical activity rows include endpoints/duration in readable text",
+        "Arrowheads fixed in SVG units; both AOE phases retain final values",
+        "1255 and390 diagrams no document overflow; screenshots saved"
+      ],
+      "errors": []
+    },
+    "work/src-20261125-ds-ch6-2/path-results.json": {
+      "mount": "/sample-repo/",
+      "local_resources": 59,
+      "all_status_200": true,
+      "downloads": [
+        "data-structures-ch6-2-slides.md",
+        "data-structures-ch6-2-speaker-notes.md"
+      ],
+      "download_bytes_match": true,
+      "errors": []
+    }
+  }
+}

@@ -95,3 +95,21 @@
 - [三種最小生成樹演算法](comparisons/三種最小生成樹演算法.md)：原圖三法成本99的逐步比較與條件。
 - [60頁逐頁教材](../notes/data-structures/chapter-6-1.md) · [20張簡報](../presentations/data-structures/chapter-6-1/slides.md) · [逐張講稿](../presentations/data-structures/chapter-6-1/speaker-notes.md) · [圖解](../presentations/data-structures/chapter-6-1/diagrams.md)。
 - [網站第六章6-1](../index.html#/data-structures/chapter-6-1/pages/1) · [交付與驗收](../teaching/data-structures/chapter-6-1/delivery.md)。
+
+
+## 資料結構第六章（6-2）
+
+- [6-2來源](sources/src-20261125-ds-ch6-2.md)：39頁完整核對，含Dijkstra、Floyd、AOV拓樸排序與AOE關鍵路徑，保留原稿分歧。
+- [外部有限查證](sources/web-20261125-graph-paths-verification.md)：Cornell、Stanford、Gordon指定段落，未完整匯入。
+- [最短路徑與鬆弛](concepts/最短路徑與鬆弛.md)：dist/found、非負條件、中繼點與負環。
+- [拓樸排序與活動網路](concepts/拓樸排序與活動網路.md)：零入度、計數器、前推max／後推min與浮時。
+- [MST、最短路徑與關鍵路徑比較](comparisons/MST與最短路徑及關鍵路徑.md)：比較不同最佳化目標。
+- [縮短關鍵活動是否一定縮短工期？](questions/縮短關鍵活動是否一定縮短工期.md)：兩條18關鍵路的反例與條件。
+- [39頁逐頁教材](../notes/data-structures/chapter-6-2.md) · [16張簡報](../presentations/data-structures/chapter-6-2/slides.md) · [逐張講稿](../presentations/data-structures/chapter-6-2/speaker-notes.md) · [圖解](../presentations/data-structures/chapter-6-2/diagrams.md)。
+- [網站第六章6-2](../index.html#/data-structures/chapter-6-2/pages/1) · [交付與驗收](../teaching/data-structures/chapter-6-2/delivery.md)。
+
+## 線性代數 Lecture 7
+
+- [正交性來源摘要](sources/src-20261202-ce2005-lecture-7.md) · [MIT 直線投影查證](sources/web-20261202-mit-projections.md)
+- [投影與正交補](concepts/投影與正交補.md)：從垂足的唯一性連到矩陣輸入、輸出端的正交補。
+- [32 頁逐頁筆記](../notes/linear-algebra/lecture-7.md) · [8 張簡報](../presentations/linear-algebra/lecture-7/slides.md) · [逐張講稿](../presentations/linear-algebra/lecture-7/speaker-notes.md) · [網站章節](../index.html#/linear-algebra/lecture-7/pages/1)

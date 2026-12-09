@@ -1,0 +1,82 @@
+{
+  "key": "data-structures/chapter-6-2",
+  "course": "data-structures",
+  "courseName": "資料結構",
+  "courseTag": "COMPUTER SCIENCE · GRAPHS",
+  "courseDescription": "從樹與圖，理解資料的關係、走訪與最佳化。",
+  "unit": "chapter-6-2",
+  "label": "第六章（6-2）",
+  "number": 6.2,
+  "title": "最短路徑、拓樸排序與關鍵路徑",
+  "english": "Shortest Paths, Topological Sort and Critical Paths",
+  "pdf": "raw/pdfs/CH6-2_2026.pdf",
+  "assetBase": "website/assets/data-structures-ch6-2/",
+  "sourceWiki": "wiki/sources/src-20261125-ds-ch6-2.md",
+  "sourceId": "src-20261125-ds-ch6-2",
+  "downloads": "website/downloads/data-structures-ch6-2",
+  "script": "website/lessons/data-structures-ch6-2.js",
+  "diagrams": "graph-paths",
+  "expectedPages": 39,
+  "sources": [
+    {
+      "id": "src-20261125-ds-ch6-2",
+      "pdf": "raw/pdfs/CH6-2_2026.pdf",
+      "pages": 39
+    }
+  ],
+  "groups": [
+    [
+      "單源最短路徑",
+      1,
+      8
+    ],
+    [
+      "全點對最短路徑",
+      9,
+      14
+    ],
+    [
+      "AOV與拓樸排序",
+      15,
+      23
+    ],
+    [
+      "AOE與關鍵路徑",
+      24,
+      29
+    ],
+    [
+      "前推與後推",
+      30,
+      39
+    ]
+  ],
+  "references": [
+    {
+      "title": "資料結構6-2原始PDF",
+      "url": "raw/pdfs/CH6-2_2026.pdf",
+      "detail": "39頁完整核對；作者與授課／發布日未知，保留原稿分歧"
+    },
+    {
+      "title": "Cornell CS2110｜Shortest Paths",
+      "url": "https://courses.cs.cornell.edu/courses/cs2110/2026sp/lectures/lec23/",
+      "detail": "2026-11-25僅Weighted Graphs與Dijkstra’s Invariant；核對非負邊與定案條件，未採Java實作"
+    },
+    {
+      "title": "Stanford CS161｜Lecture13",
+      "url": "https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture13.pdf",
+      "detail": "Jessica Su；僅PDF pp.1–2的1.1.1／1.1.2，Floyd子問題與遞迴；未完整匯入"
+    },
+    {
+      "title": "Gordon CS321｜Graphs and Networks",
+      "url": "https://cs.gordon.edu/courses/cs321/lectures/graphs.html",
+      "detail": "Russell C. Bjork；僅D/E活動排序與排程段落，核對依賴及max/min；查閱2026-11-25"
+    },
+    {
+      "title": "第六章6-1：先備圖表示與走訪",
+      "url": "wiki/sources/src-20261110-ds-ch6-1.md",
+      "detail": "既有本機教材；MST與本單元最短路徑的目標不同"
+    }
+  ],
+  "referenceNote": "39頁全部對應，含圖片式程式與表。矩陣4→2及原圖4→3分開處理；Floyd原final表為中間階段。遞移閉包未提供完整程式，不補造。原碼與補齊的測試版分開；外部連結需連網。"
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-25",
+  "checks": [
+    "Final page4 alternate-source distances and page19 punctuation note synchronized",
+    "Critical activity rows include endpoints/duration in readable text",
+    "Arrowheads fixed in SVG units; both AOE phases retain final values",
+    "1255 and390 diagrams no document overflow; screenshots saved"
+  ],
+  "errors": []
+}

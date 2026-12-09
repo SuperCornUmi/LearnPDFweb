@@ -122,3 +122,26 @@
 - /sample-repo/模擬77個資源全HTTP200，下載實際內容一致；原四個單元頁面／資產／圖解／簡報換張回歸通過。沙箱取消下載後經授權在沙箱外重跑驗證成功，未改安全設定。最後內容修訂另確認p.12圖名及p.51分步解釋，短視窗／手機檢查通過。
 - 檔案／連結與正式頁索引健檢通過；結果見work/src-20261110-ds-ch6-1的browser-results.json、path-results.json、file-results.json、final-content-results.json與reading-progress.json，以及單元model-results.json、c-results.json。範圍、標準、輸入雜湊及限制見manifest／delivery。
 - 無未完成的已提供PDF頁段；未提供6-2及原第四章佇列庫仍列缺口。未上傳、推送或部署，未改寫舊來源與歷史日誌。
+## [2026-11-24] lint | GitHub Pages 閱讀區裁切排查
+
+- 比對公開 GitHub Pages 的 index.html、website/styles.css、website/reader.css、website/app.js，HTTP 均為 200，統一換行後與本機內容雜湊一致。
+- 在全新 Edge 環境以 1280×620 CSS 像素、裝置倍率 1.5 檢查線性代數 Lecture 6 第 62 頁；本機與線上展開／收合的版面尺寸一致，工具列可見、頁碼保留、沒有文件橫向溢出或 JavaScript 錯誤。結果存 work/20261124-reader/audit-results.json。
+- 另以瀏覽器觸控縮放 1.07 重現右側內容超出可視範圍（layout viewport 1280、visual viewport 約 1196）；這是與使用者截圖相近的重現條件，尚未直接讀取使用者分頁狀態，不視為已證實其瀏覽器原因。收合後工具列完全消失尚未重現。
+- 保留原有網站樣式與程式，建議先重設該分頁縮放並強制重新整理；未修改教材、原始 PDF 或線上部署。初次一般沙箱 Edge 啟動失敗，經允許在沙箱外執行後完成檢查。
+
+
+
+## [2026-11-25] ingest | 資料結構第六章（6-2）：最短路徑、拓樸排序與關鍵路徑
+
+- 依AGENTS與統一標準1.1先讀索引／總覽／近期日誌與6-1教材。從Downloads複製CH6-2_2026.pdf至raw/pdfs，原檔／保存檔／metadata的SHA-256一致；來源src-20261125-ds-ch6-2，未知作者與授課／發布日不猜測。
+- 完整讀取實體39頁，pypdf文字、39張Poppler JPEG／WebP、四張聯絡表與放大頁核對存work/src-20261125-ds-ch6-2；圖片式C程式、公式、Floyd與AOE表均另外視覺閱讀。逐頁實質核對項目保存reading-progress.json，無未讀頁段。
+- 新增來源摘要、外部有限查證、最短路徑／鬆弛、拓樸／活動網路、MST／最短／關鍵路徑比較及多關鍵路縮工期問答。Cornell、Stanford、Gordon僅採指定已讀段落，紀錄raw/web與Wiki；未上傳私人PDF。更新索引、總覽、資料結構主題及6-1／DFS／MST的雙向連結。
+- 完成39頁notes與網站翻譯／具體講解、16張簡報及逐張講稿、自製封面、四類狀態追蹤與關鍵活動圖。原矩陣4→2與圖4→3成本30分版本、原Floyd final中間表另給完整終態；列明負環語意、typedef缺漏、哨兵、n−2輪及count覆寫。原PDF不動，不補造未提供的遞移閉包程式。
+- 模型以原六點兩版本／六來源、三點Floyd、120張非負圖及40張負邊DAG、64張四點DAG、兩組十五門課序列、全部AOE完整路線交叉驗算。C11／GCC在Wall/Wextra/Werror/pedantic下補齊版編譯執行通過，含不可達／0權／單點、環／孤立／空拓樸與十一浮時；修改範圍見c-results與harness，非原片段獨立編譯。
+- Chrome實際驗收39張影像／來源頁碼、收合位置與偏好、連續獨立滾輪、頁碼同步／跳轉、目錄／搜尋、鍵盤／放大、16張連點位置／全螢幕、筆記／Markdown／實際下載與列印。四類互動終態及重設／上一步通過。
+- 1882×960、1255×640、390×844、768×900各模式無文件橫向溢出或投影片裁切；截圖已檢視。五個既有單元頁面、圖解、簡報回歸通過，無瀏覽器錯誤。/sample-repo/模擬59個本地資源全200，簡報／講稿下載位元組一致；檔案連結、索引與雜湊健檢通過。
+- 證據見work/src-20261125-ds-ch6-2的browser-results、path-results、file-results、reading-progress及teaching/data-structures/chapter-6-2的model-results、c-results、manifest、delivery。共用閱讀區樣式未變；原稿分歧及未附先備依賴保留限制。本機已整合，未推送、上傳或部署。
+
+## [2026-12-02] ingest | CE2005 Lecture 7 正交性
+
+保存並比對原始 PDF，逐一核對實體頁 1–32 與圖中公式，建立來源摘要、投影與正交補概念及 MIT 有限查證。更新線性代數主題、矩陣子空間、索引與總覽。製作 32 頁筆記、8 張簡報與講稿及直線投影圖解。原大綱後三項在檔內只有預告。詳見[單元交付紀錄](../teaching/linear-algebra/lecture-7/delivery.md)。

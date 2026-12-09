@@ -1,0 +1,158 @@
+[
+  {
+    "page": 1,
+    "text": "          Shortest Paths (1/14)\n▪ which path is the shortest?"
+  },
+  {
+    "page": 2,
+    "text": "                   Shortest Paths (2/14)\nSingle source/All destinations:\n     ▪  nonnegative edge cost\n     ▪  Single source V0\n\n                                               45\n\n\n                              50                                         10\n                   V0                         V1                          V4\n\n\n             20         10        15               20            35            30\n\n                                  15                                   3\n                   V2                         V3                         V5"
+  },
+  {
+    "page": 3,
+    "text": "                Shortest Paths (3/14)\nSingle source/All destinations:\n    ▪  dist[w]: the length of shortest path starting from\n       source v0, ending at w.\n\n\n\n\n\n\n                                        45\n                       V        50                      10VV\n                         0               1                4\n\n                   20      10      15          20       35        30\n                       V2       15                       3VV\n                                         3                5"
+  },
+  {
+    "page": 4,
+    "text": "                Shortest Paths (4/14)\nSingle source/All destinations:\n    ▪  cost[i, j]: cost of edge (i,j)\n\n      int cost[ ][MAX_VERTICES]=\n      {        {   0,   50,   10, 1000,   45, 1000},\n               {1000,    0,   15, 1000,   10, 1000},\n               {  20, 1000,    0,   15, 1000, 1000},\n               {1000,   20, 1000,    0,   35, 1000},\n               {1000, 1000,   30, 1000,    0, 1000},\n               {1000, 1000, 1000,    3, 1000,    0}};\n\n                                     45\n                     V        50                      10VV\n                       0               1               4\n\n                20      10      15          20       35        30\n                     V2       15                       3VV\n                                       3               5"
+  },
+  {
+    "page": 5,
+    "text": "             Shortest Paths (5/14)\nSingle source/All destinations:\n   ▪ found: the set of vertices which the shortest paths\n     go through\n\n\n\n\n\n\n\n                                 [0][1][2][3][4][5]\n                         found:"
+  },
+  {
+    "page": 6,
+    "text": "▪  Single Source {                       {   0,   50,   10, 1000,   45, 1000},\n                                         {1000,    0,   15, 1000,   10, 1000},\n   Shortest Paths                        {  20, 1000,    0,   15, 1000, 1000},\n                                         {1000,   20, 1000,    0,   35, 1000},\n   Program (v0=0)                        {1000, 1000,   30, 1000,    0, 1000},\n                                         {1000, 1000, 1000,    3, 1000,    0};\n\n                   [0]      [1]       [2]       [3]      [4]       [5] found:\n\n                                                                       [0][1][2][3][4][5]\n         dist:        0     5045   10   100025   45    1000\n\n                                               45\n\n\n                               50                                         10\n                    V0                         V1                         V4\n\n\n              20         10        15               20            35            30\n\n                                  15                                   3\n                    V2                        V3                         V5"
+  },
+  {
+    "page": 7,
+    "text": "        Shortest Paths (7/14)\n▪ Choosing the least cost edge"
+  },
+  {
+    "page": 8,
+    "text": "▪  Single Source Shortest Paths Program (v=0)\n                                                                                 found:\n\n                                                                                 [0][1][2][3][4][5]\n\n                                                                         45\n                                                         V        50                      10VV\n                                                           0               1               4\n\n                                                     20      10      15          20       35        30\n                                                         V       15                       3VV\n                                                           2               3               5\n                                           dist:       0      5045   10   100025   45    1000\n\n                                                                              i: 1230\n                                                                             u:  2314\n                                                                             w:  012345"
+  },
+  {
+    "page": 9,
+    "text": "           Shortest Paths (9/14)\n▪ All Pairs Shortest Paths\n   ▪  we could solve this problem using shortestpath     with\n      each of the vertices in V(G) as the source. (O(n3))"
+  },
+  {
+    "page": 10,
+    "text": "          Shortest Paths (10/14)\n▪  Graph with Negative Cycle\n    ▪ The length of the shortest path from vertex 0 to vertex\n      2 is -\n\n               -2\n          0    1       1     1       2\n\n\n            (a) Directed graph                              (b) cost\n\n                    0, 1, 0, 1, 0, 1, …, 0, 1, 2"
+  },
+  {
+    "page": 11,
+    "text": "ALL Pair Shortest Paths (11/14)\n\n▪ Dynamic programming method.\n   ▪  Let Ak[i][j] be the cost of shortest path from itoj,using\n      only those intermediate vertices with an index      k.\n\n\n\n\n\n             i             k                 j"
+  },
+  {
+    "page": 12,
+    "text": "          Shortest Paths (12/14)\n▪  Algorithm concept\n    ▪ begin with the matrix A-1      and successively generated\n      the matrices A-1, A0, A2, …, An\n    ▪ A-1[i][j]=cost[i][j]\n    ▪ Calculate the A0, A1, A2, ..., An-1    from A-1   iteratively\n    ▪ Ak[i][j]=min{Ak-1[i][j], Ak-1[i][k]+Ak-1[k][j]}, k>=0\n\n\n\n\n                                   k-1\n                i      k-1      k          k-1       j"
+  },
+  {
+    "page": 13,
+    "text": " Shortest Paths (13/14)\n▪  All pairs shortest paths program\n cost:                              6                   final distance:\n\n     0     4    11            V0        V1                 0     4     11\n     6     0     2                  4                      6     0     2\n     3  1000     0          3  11          2               3  1000     0\n                                   V                           7\n                                     2\n  K     0\n  I     012\n  J     201\n        10201\n\n                dist[i][j] < dist[i][k] + dist[k][j] ????"
+  },
+  {
+    "page": 14,
+    "text": "                                                            final distance:\n   Shortest Paths (14/14)                                      0     4    11\n  ▪  All pairs shortest paths program                          6     0     2\n                                                               3  10007    0\ncost:\n   0     4    11\n   6     0     2\n   3  1000     0\n\nK     0\nI     01\n      2\nJ     12010201\n       6\n V0    4   V1\n3  11          2\n       V2"
+  },
+  {
+    "page": 15,
+    "text": "            Topological Sorts (1/19)\n▪ Activity on vertex (AOV) networks\n   ▪  A project can be divided into several subprojects called\n      activities.\n   ▪  The successful completion of these activities results in the\n      completion of the entire project"
+  },
+  {
+    "page": 16,
+    "text": "          Topological Sorts (2/19)\n▪  Activity on vertex (AOV) networks\n    ▪ Example: A student working toward a degree in computer\n      science must complete courses C1-C15 successful\n\n\n\nC1, C2, C4, C5, C3, C6, C8, C7,\nC10, C13, C12, C14, C15, C11, C9\n\n\n\n\n\n\n\n\n\n                                                  C4, C5, C2, C1, C6, C3,\n                                                  C8, C15, C7, C9, C10,\n                                                  C11, C13, C12, C14"
+  },
+  {
+    "page": 17,
+    "text": "          Topological Sorts (3/19)\nActivity On Vertex (AOV) Network:\n    ▪ a directed graph\n    ▪ vertices   represent    activities\n    ▪ edges    represent precedence        relations between\n      activities.\n        ▪ predecessor (successor):\n          vertex iis a predecessor of vertex j iff there is a directed path\n          from i to j.  jis a successor of i."
+  },
+  {
+    "page": 18,
+    "text": "Topological Sorts (4/19)\n\n                      V1\n\n\n       V0           V2           V4\n\n\n\n                   V3            V5\n\n\n                       Topological sort:\n                       v0 v3v2v5 v1v4"
+  },
+  {
+    "page": 19,
+    "text": "        Topological Sorts (6/19)\n\n▪  data representation\n\n      typedef     struct  node *node_pointer;\n      typedef     struct  node {\n                  intvertex;\n                  node_pointer     link;\n                  }\n      typedef    struct {\n                  intcount;                         decide whether a vertex\n                  node_pointer     link;            has any predecessors\n                  } hdnodes;\n      hdnodes     graph[max_vertices];"
+  },
+  {
+    "page": 20,
+    "text": "         Topological Sorts (7/19)\n\n\n\n          0\n          1\n          1\n\n          1\n          3     null                                        V\n                                                             1\n          2     null\n\nthe in-degree of that vertex                    V0        V2        V4\n\n\n\n                                                         V3         V5"
+  },
+  {
+    "page": 21,
+    "text": "▪ Topological sort Program (8/19)\n\n\n\n\n        headnode                                            V\n               V0 V1 V2 V3 V4 V5                              1\n        count -1 -01 01 02 -2101101\n               0  1  1  1  3  2\n          link\n         node                                  V0         V2         V4\n               1  4   4  5\n\n               2      5  4     ptr\n                                                         V3          V5\n               3\n\n\n                                          Time complexity: O(n+e)"
+  },
+  {
+    "page": 22,
+    "text": "▪  Topological\n   sort Program\n\n\nheadnode                                                             V1\n       V0 V1 V2  V3 V4 V5\ncount -1 -01 01  02-2101101\n       0  1  1   1  3  2                                   V0      V2       V4\n link\n\n node  1   4  4  5                                                 V        V\n                                                                    3        5\n\n       2      5  4\n\n\n       3"
+  },
+  {
+    "page": 23,
+    "text": "▪  Topological\n   sort Program\n\n\nheadnode                                                          V1\n      V0  V1 V2 V3 V4 V5\ncount -1 -01 01 02-2101101\n      0   1  1  1  3  2                                  V0      V2      V4\n link\n\n node  1  4  4   5                                              V        V\n                                                                  3       5\n\n       2     5   4     ptr\n\n\n       3\ntop:  ---023215114111j:325140k:1235454\noutput:\n v0  v3 v2  v5  v1  v4\n                                               Time complexity: O(n+e)"
+  },
+  {
+    "page": 24,
+    "text": "               Topological Sorts (11/19)\n▪ An AOE network\n   ▪  directed edge: activities\n   ▪  vertex: events which signal the completion\n      of certain activities\n   ▪  number: associated with each edge (activity) is the\n      time  required to perform the activity"
+  },
+  {
+    "page": 25,
+    "text": "            Topological Sorts (12/19)\n▪ An AOE network"
+  },
+  {
+    "page": 26,
+    "text": "           Topological Sorts (13/19)\n▪  Application of AOE Network\n    ▪ Evaluate performance\n        ▪ minimum amount of time\n        ▪ activity whose duration time should be shortened\n        ▪ …\n    ▪ Critical path\n        ▪ a path that has the longest length\n        ▪ minimum time required to complete the project"
+  },
+  {
+    "page": 27,
+    "text": "        Topological Sorts (14/19)\n▪ Critical path    v0, v1, v4, v6, v8or v0, v1, v4, v7, v8"
+  },
+  {
+    "page": 28,
+    "text": "           Topological Sorts (15/19)\n▪ early(i): Earliest activity time,\n              i.e., earliest start time of activity ai  (edge i)\n▪ late(i): Latest activity time,\n▪           i.e., latest start time of activity ai\n▪ late(i)-early(i)\n    ▪  measure of how critical an activity is (ex. late(5)-early(5)=8-5=3)\n▪ Critical activity\n    ▪  an activity for which early(i)=late(i) (ex. early(7)=late(7))"
+  },
+  {
+    "page": 29,
+    "text": "               Topological Sorts (16/19)\n▪  (cont’d)\n    ▪  earliest[j]:\n       earliest event occurrence time for event j           (vertex j)\n    ▪  latest[j]:\n       latest event occurrence time for event j           (vertex j) in the\n       network\n    ▪  If activity ai is represented by edge <k, j>\n        ▪ early(i) = earliest[k]\n        ▪ late(i) =latest[j] -duration of activity ai\n                         v             ai           v\n                           k                         j\n    ▪  We compute the times earliest[j] and latest[j] in two stages:\n       a forward    stage and a backward         stage"
+  },
+  {
+    "page": 30,
+    "text": "          Topological Sorts (17/19)\n▪ Earliest Times\n   ▪  earliest[0] = 0 and\n\n\n      where P(j) is the set of immediate predecessors of j\n\n                         vi1\n\n\n                         vi2               v\n                          .                 j\n                          .\n                          .\n                          .\n                         vin                    forward stage"
+  },
+  {
+    "page": 31,
+    "text": ""
+  },
+  {
+    "page": 32,
+    "text": ""
+  },
+  {
+    "page": 33,
+    "text": "▪ Calculation of Earliest Times (cont’d)\n\n       0\n\n       1\n\n       1\n\n       1\n\n       2\n\n       1\n\n       1\n\n       2\n\n       2  Null"
+  },
+  {
+    "page": 34,
+    "text": "                                           ▪   Calculation of Earliest\n0                                              Times (cont’d)\n1\n1                              for (ptr=graph[j].link;ptr;ptr=ptr->link){\n1                                       k=ptr->vertex;\n                                        graph[k].count--;\n2                                       if(!graph[k].count){\n1                                                graph[k].count=top;\n1                                                top=k;}\n                                        if(earliest[k]<\n2                                                earliest[j]+ptr->duration)\n2 Null                                           earliest[k] =\n                                                 earliest[j]+ptr->duration;\n                               }"
+  },
+  {
+    "page": 35,
+    "text": "             Topological Sorts (22/19)\n▪ latest times\n   ▪  latest[n-1] = earliest[n-1]  and\n\n\n\n      where S(j) is the set of vertices adjacent from vertex j\n\n\n                                            vi1\n\n                          vj                vi2\n                                              .\n            backward stage                    .\n                                              .\n                                             vin"
+  },
+  {
+    "page": 36,
+    "text": "8"
+  },
+  {
+    "page": 37,
+    "text": "  ▪  Calculation of latest\n     Times (cont’d)\nfor (ptr=graph[j].link;ptr;\n    ptr=ptr->link){\n    k=ptr->vertex;\n    graph[k].count--;\n    if(!graph[k].count){\n         graph[k].count=top;\n         top=k;}\n    if(latest[k]>\n         latest[j]-ptr->duration)\n         latest[k] =\n         latest[j]-ptr->duration;\n}"
+  },
+  {
+    "page": 38,
+    "text": ""
+  },
+  {
+    "page": 39,
+    "text": ""
+  }
+]

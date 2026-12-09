@@ -7,6 +7,9 @@ standard_version=re.search(r'^standard_version: "([^"]+)"$',standard_text,re.M).
 unit=Path(sys.argv[1]).resolve()
 assert unit.is_relative_to(ROOT/'teaching')
 meta=json.loads((unit/'config.json').read_text(encoding='utf-8'))
+external_id=meta.get('externalId','web-20261104-mit-coordinates-spaces')
+created=meta.get('created','2026-11-03')
+updated=meta.get('updated','2026-11-04')
 pages=[]
 for n,line in enumerate((unit/'pages.txt').read_text(encoding='utf-8').strip().splitlines(),1):
     fields=line.split('｜')
@@ -26,10 +29,10 @@ intro=f'''---
 title: "{meta['courseName']} {meta['label']}：{meta['title']}"
 course: {course}
 unit: {slug}
-created: 2026-11-03
-updated: 2026-11-04
+created: {created}
+updated: {updated}
 standard_version: "{standard_version}"
-source_ids: [{meta['sourceId']}, web-20261104-mit-coordinates-spaces]
+source_ids: [{meta['sourceId']}, {external_id}]
 coverage: "PDF pp. 1–{len(pages)}；每頁翻譯與講解，必要時補充"
 ---
 
@@ -65,23 +68,24 @@ for p in pages:
 refs='## 參考文獻\n\n### 已使用並納入 Wiki\n\n'
 for r in meta['references']:
     refs+=f'- [{r["title"]}]({r["url"] if "://" in r["url"] else "../../"+r["url"]})：{r["detail"]}。\n'
-refs+='\n外部來源使用範圍與交叉核對見 [Wiki 查證](../../wiki/sources/web-20261104-mit-coordinates-spaces.md)。\n\n### 延伸閱讀／待完整匯入\n\nMIT 逐字稿其餘頁與影片尚未完整匯入，本教材不使用未讀內容。\n'
+refs+=f'\n外部來源使用範圍與交叉核對見 [Wiki 查證](../../wiki/sources/{external_id}.md)。\n\n### 延伸閱讀／待完整匯入\n\n{meta.get("furtherReading","MIT 逐字稿其餘頁與影片尚未完整匯入，本教材不使用未讀內容。")}\n'
 notes=intro+toc+'\n\n'+'\n'.join(body)+'\n'+refs
-(notes_dir/(slug+'.md')).write_text(notes,encoding='utf-8')
+(notes_dir/(slug+'.md')).write_bytes(notes.encode("utf-8"))
 deck=f'# {meta["label"]}：{meta["title"]}｜精簡簡報\n\n依對應 notes 提煉，共 {len(slides)} 張，並非每個 PDF 頁面一張。\n\n'
 speaker=f'# {meta["label"]}｜逐張講解稿\n\n對應 {len(slides)} 張精簡簡報，完整逐頁講解另見 notes。\n\n'
 for s in slides:
     deck+=f'## 投影片 {s["number"]}｜{s["title"]}\n\n'+'\n'.join('- '+b for b in s['bullets'])+f'\n\n依據：PDF pp. {s["refs"]}；notes 對應頁段。\n\n'
     speaker+=f'## 投影片 {s["number"]}｜{s["title"]}\n\n{s["speaker"]}\n\n回查：PDF pp. {s["refs"]}。\n\n'
-(deck_dir/'slides.md').write_text(deck,encoding='utf-8')
-(deck_dir/'speaker-notes.md').write_text(speaker,encoding='utf-8')
+(deck_dir/'slides.md').write_bytes(deck.encode("utf-8"))
+(deck_dir/'speaker-notes.md').write_bytes(speaker.encode("utf-8"))
 for name,text in [('notes',notes),('slides',deck),('speaker-notes',speaker)]:
-    (downloads/(slug+'-'+name+'.md')).write_text(text,encoding='utf-8')
+    (downloads/(slug+'-'+name+'.md')).write_bytes(text.encode("utf-8"))
 data=dict(meta=meta,pages=pages,slides=slides,notes=notes,references=meta['references'])
+data['downloadTexts']={'notes':notes,'slides':deck,'speaker-notes':speaker}
 (unit/'lesson.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 js='window.LESSONS=window.LESSONS||{};window.LESSONS['+json.dumps(meta['key'])+']='+json.dumps(data,ensure_ascii=False)+';\n'
 (ROOT/meta['script']).write_text(js,encoding='utf-8')
-manifest=dict(standard_version=standard_version,course=course,unit=slug,updated='2026-11-04',pdf_pages=len(pages),slides=len(slides),source_ids=[meta['sourceId'],'web-20261104-mit-coordinates-spaces'],inputs={})
+manifest=dict(standard_version=standard_version,course=course,unit=slug,updated=updated,pdf_pages=len(pages),slides=len(slides),source_ids=[meta['sourceId'],external_id],inputs={})
 for p in [unit/'pages.txt',unit/'slides.txt',unit/'config.json',ROOT/meta['pdf']]+list((ROOT/'wiki').rglob('*.md')):
     manifest['inputs'][p.relative_to(ROOT).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
 (unit/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')

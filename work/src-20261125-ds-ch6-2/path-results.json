@@ -1,0 +1,11 @@
+{
+  "mount": "/sample-repo/",
+  "local_resources": 59,
+  "all_status_200": true,
+  "downloads": [
+    "data-structures-ch6-2-slides.md",
+    "data-structures-ch6-2-speaker-notes.md"
+  ],
+  "download_bytes_match": true,
+  "errors": []
+}

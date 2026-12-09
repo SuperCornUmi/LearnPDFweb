@@ -1,0 +1,62 @@
+{
+  "key": "linear-algebra/lecture-7",
+  "course": "linear-algebra",
+  "courseName": "線性代數",
+  "unit": "lecture-7",
+  "label": "Lecture 7",
+  "number": 7,
+  "title": "正交性：投影與正交補",
+  "english": "Orthogonality",
+  "pdf": "raw/pdfs/CE2005_Lecture_7.pdf",
+  "assetBase": "website/assets/lecture7/",
+  "sourceWiki": "wiki/sources/src-20261202-ce2005-lecture-7.md",
+  "sourceId": "src-20261202-ce2005-lecture-7",
+  "downloads": "website/downloads/lecture-7",
+  "script": "website/lessons/lecture-7.js",
+  "groups": [
+    [
+      "導讀",
+      1,
+      4
+    ],
+    [
+      "內積與角度",
+      5,
+      14
+    ],
+    [
+      "投影、平面與距離",
+      15,
+      21
+    ],
+    [
+      "正交子空間",
+      22,
+      28
+    ],
+    [
+      "基本子空間定理",
+      29,
+      32
+    ]
+  ],
+  "diagrams": "orthogonality",
+  "expectedPages": 32,
+  "created": "2026-12-02",
+  "updated": "2026-12-02",
+  "externalId": "web-20261202-mit-projections",
+  "references": [
+    {
+      "title": "CE2005 Lecture 7｜原始 PDF",
+      "url": "raw/pdfs/CE2005_Lecture_7.pdf",
+      "detail": "鍾佳儒，2026-12-02，32 頁"
+    },
+    {
+      "title": "MIT｜Projections onto subspaces",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+      "detail": "採用 PDF p. 1 直線投影段，查閱日 2026-12-02"
+    }
+  ],
+  "referenceNote": "已完整涵蓋原檔 32 頁。最小平方、正交規一基底、QR 與正交多項式只出現在目標與大綱。",
+  "furtherReading": "本次只採 MIT 摘要第 1 頁直線投影段。其餘段落可作後續延伸閱讀。"
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-25",
+  "compiler": "gcc (Rev3, Built by MSYS2 project) 16.2.0",
+  "flags": [
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic"
+  ],
+  "result": "PASS: both six-vertex variants/all sources; unreachable, zero and single vertex; Floyd/negative DAG; stack topological/cycle/isolated/empty; AOE E/L and 11 slacks",
+  "scope": "補齊型別及安全檢查的教學整合版；非未修改原片段的獨立編譯"
+}

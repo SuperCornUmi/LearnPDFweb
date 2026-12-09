@@ -1,0 +1,351 @@
+{
+  "source_id": "src-20261125-ds-ch6-2",
+  "read_text_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "contact_sheet_visual_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "full_size_visual_pages": [
+    4,
+    7,
+    8,
+    10,
+    12,
+    14,
+    16,
+    19,
+    22,
+    23,
+    25,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "unread_pages": [],
+  "page_review": [
+    {
+      "page": 1,
+      "review": "原提問與網路圖無權重答案；自製封面保留提問",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 2,
+      "review": "六點箭頭／十一邊與非負／來源0；4→3圖與後頁矩陣分開",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 3,
+      "review": "dist定義及六個初值，區分暫定／定案與1000",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 4,
+      "review": "完整六乘六矩陣轉錄，30欄位分歧，非對稱讀法",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 5,
+      "review": "found圖格與文字定義釐清，非路線清單",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 6,
+      "review": "疊印50→45、1000→25還原各輪與同分順序",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 7,
+      "review": "圖片choose完整轉錄，min/minpos/INT_MAX/回−1邊界",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 8,
+      "review": "圖片主函式完整轉錄，初始化／n−2／兩層鬆弛，追蹤與前提",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 9,
+      "review": "重複n次單源O(n³)，非負前提仍保留",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 10,
+      "review": "負環箭頭、矩陣、重複序列與無下界語意",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 11,
+      "review": "Aᵏ子問題、端點／中繼點與索引語意",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 12,
+      "review": "遞迴公式、圖中k−1兩段、序列漏印與終階",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 13,
+      "review": "三點圖、cost、k0更新7及原比較提問反向",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 14,
+      "review": "圖片allcosts完整轉錄、k外層、真正終態與原final中間表",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 15,
+      "review": "AOV活動／專案原三項文字與依賴模型",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 16,
+      "review": "十五門課所有邊、兩組原序列；逐邊模型核對",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 17,
+      "review": "有向／點活動／邊優先與predecessor可含間接路徑",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 18,
+      "review": "六點八邊與原拓樸序；堆疊次序推導",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 19,
+      "review": "型別／欄位完整轉錄，缺別名／分號及常數釐清",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 20,
+      "review": "六個入度／全部出鏈與鏈順序",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 21,
+      "review": "count疊印／ptr／O(n+e)；count改存棧鏈",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 22,
+      "review": "完整topsort核心與函式宣告／出棧／消邊／失敗／破壞性",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 23,
+      "review": "同程式框選、原輸出／topjk疊印以確定狀態拆解",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 24,
+      "review": "AOE邊／點／時間三項定義，與AOV區分",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 25,
+      "review": "九點十一活動方向／工期、五個事件解釋表",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 26,
+      "review": "績效／最少工期／縮活動／最長路三項與條件",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 27,
+      "review": "兩條原關鍵路與各18，另算非關鍵路",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 28,
+      "review": "early/late／差值／a5與a7例，邊索引",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 29,
+      "review": "earliest/latest事件定義、兩活動公式與兩階段",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 30,
+      "review": "max公式及P(j)、forward圖，多前驅須全部滿足",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 31,
+      "review": "前推初始／0／3／5三列所有E與Stack值",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 32,
+      "review": "前推2／1／4／7／6各列所有E與Stack值、終點18",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 33,
+      "review": "含duration的全部鄰接鏈與入度，總11驗算",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 34,
+      "review": "內層C、完整前推表、max必須每邊更新與缺外層前提",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 35,
+      "review": "後推初值／min公式／S(j)方向／單終點條件",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 36,
+      "review": "後推初始至3所有L與Stack，8疊印格釐清",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 37,
+      "review": "反向鏈全轉錄、count為原出度、程式、完整後推表",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 38,
+      "review": "事件E/L與十一活動early/late完整保留、逐邊代入",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    },
+    {
+      "page": 39,
+      "review": "五欄十一活動浮時／yes-no表完整保留、兩路結論",
+      "translation_complete": true,
+      "explanation_reviewed": true
+    }
+  ],
+  "extraction": "pypdf layout + Poppler1600px；圖片式程式／表另視覺核對，不把擷取當獨立證據",
+  "limitations": [
+    "Matrix/picture30-edge conflict retained separately",
+    "Original C snippets lack complete build environment; harness modifications explicit",
+    "No separate transitive-closure program in provided PDF"
+  ]
+}

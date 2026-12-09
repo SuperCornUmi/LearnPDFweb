@@ -1,0 +1,785 @@
+                CE2005
+       Linear Algebra
+
+             Orthogonality
+
+              Chia-Ru Chung  鍾佳儒
+Department of Computer Science and Information Engineering
+              National Central University
+                  2December 2026  Intended Learning Outcomes
+
+
+By the end of this lecture, you should be able to:
+    • Use the scalar product to find scalar and vector projections and the orthogonal
+      complement of a subspace of ℝⁿ.
+    • Find a least squares solution using the normal equations, check its residual, and
+      determine when the solution is unique.
+    • Use an inner product to check that a set is orthonormal. Use an orthonormal basis
+      to find the projection of a vector onto a subspace.
+    • Use Gram–Schmidt to obtain a QR factorization, solve a least squares
+    • problem by back substitution, and           construct orthogonal polynomials.
+
+
+
+                            CE2005 Linear Algebra: Orthogonality                       Chia-Ru Chung (NCU CSIE) 2Outline
+
+
+ 1    How Are Projections and Orthogonal Complements Found?
+
+
+ 2    When Is a Least Squares Solution Unique?
+
+
+ 3    How Do Orthonormal Bases Determine Projections?
+
+
+ 4    How Does Gram–Schmidt Give QR Factors and Orthogonal
+      Polynomials?
+
+
+                      CE2005 Linear Algebra: Orthogonality                 Chia-Ru Chung (NCU CSIE)3     How Are Projections and
+Orthogonal Complements Found?  Orthogonality and the Closest Point
+
+
+• Let a line pass through the origin O, and            let Q be a point outside the line.
+  Which point P on the line is closest to Q?
+• Write v for the vector from O to Q, and p for
+  the vector from O to P. At the closest point,
+  v−p is perpendicular to the line.
+• The same question will recur for a vector and
+  a subspace, a data set and a fitted line,
+  and a function and an approximating polynomial.
+
+
+                           CE2005 Linear Algebra: Orthogonality                     Chia-Ru Chung (NCU CSIE)5  The Scalar Product in ℝⁿ
+
+• The scalar product          of two n×1 matrices x          and y   is the 1×1 matrix xTy, or         simply
+  regarded as a real number. That is, if x             = (x1, x2, …, xn)T      and y   = (y1, y2, …, yn)T,
+
+  then
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            CE2005 Linear Algebra: Orthogonality                       Chia-Ru Chung (NCU CSIE)  6  Example 1. The Scalar Product in ℝⁿ
+
+
+
+
+
+
+
+
+
+
+
+• Regard the vectors x and y in ℝⁿ as n ×              1 matrices.
+  Their scalar product is the 1 ×          1 matrix xᵀy,
+  which can be regarded as a real number.
+
+
+                           CE2005 Linear Algebra: Orthogonality                      Chia-Ru Chung (NCU CSIE)7  The Scalar Product in ℝ² and ℝ³
+
+• Vectors in ℝ2     and ℝ3 can be represented by directed line segments.
+  The Euclidean length of x          is ∥x∥   = (xTx)1/2.
+
+• For vectors x, y     in either space, the distance between them is               ∥x−y∥.
+  It is the length of the segment joining their terminal points.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                      Chia-Ru Chung (NCU CSIE) 8  Example 2
+
+
+• If                                 , then the distance between x                        and y      is given by
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                   CE2005 Linear Algebra: Orthogonality                                     Chia-Ru Chung (NCU CSIE)        9  Theorem 5.1.1: The Angle between Two Vectors
+
+If x and y  are nonzero vectors in ℝ2        or ℝ3  and θ is the angle between them, then
+
+
+      Proof
+      The law of cosines gives the first expression below.
+      Expanding (y−x)T(y−x)         gives the second.
+
+
+
+
+      Equating the two expressions gives the theorem.
+
+
+                         CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)10  Unit Vectors and the Angle Between Them
+
+
+• If x is a nonzero vector, then we can form the unit vector                 u of x  as
+
+
+• If x and y   are two nonzero vectors, u         and v   are the unit vectors of x      and y:
+
+
+
+
+  then the angle      between x     and y   is
+
+
+
+
+
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                    Chia-Ru Chung (NCU CSIE)11  Example 3
+
+
+• If                                 , then the directions of these two vectors are given by the
+  unit vectors:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                  CE2005 Linear Algebra: Orthogonality                                   Chia-Ru Chung (NCU CSIE)      12  Corollary 5.1.2: Cauchy–Schwarz Inequality
+
+If x and y  are vectors in either ℝ2      or ℝ3, then
+
+                                                   |xTy|   ||x|| ||y||
+
+with equality holding if and only if one of the vectors is 0 or one vector is a multiple of the other.
+
+
+       Proof. If one vector is zero, both sides equal zero.
+       For two nonzero vectors, Theorem 5.1.1 gives |xTy| = ∥x∥                 ∥y∥  |cosθ|.
+       Since |cosθ| ≤ 1, the inequality follows.
+       Equality occurs for nonzero vectors exactly when cosθ = ±1. They point in the
+       same or opposite directions, so one is a multiple of the other.
+
+
+
+
+                              CE2005 Linear Algebra: Orthogonality                           Chia-Ru Chung (NCU CSIE)   13  Orthogonal Vectors
+
+The vectors x      and y   are in ℝ2   (or ℝ3) are said to be orthogonal             if xTy  = 0.
+
+
+• For nonzero vectors, this is equivalent to a right angle.
+Example 4. Each of the following scalar products is zero.
+    (a) In ℝ2, 0Ty     = 0 for every vector y.
+    (b) In ℝ2, (3,2)(−4,6)T       = −12+12 = 0.
+    (c) In ℝ3, (2,−3,1)(1,1,1)T        = 2−3+1 = 0.
+
+
+
+
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                       Chia-Ru Chung (NCU CSIE)14  Scalar and Vector Projections
+
+• Let x, y   be nonzero vectors in ℝ2         or ℝ3.
+
+  Write x   = p + z,    where p    lies along y     and z   is perpendicular to y.
+  Set u = y/∥y∥     and p    = αu.
+• The scalar projection of x         onto y   is
+
+
+• The vector projection of x         onto y    is
+
+
+
+
+
+
+
+
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                      Chia-Ru Chung (NCU CSIE) 15  Example 5: The Closest Point on a Line
+
+
+• Find the point Q       on the line y    = 1/3 x    that is closest to the point (1, 4).
+  Determine the coordinates of Q.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            CE2005 Linear Algebra: Orthogonality                       Chia-Ru Chung (NCU CSIE)16  A Plane and Its Normal Vector
+
+
+• If P1  and P2   are two points in 3-space,
+  we will denote the vector from P1            to P2  by
+• If N  is a nonzero vector and P0         is a fixed point, the set of points P         such that         is
+  orthogonal to N      forms a plane        in 3-space that passes through P0. The vector N                and
+  the plane     are said to be normal        to each other. A point P        = (x, y, z) will lie on      if and
+  only if
+
+
+  If N  = (a, b, c)T   and P0   = (x0, y0, z0), the above equation can be written as
+                  a(x  – x0) + b(y   –  y0) + c(z  –  z0) = 0
+
+
+
+                             CE2005 Linear Algebra: Orthogonality                         Chia-Ru Chung (NCU CSIE)  17  Example 6
+
+
+Find the equation of the plane passing through the point (2, –1, 3) and normal to
+the vector N       = (2, 3, 4)T.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                               CE2005 Linear Algebra: Orthogonality                             Chia-Ru Chung (NCU CSIE)   18  Example 7: The Plane through Three Points
+
+
+Find the equation of the plane that passes through the points
+                         P1  = (1, 1, 2), P2   = (2, 3, 3),  P3    = (3, –3, 3)
+
+• The vectors from P1        to the other two points lie in the plane.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+•
+• The cross product gives a vector perpendicular to both.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+•
+• Using P1    and this normal gives the plane 6(x−1)+(y−1)−8(z−2) = 0.
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                     Chia-Ru Chung (NCU CSIE)19  Example 8: The Distance from a Point to a Plane
+
+
+Find the distance from the point (2, 0 ,0) to the plane x + 2y + 2z                 = 0.
+
+
+• The plane equation: x       + 2y   + 2z  = 0
+     1(x –  0) + 2(y   – 0) + 2(z   – 0) = 0
+  So, N   = (1, 2, 2)T   and P0   = (0, 0, 0)
+  Let  v  = (2, 0, 0)T
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                     Chia-Ru Chung (NCU CSIE)20  The Length of a Cross Product
+
+• For nonzero x,y      in ℝ3   with angle θ,
+  substitute the formula for cosθ         into sin2θ    = 1−cos2θ.
+
+
+• Expanding the right side gives the sum of the squares of the three components                          of
+  the cross product.
+
+
+• Since 0 ≤ θ    ≤ π, taking square roots gives ∥x           × y∥  = ∥x∥   ∥y∥sinθ.
+
+
+
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                    Chia-Ru Chung (NCU CSIE)21  Lengths and Angles in ℝⁿ
+
+• The Euclidean length of x         ∈  ℝn  is ∥x∥  = (xTx)1/2. The distance between x           and  y  is
+
+  ∥y−x∥.
+• The Cauchy–Schwarz inequality holds in ℝn                 by Theorem 5.4.2. For nonzero
+
+  vectors, it places their normalized scalar product between −1 and 1.
+
+
+
+
+• This defines the angle in ℝn. Scalar and vector projections have the same
+  formulas as in ℝ2.
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                    Chia-Ru Chung (NCU CSIE)22  Orthogonality and the Pythagorean Law
+
+• In ℝn, write x⊥y      when xTy     = 0. For arbitrary x      and y, expand their squared
+
+  length.
+
+
+
+
+• If x⊥y, the cross term is zero. This gives the Pythagorean law.
+
+
+
+
+
+
+
+
+
+
+
+
+
+•
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                    Chia-Ru Chung (NCU CSIE)23  Orthogonal Subspaces
+
+
+Let A  be an m ×     n matrix. For x     ∈  N(A), each component of Ax           is zero.
+• x is orthogonal to each column of AT, and to every linear combination of those
+
+  columns.
+• If y is any vector in the column space of AT, then xTy             = 0.
+• Each vector in N(A) is orthogonal to every vector in the column space of AT                     .
+• Definition: Two subspaces X          and Y   of ℝn  are said to be orthogonal        if xTy  = 0 for
+
+  every  x    X  and every    y   Y. If X  and Y   are orthogonal, we write X         ⊥  Y.
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)24  Example 1:             Orthogonal Coordinate Axes
+
+• Let X  = Span(e1) and Y       = Span(e2) in ℝ3. An arbitrary vector in each has the               form
+
+
+
+• Then, xTy    = 0 for every such pair. Hence, X⊥Y.
+• For the xy-   and yz-planes, choose (1,1,0)         T and (0,1,1)T, respectively.
+
+  Their scalar    product is 1, so the planes fail the definition of orthogonal subspaces.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                    Chia-Ru Chung (NCU CSIE)25  Example 2: The Coordinate Plane and the Third Axis
+
+• Let X  be the subspace of ℝ3       spanned by e1     and e2, and let Y    be the subspace
+
+  spanned by e3, if xX       and yY, then
+
+
+
+
+
+
+
+• If z is orthogonal to every vector in Y, then zTe3          = z3  = 0. Thus z ∈    X. The plane
+
+  X contains exactly the vectors orthogonal to every vector in Y.
+
+
+                         CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)26  The Orthogonal Complement
+
+Let Y  be a subspace of ℝn. The set of all vectors in ℝn            that are orthogonal to every
+vector in Y   will be denoted Y⊥. Thus
+                            Y⊥  = {x    Rn  | xTy  = 0 for every yY}
+The set Y⊥   is called the orthogonal complement              of  Y.
+
+
+• In Example 1, the subspaces X          = Span(e1) and Y      = Span(e2) of ℝ3      are orthogonal,
+
+  but they are not    orthogonal complement.
+  Indeed,    X⊥  = Span(e2, e3) and Y⊥       = Span(e1, e3)
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)27  The Orthogonal Complement
+
+1.   If X and Y   are orthogonal subspaces of ℝn, then X∩Y = {0}.
+2.   If Y is a subspace of ℝn, then Y⊥       is also a subspace of ℝn.
+
+
+Proof.
+      1.   If x   X∩Y    and X⊥Y, then ||x||2     = xTx  = 0     x  = 0.
+      2.   If x   Y⊥  and    is a scalar, then for any y       Y, (x)Ty    = (xTy) = 0 = 0
+              x    Y⊥
+           If x1 and x2   are elements of Y⊥, then (x1       + x2)Ty   = x1Ty   + x2Ty  = 0 + 0 = 0
+              (x1  + x2)    Y⊥. Therefore,    Y⊥  is a subspace of ℝn.
+
+
+
+
+                           CE2005 Linear Algebra: Orthogonality                       Chia-Ru Chung (NCU CSIE) 28  The Four Fundamental Subspaces
+
+• An m   ×  n matrix A    maps ℝn    into ℝm.  The range of A, R(A), is the column space
+  of A. R(A) = {b       ℝm| b = Ax    for some x       ℝn}   the column space of A.
+• The column space of AT, R(AT), is a subspace of ℝn:
+  R(AT) = {y      ℝn| y = ATx    for some x      ℝm} = the column space of         AT
+• The column space of AT        is essentially the same as the row space of           A  except that
+  it consists of vectors in ℝn     (n1 matrices) rather than        n-tuples y     R(AT) if and
+  only if yT  is in the row space of A. Since each vector in N(A) is orthogonal to
+  every vector in the column space of AT           (i.e., R(AT)), R(AT) ⊥     N(A)
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                  Chia-Ru Chung (NCU CSIE)29  Theorem 5.2.1: Fundamental Subspaces Theorem
+
+If A  is an mn     matrix, then N(A) = R(AT)⊥           and N(AT) = R(A)⊥.
+
+
+Proof.
+      (1) If Ax  = 0  and y  = ATz, then xTy   = (Ax)Tz   = 0. Thus N(A) ⊆    R(AT)⊥. Conversely, every x
+      ∈  R(AT)⊥  is orthogonal to every column of AT. Each entry of Ax          is therefore zero.
+      (2) Let B   = AT, then N(AT) = N(B) = R(BT)⊥       = R(A)⊥. Let x     N(A) (i.e., Ax = 0) and y 
+      R(AT) (i.e., y = ATz)     xTy  = xT(ATz) = (Ax)Tz    = 0Tz = 0
+
+
+
+
+
+
+
+
+
+
+
+                            CE2005 Linear Algebra: Orthogonality                      Chia-Ru Chung (NCU CSIE) 30  Example 3: Two Pairs of Orthogonal Complements
+
+
+
+
+(1) The column space        of A consists of all vectors of the form:
+
+
+
+    If x is any vector in Rn, and b        = Ax, then
+
+
+
+    which is the column space of          A.
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)31  Example 3: Two Pairs of Orthogonal Complements
+
+
+
+
+(2) The null space of AT: N(AT) is of the form:
+
+
+
+
+  The range of A: R(A) = the column space of A:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          CE2005 Linear Algebra: Orthogonality                   Chia-Ru Chung (NCU CSIE)32

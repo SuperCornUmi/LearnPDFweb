@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-25",
+  "checks": [
+    "39 images loaded, source labels/page links correct; custom cover/code/optional supplements",
+    "focus toggle preserves page/relative offset, reload preference, internal wheel isolation, search, page sync/jump, keyboard and zoom",
+    "16 consecutive slide changes preserve scroll/button positions, references, keyboard and fullscreen",
+    "39 continuous notes, Markdown view, actual offline download bytes and print layout",
+    "Dijkstra both variants, Floyd exact final matrix, stack topological output, AOE forward/backward final arrays, both critical routes, previous/reset",
+    "1882×960, 1255×640, 390×844, 768×900: all modes no horizontal overflow, slides unclipped, desktop source fits height",
+    "all five previous units retain pages/assets/diagrams and slide switching"
+  ],
+  "errors": []
+}

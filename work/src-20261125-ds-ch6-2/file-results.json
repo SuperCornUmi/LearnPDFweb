@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-25",
+  "checks": [
+    "original and saved PDF SHA-256 match metadata; 39 source pages",
+    "39 sequential sections/source mappings/assets; 16 paired slides/speakers; all generated download text matches",
+    "new/updated Markdown links resolve, formal Wiki pages indexed, new YAML fields present"
+  ],
+  "errors": []
+}

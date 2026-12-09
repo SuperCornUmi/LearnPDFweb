@@ -2,10 +2,10 @@
 title: "知識總覽"
 type: overview
 created: 2026-11-03
-updated: 2026-11-10
+updated: 2026-12-02
 status: reviewed
 tags: [線性代數, 組合語言, 資料結構]
-source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures, src-20261110-ds-ch5-1, src-20261110-ds-ch5-2, web-20261110-trees-verification, src-20261110-ds-ch6-1, web-20261110-graphs-verification]
+source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261103-ce2005-lecture-6, web-20261104-mit-coordinates-spaces, src-20261105-assembly-ch8, web-20261105-microsoft-masm-procedures, src-20261110-ds-ch5-1, src-20261110-ds-ch5-2, web-20261110-trees-verification, src-20261110-ds-ch6-1, web-20261110-graphs-verification, src-20261125-ds-ch6-2, web-20261125-graph-paths-verification, src-20261202-ce2005-lecture-7]
 ---
 
 # 知識總覽
@@ -18,18 +18,20 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 
 教材品質依 v1.1：逐頁完整意譯、補清關鍵計算與推理，只有必要且緊扣當頁的補充才保留；長文字須通過桌面／手機可讀性檢查。
 
-網站已加入線性代數 Lecture 5、6、組合語言第八章及資料結構第五章／第六章6-1，課程／章節由單元資料建立，閱讀進度分開保存；新增單元仍須由代理製作、註冊及驗收，沒有背景自動匯入功能。
+網站已加入線性代數 Lecture 5、6、7、組合語言第八章及資料結構第五章／第六章6-1及6-2，課程／章節由單元資料建立，閱讀進度分開保存；新增單元仍須由代理製作、註冊及驗收，沒有背景自動匯入功能。
 
 ## 範圍
 
-目前已匯入 6 份 PDF，共 432 頁：
+目前已匯入 8 份 PDF，共 503 頁：
 
 - [Lecture 5：線性獨立與基底](sources/src-20261103-ce2005-lecture-5.md)：87 頁逐頁教材、15 張簡報。
 - [Lecture 6：座標、秩與線性轉換](sources/src-20261103-ce2005-lecture-6.md)：152 頁逐頁教材、20 張簡報與幾何互動。
 
+- [Lecture 7：正交性](sources/src-20261202-ce2005-lecture-7.md)（PDF pp. 24–32）補上兩組基本子空間的正交補關係。見[投影與正交補](concepts/投影與正交補.md)。 共 32 頁逐頁教材、8 張簡報。
+
 - [組合語言第八章：進階程序](sources/src-20261105-assembly-ch8.md)：51 頁逐頁教材、16 張簡報、堆疊與匹配互動。
 
-研究入口為[組合語言](topics/組合語言.md)及[線性代數](topics/線性代數.md)，網站入口為[知識課堂](../index.html)。兩筆 MIT 官方資料均只使用已讀範圍，見來源摘要。
+研究入口為[資料結構](topics/資料結構.md)、[組合語言](topics/組合語言.md)及[線性代數](topics/線性代數.md)，網站入口為[知識課堂](../index.html)。兩筆 MIT 官方資料均只使用已讀範圍，見來源摘要。
 
 ## 目前主要結論
 
@@ -67,4 +69,11 @@ source_ids: [src-20261103-ce2005-lecture-5, web-20261103-mit-lecture9, src-20261
 
 主要結論：圖走訪須以visited防重訪，連通分量需外迴圈（同來源PDF pp.32–41）；雙連通block可共享關節點（pp.45–51）；Kruskal、Prim、Sollin候選範圍不同，原圖六邊成本經代理驗算同為99（pp.52–60）。
 
-已驗證模型與補齊型別／佇列的C整合測試，並保留原片段缺依賴的限制；外部來源僅採指定已讀範圍。原第四章佇列及6-2後續內容仍未匯入。
+已驗證模型與補齊型別／佇列的C整合測試，並保留原片段缺依賴的限制；外部來源僅採指定已讀範圍。原第四章佇列仍未匯入；6-2現已另行補入，見下節。
+
+
+## 資料結構第六章6-2新增範圍
+
+[6-2](sources/src-20261125-ds-ch6-2.md)新增39頁完整翻譯講解、16張簡報及講稿、Dijkstra/Floyd/拓樸/AOE互動追蹤。來源0距離[0,45,10,25,45,∞]（PDF pp.2–8，代理重算）；Floyd三點終態[0,4,6]／[5,0,2]／[3,7,0]（pp.13–14，原final表僅中間階段）；AOE兩關鍵路工期18，零浮時a0,a3,a6,a7,a9,a10（pp.25–39）。
+
+已補入先前最短路徑與活動排程缺口；遞移閉包的獨立完整教材、第四章原依賴仍未提供。原矩陣與圖的30邊分歧保留兩版，外部來源僅有限查證，不猜教師原意。[比較](comparisons/MST與最短路徑及關鍵路徑.md)避免混淆MST、距離最小與最長依賴鏈。

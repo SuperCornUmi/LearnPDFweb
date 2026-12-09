@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02",
+  "checks": [
+    "32 images loaded, source labels/page links correct; custom cover/optional supplements",
+    "focus toggle preserves page/relative offset, reload preference, internal wheel isolation, search, page sync/jump, keyboard and zoom",
+    "8 consecutive slide changes preserve scroll/button positions, references, keyboard and fullscreen",
+    "32 continuous notes, Markdown view, actual offline download bytes and print layout",
+    "interactive projection recalculates the perpendicular foot",
+    "1882×960, 1255×640, 390×844, 768×900: all modes no horizontal overflow, slides unclipped, desktop source fits height",
+    "all six previous units retain pages/assets/diagrams and slide switching"
+  ],
+  "errors": []
+}
